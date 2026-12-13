@@ -57,6 +57,8 @@ header .nav,footer .wrap{max-width:1440px}
 .lbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ltext{font-size:18px;line-height:1.7;margin:0}
 .s8.hl::after{content:"";position:absolute;inset:0;background:#6A80B466}
+#lb8 .s8.pre::after{background:#24294290}
+#lb8 .s8.lbad::after{content:"";position:absolute;inset:0;background:#c4302b77;pointer-events:none}
 .eacts a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;border:1px solid #C4C9DC;color:#242942;font-weight:700;font-size:15px;text-decoration:none}
 .eacts a.btn.pri{background:#242942;border-color:#242942;color:#EFF0F6}
 </style>
@@ -89,8 +91,7 @@ header .nav,footer .wrap{max-width:1440px}
       <p class="estat" id="lStep"></p>
       <p class="ltext" id="lText"></p>
       <p class="egoal" id="lQ" hidden></p>
-      <div class="emsg" id="lMsg" hidden></div>
-      <div class="eacts"><button id="lQuiz">문제로 바로</button></div>
+      <div class="emsg" id="lMsg" aria-live="polite" hidden></div>
     </div>
   </div>
 </section>
@@ -102,7 +103,7 @@ header .nav,footer .wrap{max-width:1440px}
   </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="js/common.js"></script>
-<script src="js/eg-learn.js?v=50"></script>
+<script src="js/common.js?v=52"></script>
+<script src="js/eg-learn.js?v=52"></script>
 </body>
 </html>

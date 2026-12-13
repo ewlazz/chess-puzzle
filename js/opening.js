@@ -25,12 +25,14 @@ function arrow(from,to,color,op){
 }
 let QZ=null,animNext=null,dropMv=false;
 const canMove=g=>QZ&&QZ.on?(!QZ.busy&&g.turn()===QZ.list[QZ.i].c&&idx===line.length):(!DR.on||(!DR.busy&&g.turn()===DR.color&&idx===line.length));
+const canPre=g=>DR.on&&DR.waiting&&g.turn()!==DR.color&&idx===line.length;
+function targets(g,s){return canPre(g)?order().filter(to=>premoveShape(g.get(s),s,to)):g.moves({square:s,verbose:true}).map(m=>m.to)}
 function render(){
-  const g=game(),h=g.history({verbose:true}),last=h[h.length-1],legal=sel?g.moves({square:sel,verbose:true}).map(m=>m.to):[];
+  const g=game(),h=g.history({verbose:true}),last=h[h.length-1],pre=canPre(g),pm=pre?DR.pm:null,legal=sel?targets(g,sel):[];
   let chk=null;if(g.in_check())for(const sq of order()){const p=g.get(sq);if(p&&p.type==="k"&&p.color===g.turn())chk=sq}
   bEl.innerHTML=order().map((sq,n)=>{
-    const p=g.get(sq),r=Math.floor(n/8),c=n%8,dark=(F.indexOf(sq[0])+ +sq[1])%2===1;
-    const cls=["s8",dark?"d":"l",last&&(last.from===sq||last.to===sq)?"lm":"",sel===sq?"sel":"",chk===sq?"chk":"",p&&p.color===g.turn()&&canMove(g)?"own":""].join(" ");
+    const p=premovePieceAt(g,pm,sq),r=Math.floor(n/8),c=n%8,dark=(F.indexOf(sq[0])+ +sq[1])%2===1;
+    const cls=["s8",dark?"d":"l",last&&(last.from===sq||last.to===sq)?"lm":"",pm&&(pm.from===sq||pm.to===sq)?"pre":"",sel===sq?"sel":"",chk===sq?"chk":"",p&&(pre?p.color===DR.color:p.color===g.turn()&&canMove(g))?"own":""].join(" ");
     const co=(c===0?`<span class="co r">${sq[1]}</span>`:"")+(r===7?`<span class="co f">${sq[0]}</span>`:"");
     const mk=circ.has(sq)?`<span class="mk" style="background:${circ.get(sq)}"></span>`:"";
     const dot=legal.includes(sq)?(p?'<b class="cp8"></b>':'<b class="dt8"></b>'):"";
@@ -84,11 +86,11 @@ function info(){
   if(MODE==="ex")try{const u=new URL(location.href);if(line.length)u.searchParams.set("line",line.slice(0,idx).join(","));else u.searchParams.delete("line");history.replaceState(null,"",u)}catch(e){}
 }
 $("#oLine").onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)};
-function go(i){const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;marks.clear();circ.clear();stepSnd(was);refresh()}
+function go(i){if(DR.on&&DR.busy)return;const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;marks.clear();circ.clear();stepSnd(was);refresh()}
 /* 수순을 넘길 때도 소리: 앞으로 가면 그 수 소리, 뒤로 가면 기본 소리 */
 function stepSnd(was){if(idx===was)return;if(idx<was){play("move-self");if(was-idx===1){const g=game(idx),m=g.move(line[idx]);if(m)animNext={m,back:true}}return}const g=game(idx-1),m=g.move(line[idx-1]);if(!m)return;if(idx-was===1)animNext={m};const k=snd(m,g);play(k==="move-self"&&m.color!==orient?"move-opponent":k)}
 function refresh(){render();info();if(MODE==="ex")explore();engine();if(tab==="games")games();stNote();if(MODE==="tree")treePanel()}
-function setLine(sans){line=sans.slice();idx=line.length;sel=null;marks.clear();circ.clear();refresh()}
+function setLine(sans){if(DR.on){DR.on=false;drill()}line=sans.slice();idx=line.length;sel=null;marks.clear();circ.clear();refresh()}
 function pushMove(san){if(line[idx]===san){idx++}else{line=line.slice(0,idx);line.push(san);idx++}}
 /* 수 통계 */
 function wdb(w,d,b){const n=w+d+b||1,p=x=>Math.round(x/n*100);return `<div class="wdb"><i class="w" style="width:${w/n*100}%">${p(w)>12?p(w)+"%":""}</i><i class="d" style="width:${d/n*100}%">${p(d)>12?p(d)+"%":""}</i><i class="l" style="width:${b/n*100}%">${p(b)>12?p(b)+"%":""}</i></div>`}
@@ -354,7 +356,7 @@ $("#tStudy").addEventListener("click",e=>{if(MODE!=="tree")return;const t=e.targ
 function trDrill(at,learn){const r=TR.root;DR={on:true,color:r.side,hits:0,miss:0,busy:false,msg:"",start:at,rep:null,tree:true,learn:!!learn,g:null};line=line.slice(0,at);idx=at;orient=r.side;sel=null;marks.clear();circ.clear();showTab("drill");refresh();dStep()}
 $("#tDrill").addEventListener("click",e=>{const b=e.target.closest("[data-trre]");if(b&&DR.tree)trDrill(DR.start,b.dataset.trre==="L")});
 /* 배우기: 내 차례마다 마스터가 제일 많이 둔 수를 화살표로 + 지금 자리 이름 */
-async function trGuide(op){const fen=fenAt(),pre=op?`상대: ${op} · `:"";DR.g=null;let x;try{x=await fetchX(fen,true)}catch(e){dMsg(pre+"수 통계를 못 불러왔어요.","bad");return}
+async function trGuide(op){const session=DR,fen=fenAt(),pre=op?`상대: ${op} · `:"";DR.g=null;let x;try{x=await fetchX(fen,true)}catch(e){if(DR===session&&DR.on&&fenAt()===fen)dMsg(pre+"수 통계를 못 불러왔어요.","bad");return}
   if(!DR.on||fenAt()!==fen)return;const ms=(x.moves||[]),tot=ms.reduce((s,y)=>s+y.white+y.draws+y.black,0),top=ms.slice().sort((a,b)=>(b.white+b.draws+b.black)-(a.white+a.draws+a.black))[0];
   if(!top){dMsg(pre+"여기서 마스터 게임이 끝났어요.");return}const g=new Chess(fen),m=g.moves({verbose:true}).find(z=>z.san===top.san);DR.g=m?{san:top.san,from:m.from,to:m.to}:null;
   const nm=Openings.at(fen),nk=nm&&nm.name?(Openings.ko(nm.name)||nm.name):"";
@@ -455,44 +457,69 @@ async function hint(){let san=DR.prefix&&idx<DR.prefix.length?DR.prefix[idx]:nul
 function showHint(){if(!DR.hintMv)return;const g=new Chess(fenAt()),m=g.move(DR.hintMv);if(!m)return;marks.clear();marks.set(m.from+"-"+m.to,"#5C54D6");drawArrows();DR.hintMv=null}
 const repCands=n=>{const k=line.slice(0,n);return DR.rep.filter(r=>r.length>n&&k.every((x,i)=>r[i]===x))};
 async function dStep(){
-  if(!DR.on)return;const fen=fenAt(),g=new Chess(fen);
+  if(!DR.on)return;
+  const session=DR,pos=idx,g=game(),fen=g.fen();
+  const current=()=>DR===session&&DR.on&&idx===pos&&fenAt()===fen;
   if(DR.study&&idx>=DR.prefix.length){stDone();return}
-  if(g.game_over()){DR.on=false;dMsg("");drill();return}
+  if(g.game_over()){DR.on=false;dMsg("");render();return}
   if(DR.rep&&!repCands(idx).length){DR.on=false;DR.msg=`저장한 수순 끝까지 왔어요. 맞힘 ${DR.hits} · 틀림 ${DR.miss}`;render();el2();return}
-  if(g.turn()===DR.color){if(DR.study){stGuide();render();return}if(DR.tree&&DR.learn){render();trGuide();return}if(!DR.msg)dMsg("내 차례예요.");render();return}
-  if(DR.prefix&&idx<DR.prefix.length){DR.busy=true;render();await new Promise(r=>setTimeout(r,450));if(!DR.on)return;
-    const m=g.move(DR.prefix[idx]);DR.busy=false;if(!m){DR.prefix=null;dStep();return}play(snd(m,g));animNext={m};pushMove(m.san);refresh();if(DR.study&&idx>=DR.prefix.length){stDone();return}if(DR.study){stGuide(m.san);return}dMsg(`상대: ${m.san} · 내 차례예요.`);return}
-  if(DR.rep){DR.busy=true;render();await new Promise(r=>setTimeout(r,450));if(!DR.on)return;
-    const C=repCands(idx),pk=C[Math.floor(Math.random()*C.length)][idx],m=g.move(pk);DR.busy=false;if(!m){DR.on=false;drill();return}
-    play(snd(m,g));animNext={m};pushMove(m.san);refresh();if(!repCands(idx).length){dStep();return}dMsg(`상대: ${m.san} · 내 차례예요.`);return}
-  DR.busy=true;render();
-  let x;try{x=await fetchX(fen,true)}catch(e){DR.busy=false;dMsg("수 통계를 불러오지 못해서 멈췄어요.","bad");DR.on=false;drill();return}
-  const ms=(x.moves||[]).filter(m=>m.white+m.draws+m.black>=3),tot=ms.reduce((s,m)=>s+m.white+m.draws+m.black,0);
-  if(!ms.length||tot<10){DR.busy=false;DR.on=false;DR.msg=`여기서 마스터 게임이 끝났어요. 맞힘 ${DR.hits} · 벗어남 ${DR.miss}`;DR.cls="good";render();el2();return}
-  let r=Math.random()*tot,pick=ms[0];for(const m of ms){r-=m.white+m.draws+m.black;if(r<=0){pick=m;break}}
-  await new Promise(r=>setTimeout(r,450));if(!DR.on)return;
-  const m=g.move(pick.san);if(!m){DR.busy=false;DR.on=false;dMsg("");drill();return}play(snd(m,g));animNext={m};pushMove(m.san);DR.busy=false;refresh();if(DR.tree&&DR.learn){trGuide(pick.san);return}const nm=Openings.at(fenAt());dMsg(`상대: ${pick.san}${nm&&nm.name?" · "+(Openings.ko(nm.name)||nm.name):""} · 내 차례예요.`);
+  if(g.turn()===DR.color){DR.busy=DR.waiting=false;if(DR.study){stGuide();render();return}if(DR.tree&&DR.learn){render();trGuide();return}if(!DR.msg)dMsg("내 차례예요.");render();return}
+  DR.busy=DR.waiting=true;render();
+  const prefix=DR.prefix&&DR.prefix[idx];
+  let san=prefix;
+  if(!san&&DR.rep){const c=repCands(idx);san=c[Math.floor(Math.random()*c.length)][idx]}
+  if(!san){
+    let x;
+    try{x=await fetchX(fen,true)}catch(e){
+      if(current()){DR.on=false;dMsg("수 통계를 불러오지 못해서 멈췄어요.","bad");render()}
+      return;
+    }
+    if(!current())return;
+    const ms=(x.moves||[]).filter(m=>m.white+m.draws+m.black>=3),tot=ms.reduce((s,m)=>s+m.white+m.draws+m.black,0);
+    if(tot<10){DR.on=false;DR.msg=`여기서 마스터 게임이 끝났어요. 맞힘 ${DR.hits} · 벗어남 ${DR.miss}`;DR.cls="good";render();el2();return}
+    let r=Math.random()*tot;
+    for(const m of ms){r-=m.white+m.draws+m.black;if(r<=0){san=m.san;break}}
+  }
+  await new Promise(r=>setTimeout(r,450));if(!current())return;
+  const m=g.move(san);
+  DR.busy=DR.waiting=false;
+  if(!m){DR.pm=null;if(prefix&&!DR.study){DR.prefix=null;dStep();return}DR.on=false;drill();render();return}
+  const pm=DR.pm;DR.pm=null;
+  const sound=snd(m,g);play(sound==="move-self"?"move-opponent":sound);
+  animNext={m};pushMove(m.san);refresh();
+  if((DR.study&&idx>=DR.prefix.length)||(DR.rep&&!repCands(idx).length)||g.game_over()){dStep();return}
+  if(DR.study)stGuide(m.san);
+  else if(DR.tree&&DR.learn&&!pm)trGuide(m.san);
+  else{const nm=!prefix&&!DR.rep&&Openings.at(fenAt());dMsg(`상대: ${m.san}${nm&&nm.name?" · "+(Openings.ko(nm.name)||nm.name):""} · 내 차례예요.`)}
+  if(pm&&!tryMove(pm.from,pm.to,true)){dMsg("프리무브가 취소됐어요. 내 차례예요.");if(DR.tree&&DR.learn)trGuide(m.san)}
 }
 function el2(){$("#tDrill").innerHTML=`<div class="pr"><div class="prm good">${esc(DR.msg)}</div>${DR.tree?`<div class="racts">${DR.learn?'<button class="bgo" data-trre="T">이제 외워서 두기</button><button class="chip" data-trre="L">다시 배우기</button>':'<button class="bgo" data-trre="T">다시</button><button class="chip" data-trre="L">배우기로</button>'}<button class="chip" data-stbk="1">갈래로</button></div>`:DR.rep?`<button class="bgo" data-redo="${DR.color}">다시 연습</button>`:'<button class="bgo" id="drGo">다시 연습</button>'}</div>`}
 $("#tDrill").addEventListener("click",e=>{const r=e.target.closest("[data-redo]");if(!r)return;const R=reps().filter(x=>x.color===r.dataset.redo&&x.moves.length).map(x=>x.moves);if(!R.length)return;DR={on:true,color:r.dataset.redo,hits:0,miss:0,busy:false,msg:"",rep:R};line=[];idx=0;orient=DR.color;refresh();drill();dStep()});
 async function dCheck(m,fenBefore){
+  const session=DR,pos=idx;
+  const current=()=>DR===session&&DR.on&&idx===pos;
+  const undo=after=>{DR.waiting=false;DR.pm=null;play("incorrect");render();setTimeout(()=>{
+    if(!current())return;
+    idx--;line=line.slice(0,idx);DR.busy=DR.waiting=false;DR.pm=null;refresh();drill();if(after)after();
+  },450)};
   if(DR.rep){const exp=[...new Set(repCands(idx-1).map(r=>r[idx-1]))];
-    if(exp.includes(m.san)){DR.hits++;dMsg(`맞아요, ${m.san}.`,"good");setTimeout(dStep,300)}
-    else{DR.miss++;dMsg(`저장한 수는 ${exp.join(", ")}예요.`,"bad");DR.busy=true;setTimeout(()=>{idx--;line=line.slice(0,idx);DR.busy=false;refresh();drill()},1300)}
+    if(exp.includes(m.san)){DR.hits++;dMsg(`맞아요, ${m.san}.`,"good");dStep()}
+    else{DR.miss++;dMsg(`저장한 수는 ${exp.join(", ")}예요.`,"bad");undo()}
     return}
   if(DR.prefix&&idx-1<DR.prefix.length){const exp=DR.prefix[idx-1];
     const gd=DR.study&&idx-1<DR.guide;
-    if(m.san===exp){if(!gd)DR.hits++;dMsg(gd?`좋아요, ${m.san}.`:`맞아요, ${m.san}.`,"good");setTimeout(dStep,300)}
-    else{if(!gd)DR.miss++;dMsg(gd?`화살표 수는 ${exp}예요.`:`이 수순은 ${exp}예요.`,"bad");DR.hintMv=exp;DR.busy=true;setTimeout(()=>{idx--;line=line.slice(0,idx);DR.busy=false;refresh();drill();showHint()},1100)}
+    if(m.san===exp){if(!gd)DR.hits++;dMsg(gd?`좋아요, ${m.san}.`:`맞아요, ${m.san}.`,"good");dStep()}
+    else{if(!gd)DR.miss++;dMsg(gd?`화살표 수는 ${exp}예요.`:`이 수순은 ${exp}예요.`,"bad");DR.hintMv=exp;undo(showHint)}
     return}
   let ok=!!Openings.at(fenAt()),pop=[];
   try{const x=await fetchX(fenBefore,true),tot=(x.moves||[]).reduce((s,y)=>s+y.white+y.draws+y.black,0);pop=(x.moves||[]).slice(0,3).map(y=>y.san);
     const me=(x.moves||[]).find(y=>y.san===m.san);if(me&&tot&&(me.white+me.draws+me.black)/tot>=.05)ok=true}catch(e){}
+  if(!current())return;
   if(ok&&DR.prefix&&line[idx-1]!==DR.prefix[idx-1])DR.prefix=null;
-  if(DR.tree&&DR.learn){const want=DR.g&&DR.g.san;if(ok||m.san===want){DR.hits++;dMsg(m.san===want?`좋아요, ${m.san}.`:`좋아요, ${m.san}도 많이 둬요.`,"good");setTimeout(dStep,300)}
-    else{dMsg(`화살표 수는 ${want||pop[0]||""}예요.`,"bad");DR.busy=true;setTimeout(()=>{idx--;line=line.slice(0,idx);DR.busy=false;refresh();drill();trGuide()},1100)}return}
-  if(ok){DR.hits++;dMsg(`좋아요, ${m.san}.`,"good");setTimeout(dStep,300)}
-  else{DR.miss++;dMsg(`${m.san}은 정석 밖이에요.${pop.length?" 많이 두는 수: "+pop.join(", "):""}`,"bad");DR.busy=true;setTimeout(()=>{idx--;line=line.slice(0,idx);DR.busy=false;refresh();drill()},1200)}
+  if(DR.tree&&DR.learn){const want=DR.g&&DR.g.san;if(ok||m.san===want){DR.hits++;dMsg(m.san===want?`좋아요, ${m.san}.`:`좋아요, ${m.san}도 많이 둬요.`,"good");dStep()}
+    else{dMsg(`화살표 수는 ${want||pop[0]||""}예요.`,"bad");undo(trGuide)}return}
+  if(ok){DR.hits++;dMsg(`좋아요, ${m.san}.`,"good");dStep()}
+  else{DR.miss++;dMsg(`${m.san}은 정석 밖이에요.${pop.length?" 많이 두는 수: "+pop.join(", "):""}`,"bad");undo()}
 }
 /* 오프닝 실수 연습: 리포트에서 넘긴 자리에서 더 좋은 수 찾기 */
 function qzLoad(){const q=QZ.list[QZ.i];DR.on=false;line=q.path.slice();idx=line.length;orient=q.c;sel=null;marks.clear();circ.clear();QZ.tries=0;QZ.busy=false;QZ.msg=`실전에선 ${q.san}`;QZ.cls="";showTab("drill");refresh();qzDraw()}
@@ -520,11 +547,12 @@ function userMove(from,to,pr){
   const fenBefore=fenAt(),g=game(),m=g.move({from,to,promotion:pr||"q"});sel=null;if(!m){render();return}
   play(snd(m,g));if(!dropMv)animNext={m};pushMove(m.san);marks.clear();circ.clear();refresh();
   if(QZ&&QZ.on){qzCheck(m);return}
-  if(DR.on){DR.busy=true;dCheck(m,fenBefore).then(()=>{if(DR.on&&DR.cls!=="bad")DR.busy=false})}
+  if(DR.on){DR.busy=true;DR.waiting=true;render();dCheck(m,fenBefore)}
 }
-function tryMove(from,to){
-  const g=game(),ms=g.moves({square:from,verbose:true}).filter(m=>m.to===to);if(!ms.length)return false;
-  if(ms.some(m=>m.promotion)){const box=$("#opromo");$("#opromoRow").innerHTML=["q","r","b","n"].map(t=>`<button data-t="${t}" aria-label="${t}"><i class="pc ${g.turn()}${t}"></i></button>`).join("");box.classList.add("on");
+function tryMove(from,to,auto=false){
+  const g=game();if(!canMove(g))return false;
+  const ms=g.moves({square:from,verbose:true}).filter(m=>m.to===to);if(!ms.length)return false;
+  if(!auto&&ms.some(m=>m.promotion)){const box=$("#opromo");$("#opromoRow").innerHTML=["q","r","b","n"].map(t=>`<button data-t="${t}" aria-label="${t}"><i class="pc ${g.turn()}${t}"></i></button>`).join("");box.classList.add("on");
     $("#opromoRow").onclick=e=>{const b=e.target.closest("button");if(!b)return;box.classList.remove("on");userMove(from,to,b.dataset.t)};return true}
   userMove(from,to);return true;
 }
@@ -536,19 +564,25 @@ const COLS={n:["#5C54D6","#6A80B4"],s:["#505A82","#505A82"],c:["#242942","#5C54D
 const pinned=(g,f,t)=>{try{return g.moves({square:f,verbose:true,legal:false}).some(m=>m.to===t)&&!g.moves({square:f,verbose:true}).some(m=>m.to===t)}catch(e){return false}};
 const modK=e=>e.shiftKey?"s":(e.ctrlKey||e.metaKey)?"c":e.altKey?"a":"n";
 function endFloat(){if(floatEl){floatEl.remove();floatEl=null}if(hov){const o=sqEl(hov);if(o)o.classList.remove("hov");hov=null}document.body.classList.remove("grabbing")}
+function queueMove(g,from,to){
+  const piece=g.get(from);
+  if(piece?.color!==DR.color||!premoveShape(piece,from,to))return false;
+  DR.pm={from,to};sel=null;play("premove");render();return true;
+}
 bEl.addEventListener("contextmenu",e=>e.preventDefault());
 bEl.addEventListener("pointerdown",e=>{
   let sq=sqAt(e.clientX,e.clientY);if(!sq)return;e.preventDefault();try{bEl.setPointerCapture(e.pointerId)}catch(_){}
   const mac=e.button===0&&e.ctrlKey&&/Mac/i.test(navigator.platform);
-  if(e.button===2||mac){sel=null;rd={from:sq,k:mac?"n":modK(e)};return}
+  if(e.button===2||mac){sel=null;if(DR.pm){DR.pm=null;render()}rd={from:sq,k:mac?"n":modK(e)};return}
   if(e.button!==0)return;
   if(marks.size||circ.size){marks.clear();circ.clear()}
-  const g=game();if(!canMove(g)){render();return}
-  if(sel&&sel!==sq){const c=castleSq(x=>g.get(x),sel,sq,c=>g.moves({square:sel,verbose:true}).some(m=>m.to===c));if(c)sq=c}
+  const g=game(),pre=canPre(g),me=pre?DR.color:g.turn();if(!pre&&!canMove(g)){render();return}
+  if(sel&&sel!==sq){const c=castleSq(x=>g.get(x),sel,sq,c=>targets(g,sel).includes(c));if(c)sq=c}
   const p=g.get(sq);
-  if(sel&&sel!==sq&&!(p&&p.color===g.turn())&&g.moves({square:sel,verbose:true}).some(m=>m.to===sq)){tryMove(sel,sq);return}
-  if(sel&&sel!==sq&&!(p&&p.color===g.turn())&&pinned(g,sel,sq))play("illegal");
-  if(p&&p.color===g.turn()){const was=sel===sq;sel=sq;render();
+  if(sel&&sel!==sq&&p?.color!==me&&targets(g,sel).includes(sq)){if(pre)queueMove(g,sel,sq);else tryMove(sel,sq);return}
+  if(!pre&&sel&&sel!==sq&&p?.color!==me&&pinned(g,sel,sq))play("illegal");
+  if(pre)DR.pm=null;
+  if(p&&p.color===me){const was=sel===sq;sel=sq;render();
     const s=bEl.getBoundingClientRect().width/8;floatEl=document.createElement("i");floatEl.className=`pc ${p.color}${p.type} float`;floatEl.style.width=floatEl.style.height=s+"px";document.body.appendChild(floatEl);
     drag={from:sq,was,x0:e.clientX,y0:e.clientY,moved:false,s};floatEl.style.transform=`translate(${e.clientX-s/2}px,${e.clientY-s/2}px)`;document.body.classList.add("grabbing");
     const pe=sqEl(sq).querySelector(".pc");if(pe)pe.classList.add("ghost");
@@ -565,14 +599,16 @@ window.addEventListener("pointerup",e=>{
     else if(to===r.from){const c=COLS[r.k][1];if(circ.get(to)===c)circ.delete(to);else circ.set(to,c)}
     render();return}
   if(!drag)return;const d=drag;drag=null;endFloat();
-  let to=sqAt(e.clientX,e.clientY);const inB=!!to;to=to||edgeSq(bEl,orient,e.clientX,e.clientY);if(to&&to!==d.from){const c=castleSq(x=>game().get(x),d.from,to,c=>game().moves({square:d.from,verbose:true}).some(m=>m.to===c));if(c)to=c;else if(!inB)to=null}
-  if(to&&to!==d.from){dropMv=true;const ok=tryMove(d.from,to);dropMv=false;if(!ok){const g=game();if(canMove(g)&&pinned(g,d.from,to))play("illegal");render()}return}
+  const g=game();let to=sqAt(e.clientX,e.clientY);const inB=!!to;to=to||edgeSq(bEl,orient,e.clientX,e.clientY);if(to&&to!==d.from){const c=castleSq(x=>g.get(x),d.from,to,c=>targets(g,d.from).includes(c));if(c)to=c;else if(!inB)to=null}
+  if(to&&to!==d.from){if(canPre(g)){if(!queueMove(g,d.from,to))render();return}dropMv=true;const ok=tryMove(d.from,to);dropMv=false;if(!ok){if(canMove(g)&&pinned(g,d.from,to))play("illegal");render()}return}
   if(to===d.from&&d.was&&!d.moved)sel=null;render();
 });
+bEl.addEventListener("pointercancel",()=>{rd=drag=null;sel=null;endFloat();render()});
 const kstep=k=>document.dispatchEvent(new KeyboardEvent("keydown",{key:k}));
 $("#bStart").onclick=()=>kstep("Home");$("#bBack").onclick=()=>kstep("ArrowLeft");$("#bFwd").onclick=()=>kstep("ArrowRight");
 $("#bFlip").onclick=()=>{orient=orient==="w"?"b":"w";render()};
 document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==="Escape"&&DR.pm){DR.pm=null;sel=null;render();return}
   const step=i=>{if(DR.on){if(DR.busy)return;const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;stepSnd(was);render();info();drill();return}go(i)};
   if(e.key==="ArrowLeft"){step(idx-1);e.preventDefault()}else if(e.key==="ArrowRight"){step(idx+1);e.preventDefault()}else if(e.key==="Home"){step(0);e.preventDefault()}else if(e.key==="End"){step(line.length);e.preventDefault()}});
 /* 시작: 목록 화면 / ?study=id 공부 화면 / ?line=e4,c5 자유 탐색 */

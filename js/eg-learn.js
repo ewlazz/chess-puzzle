@@ -1,4 +1,4 @@
-/* 엔드게임 배우기: 개념마다 보기(자리+설명+화살표) → 확인 문제(테이블베이스 판정) → 실전 연습 링크.
+/* 개념마다 설명과 따라 두기 → 확인 문제 → 실전 연습 링크.
    모든 자리와 수순은 리체스 테이블베이스로 확인한 것만 씀 */
 (()=>{
 const CON=[
@@ -222,79 +222,229 @@ async function tb(fen){const k=fen.split(" ").slice(0,4).join(" ");if(tbc.has(k)
   throw new Error("tb")}
 const goodOf=j=>j.moves.filter(m=>j.category==="win"?m.category==="loss":j.category==="draw"?m.category==="draw"||m.category==="loss":true);
 
-/* 보기 단계 자리 미리 계산 */
-const ST=[];{let fen=null;for(const s of C.steps){let last=null;if(s.fen)fen=s.fen;if(s.m){const g=new Chess(fen);for(const x of s.m.split(" "))last=g.move(x);fen=g.fen()}ST.push({fen,last,s})}}
-const S={ph:"see",i:0,qi:0,g:null,orient:"w",sel:null,last:null,ar:[],hl:[],busy:false,miss:0,done:false};
+/* 각 독립 예시는 첫 수를 두는 쪽으로 끝까지 연습한다. */
+const ST=[];
+let fen=null,lessonColor;
+for(const s of C.steps){
+  if(s.fen){fen=s.fen;lessonColor=fen.split(" ")[1]}
+  const moves=s.m?s.m.split(" "):[];
+  const g=new Chess(fen);
+  let last=null;
+  for(const san of moves)last=g.move(san);
+  fen=g.fen();
+  ST.push({fen,last,s,moves,color:lessonColor});
+}
+const S={ph:"see",i:0,qi:0,g:null,orient:"w",sel:null,last:null,ar:[],hl:[],busy:false,done:false,me:"w",lp:0,pm:null,bad:null,turn:0,timer:0};
+const marks=new Map(),circles=new Set();
+let drag=null,rdrag=null,floatEl=null,hov=null;
 const order=()=>{const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)a.push(F[S.orient==="w"?c:7-c]+(S.orient==="w"?8-r:r+1));return a};
 const sqEl=s=>bEl.querySelector(`[data-sq="${s}"]`);
 function sqAt(x,y){const b=bEl.getBoundingClientRect(),c=Math.floor((x-b.left)/b.width*8),r=Math.floor((y-b.top)/b.height*8);if(c<0||c>7||r<0||r>7)return null;return F[S.orient==="w"?c:7-c]+(S.orient==="w"?8-r:r+1)}
-const live=()=>S.ph==="quiz"&&!S.busy&&!S.done;
+const live=()=>!S.busy&&!S.done&&S.g.turn()===S.me;
+const waiting=()=>S.busy==="reply";
+const targets=s=>waiting()?order().filter(to=>premoveShape(S.g.get(s),s,to)):S.g.moves({square:s,verbose:true}).map(m=>m.to);
 function arrowSvg(from,to,col){const d=s=>{const f=fi(s),r=+s[1];return S.orient==="w"?[f,8-r]:[7-f,r-1]};const [c1,r1]=d(from),[c2,r2]=d(to),x1=c1+.5,y1=r1+.5,x2=c2+.5,y2=r2+.5,l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l,bx=x2-ux*.46,by=y2-uy*.46,W=.3;
   return `<g opacity=".85"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width=".2"/><polygon points="${x2},${y2} ${bx-uy*W},${by+ux*W} ${bx+uy*W},${by-ux*W}" fill="${col}"/></g>`}
-function render(an){const g=S.g,me=g.turn(),dots=S.sel&&live()?g.moves({square:S.sel,verbose:true}).map(m=>m.to):[];let chk=null;
-  if(g.in_check())for(const s of order()){const p=g.get(s);if(p&&p.type==="k"&&p.color===me)chk=s}
-  bEl.innerHTML=order().map((s,n)=>{const p=g.get(s),r=Math.floor(n/8),c=n%8,dark=(fi(s)+ +s[1])%2===1;
-    const cls=["s8",dark?"d":"l",S.last&&(S.last.from===s||S.last.to===s)?"lm":"",S.hl.includes(s)?"hl":"",S.sel===s?"sel":"",chk===s?"chk":"",p&&live()&&p.color===me?"own":""].join(" ");
+function render(an,back=false){const g=S.g,dots=S.sel&&(live()||waiting())?targets(S.sel):[];let chk=null;
+  if(g.in_check())for(const s of order()){const p=g.get(s);if(p&&p.type==="k"&&p.color===g.turn())chk=s}
+  bEl.innerHTML=order().map((s,n)=>{const p=premovePieceAt(g,S.pm,s),r=Math.floor(n/8),c=n%8,dark=(fi(s)+ +s[1])%2===1;
+    const cls=["s8",dark?"d":"l",S.last&&(S.last.from===s||S.last.to===s)?"lm":"",S.hl.includes(s)?"hl":"",S.pm&&(S.pm.from===s||S.pm.to===s)?"pre":"",S.bad===s?"lbad":"",S.sel===s?"sel":"",chk===s?"chk":"",p&&(live()||waiting())&&p.color===S.me?"own":""].join(" ");
     const co=(c===0?`<span class="co r">${s[1]}</span>`:"")+(r===7?`<span class="co f">${s[0]}</span>`:"");
     const dot=dots.includes(s)?(p?'<b class="cp8"></b>':'<b class="dt8"></b>'):"";
-    return `<div class="${cls}" data-sq="${s}">${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
-  mk.innerHTML=S.ar.map(([a,b,col])=>arrowSvg(a,b,col||"#5C54D6")).join("");
-  if(an&&window.slideMove)slideMove(bEl,an)}
-const msg=(t,c)=>{const e=$("#lMsg");e.className="emsg"+(c?" "+c:"");e.innerHTML=t};
+    const mark=circles.has(s)?'<span class="mk" style="background:#6A80B4"></span>':"";
+    return `<div class="${cls}" data-sq="${s}">${mark}${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
+  mk.innerHTML=S.ar.map(([a,b])=>arrowSvg(a,b,"#5C54D6")).join("")+Array.from(marks.values(),([a,b])=>arrowSvg(a,b,"#242942")).join("");
+  if(an)slideMove(bEl,an,back)}
+const msg=(t,c)=>{const e=$("#lMsg");e.hidden=!t;e.className="emsg"+(c?" "+c:"");e.innerHTML=t};
 const side=c=>c==="w"?"백":"흑";
 
-function see(i,dir){S.ph="see";S.i=Math.max(0,Math.min(ST.length-1,i));const x=ST[S.i];S.g=new Chess(x.fen);S.orient=C.o||C.steps[0].fen.split(" ")[1];S.sel=null;S.last=x.last;S.hl=x.s.hl||[];S.ar=(x.s.ar||[]).map(a=>[a[0],a[1]]);
-  $("#lStep").textContent=`보기 ${S.i+1} / ${ST.length}`;$("#lText").textContent=x.s.t;$("#lText").hidden=false;$("#lQ").hidden=true;
-  $("#lPrev").disabled=S.i===0;$("#lNext").textContent=S.i===ST.length-1?"문제 풀기 →":"다음 →";$("#lNext").disabled=false;msg("");$("#lMsg").hidden=true;
-  render(dir===1&&x.s.m&&x.last?x.last:null);if(dir===1&&x.s.m&&x.last)play(snd(S.g,x.last))}
-function quiz(qi){S.ph="quiz";S.qi=qi;S.miss=0;S.lp=0;S.busy=false;const q=C.qz[qi];S.g=new Chess(q.fen);S.orient=S.g.turn();S.sel=null;S.last=null;S.hl=[];S.ar=[];
-  $("#lStep").textContent=`문제 ${qi+1} / ${C.qz.length}`;$("#lText").hidden=true;$("#lQ").hidden=false;$("#lQ").innerHTML=`<i class="${S.g.turn()}"></i>${side(S.g.turn())} 차례 · ${esc(q.q)}`;
-  $("#lPrev").disabled=false;$("#lNext").textContent="다음 →";$("#lNext").disabled=true;$("#lMsg").hidden=false;msg("수를 두세요.");render()}
+function resetBoard(keepDrag=false){
+  clearTimeout(S.timer);
+  S.turn++;
+  S.busy=S.done=false;
+  S.lp=0;
+  S.sel=S.pm=S.bad=null;
+  rdrag=null;
+  if(!keepDrag){drag=null;endFloat()}
+  marks.clear();circles.clear();
+}
+function later(fn,delay){clearTimeout(S.timer);S.timer=setTimeout(fn,delay)}
+const nextLesson=()=>{if(S.i+1<ST.length)see(S.i+1,true);else quiz(0)};
+const lessonLine=()=>ST[S.i+1]?.moves||[];
+function see(i,forward=false,keepGame=false,pm=null){
+  const keepDrag=keepGame&&drag&&ST[i+1]?.moves.length&&S.g.get(drag.from)?.color===ST[i].color;
+  resetBoard(keepDrag);S.ph="see";S.i=i;
+  const {s,fen,last,color}=ST[i];
+  if(!keepGame){S.g=new Chess(fen);S.last=last}
+  S.me=lessonLine().length?color:S.g.turn();
+  S.orient=C.o||ST[0].color;S.hl=s.hl||[];S.ar=s.ar||[];
+  $("#lStep").textContent=`보기 ${i+1} / ${ST.length}`;$("#lText").textContent=s.t;$("#lText").hidden=false;$("#lQ").hidden=true;
+  $("#lPrev").disabled=i===0;$("#lNext").textContent=i===ST.length-1?"문제 풀기 →":"다음 →";$("#lNext").disabled=false;
+  msg(lessonLine().length?`${side(S.me)}으로 예시 수를 따라 두세요.`:"");
+  if(drag)S.sel=drag.from;
+  if(lessonLine().length&&S.g.turn()!==S.me){S.pm=pm;reply(lessonLine(),lessonProgress);return}
+  if(keepGame&&i===ST.length-1)S.busy="advance";
+  render(forward&&!keepGame&&ST[i].moves.length?last:null);
+  if(forward&&!keepGame&&last)play(snd(S.g,last));
+  if(pm&&lessonLine().length)tryMove(pm.from,pm.to,true,false);
+  if(keepGame&&i===ST.length-1)later(()=>quiz(0),1000);
+}
+function quiz(qi){
+  resetBoard();S.ph="quiz";S.qi=qi;
+  const q=C.qz[qi];S.g=new Chess(q.fen);S.orient=S.me=S.g.turn();S.last=null;S.hl=[];S.ar=[];
+  $("#lStep").textContent=`문제 ${qi+1} / ${C.qz.length}`;$("#lText").hidden=true;$("#lQ").hidden=false;$("#lQ").innerHTML=`<i class="${S.me}"></i>${side(S.me)} 차례 · ${esc(q.q)}`;
+  $("#lPrev").disabled=false;$("#lNext").textContent="다음 →";$("#lNext").disabled=true;msg("수를 두세요.");render();
+}
 function finish(){S.done=true;const P=lp();P[C.id]=1;lsave(P);const nx=nextOf(C.id);$("#lNext").disabled=true;
   msg(`다 풀었어요. <div class="eacts" style="margin-top:10px">${C.prac?`<a class="btn main" href="${C.prac.includes(".html")?C.prac:"endgame.html?l="+C.prac}">${C.prac.includes("puzzle")?"퍼즐로 더 풀기":"실전에서 해보기"}</a>`:""}${nx?`<a class="btn" href="learn.html?c=${nx.id}">다음: ${esc(nx.ko)}</a>`:""}<button id="lRe">처음부터</button></div>`,"good");
-  $("#lRe").onclick=()=>{S.done=false;see(0)}}
-function lineJudge(m){const q=C.qz[S.qi],want=q.line[S.lp];
-  if(m.san===want||S.g.in_checkmate()){S.lp++;
-    if(S.g.in_checkmate()||S.lp>=q.line.length){S.hl=[];const last=S.qi===C.qz.length-1;msg(`맞아요. ${esc(q.why)}${last?"":`<div class="eacts" style="margin-top:10px"><button class="pri" id="lGo">다음 문제 (Enter)</button></div>`}`,"good");
-      if(last){setTimeout(finish,900);S.busy=true;return}$("#lGo").onclick=()=>quiz(S.qi+1);S.busy=true;$("#lNext").disabled=false;return}
-    S.busy=true;msg("좋아요. 계속 두세요.");setTimeout(()=>{const r=S.g.move(q.line[S.lp]);S.lp++;S.last=r;play(snd(S.g,r));render(r);S.busy=false},500);return}
-  S.miss++;msg(`아니에요. 다른 수를 찾아봐요. <div class="eacts" style="margin-top:10px"><button class="pri" id="lRetry">다시 (Enter)</button><button id="lShow">정답 보기</button></div>`,"bad");
-  $("#lRetry").onclick=retry;$("#lShow").onclick=()=>{retry();const g=new Chess(q.fen),mv=g.move(q.line[0]);if(mv){S.ar=[[mv.from,mv.to]];render()}msg(esc(q.why))}}
-async function judge(m){const q=C.qz[S.qi];if(q.line)return lineJudge(m);
-  if(q.mate&&q.fen.split(" ")[0].replace(/[^a-z]/gi,"").length>7){if(S.g.in_checkmate()){const last=S.qi===C.qz.length-1;msg(`맞아요. ${esc(q.why)}${last?"":`<div class="eacts" style="margin-top:10px"><button class="pri" id="lGo">다음 문제 (Enter)</button></div>`}`,"good");S.busy=true;if(last){setTimeout(finish,900);return}$("#lGo").onclick=()=>quiz(S.qi+1);$("#lNext").disabled=false;return}
-    S.miss++;msg(`${S.g.in_stalemate()?"스테일메이트예요. 비겨요.":"메이트가 아니에요."} <div class="eacts" style="margin-top:10px"><button class="pri" id="lRetry">다시 (Enter)</button><button id="lShow">정답 보기</button></div>`,"bad");$("#lRetry").onclick=retry;$("#lShow").onclick=()=>{retry();msg(esc(q.why))};return}
-  S.busy=true;msg("확인 중...");let j;try{j=await tb(q.fen)}catch(e){S.busy=false;msg("테이블베이스 연결이 안 돼요. 잠시 뒤 다시 해 주세요.","bad");return}
-  const gd=q.mate?j.moves.filter(x=>x.checkmate):goodOf(j),ok=q.mate?S.g.in_checkmate():gd.some(x=>x.san===m.san);
-  if(ok){S.hl=[];const last=S.qi===C.qz.length-1;msg(`맞아요. ${esc(q.why)}${last?"":`<div class="eacts" style="margin-top:10px"><button class="pri" id="lGo">다음 문제 (Enter)</button></div>`}`,"good");
-    if(last){S.busy=false;setTimeout(finish,900);return}$("#lGo").onclick=()=>quiz(S.qi+1);S.busy=true;$("#lNext").disabled=false;return}
-  S.miss++;const mv=j.moves.find(x=>x.san===m.san),c=mv?mv.category:"";
-  const why=S.g.in_stalemate()?"스테일메이트예요. 비겨요.":q.mate?"메이트가 아니에요.":j.category==="win"?(c==="win"?"이 수면 오히려 져요.":"이 수면 이기던 자리가 비겨요."):"이 수면 져요.";
-  msg(`${why} <div class="eacts" style="margin-top:10px"><button class="pri" id="lRetry">다시 (Enter)</button>${S.miss>=1?'<button id="lShow">정답 보기</button>':""}</div>`,"bad");
-  $("#lRetry").onclick=retry;const sb=$("#lShow");if(sb)sb.onclick=()=>{retry();const a=gd[0];if(a){S.ar=[[a.uci.slice(0,2),a.uci.slice(2,4)]];render()}msg(esc(q.why))}}
-function retry(){const q=C.qz[S.qi];S.lp=0;S.g=new Chess(q.fen);S.last=null;S.sel=null;S.busy=false;msg("다시 둬 보세요.");render()}
-function tryMove(from,to,an){if(!live())return false;const ms=S.g.moves({square:from,verbose:true}).filter(m=>m.to===to);if(!ms.length)return false;
-  const m=S.g.move({from,to,promotion:"q"});S.last=m;S.sel=null;S.ar=[];play(snd(S.g,m));render(an?m:null);judge(m);return true}
+  $("#lRe").onclick=()=>see(0)}
+function solved(q){
+  S.busy="advance";S.pm=null;
+  msg(`맞아요. ${esc(q.why)}`,"good");render();
+  later(S.qi+1<C.qz.length?()=>quiz(S.qi+1):finish,850);
+}
+function restore(m,previous,text,hint,sound=true){
+  S.busy="wrong";S.pm=null;S.bad=m.to;
+  if(sound)play("incorrect");
+  msg(esc(text),"bad");render();
+  later(()=>{
+    S.g.undo();S.last=previous;S.bad=null;S.busy=false;
+    if(hint)S.ar=[[hint.from,hint.to]];
+    render(m,true);
+  },330);
+}
+function reply(line,progress){
+  S.busy="reply";render();
+  later(()=>{
+    const m=S.g.move(line[S.lp]);
+    S.busy=false;
+    if(!m){S.pm=null;msg("예시 수순을 불러오지 못했어요.","bad");render();return}
+    S.lp++;S.last=m;play(snd(S.g,m));
+    const pm=S.pm;S.pm=null;
+    if(progress(pm))return;
+    render(m);
+    if(pm&&!tryMove(pm.from,pm.to,true,false))msg("프리무브가 취소됐어요. 수를 두세요.");
+  },450);
+}
+function lessonProgress(pm){
+  const line=lessonLine();
+  if(S.lp>=line.length){see(S.i+1,false,true,pm);return true}
+  if(S.g.turn()!==S.me){reply(line,lessonProgress);return true}
+  msg(`${side(S.me)}으로 계속 두세요.`);
+  return false;
+}
+function quizProgress(){
+  const q=C.qz[S.qi];
+  if(S.g.in_checkmate()||S.lp>=q.line.length){solved(q);return true}
+  if(S.g.turn()!==S.me){msg("좋아요. 상대 차례예요.","good");reply(q.line,quizProgress);return true}
+  msg("계속 두세요.");
+  return false;
+}
+function showQuizHint(q,hint){
+  if(!hint)return;
+  $("#lMsg").insertAdjacentHTML("beforeend",'<div class="eacts" style="margin-top:10px"><button id="lShow">정답 보기</button></div>');
+  $("#lShow").onclick=()=>{S.ar=[[hint.from,hint.to]];msg(esc(q.why));render()};
+}
+async function judge(m,previous,before){
+  const q=C.qz[S.qi];
+  if(q.line){
+    if(m.san===q.line[S.lp]||S.g.in_checkmate()){S.lp++;quizProgress();return}
+    restore(m,previous,"아니에요. 다른 수를 찾아봐요.");
+    showQuizHint(q,new Chess(before).move(q.line[S.lp]));return;
+  }
+  if(q.mate){
+    if(S.g.in_checkmate()){solved(q);return}
+    const position=new Chess(before),hint=position.moves({verbose:true}).find(move=>move.san.endsWith("#"));
+    restore(m,previous,S.g.in_stalemate()?"스테일메이트예요. 비겨요.":"메이트가 아니에요.");
+    showQuizHint(q,hint);return;
+  }
+  S.busy="judge";msg("확인 중…");render();
+  const turn=S.turn;
+  try{
+    const j=await tb(q.fen);
+    if(turn!==S.turn)return;
+    const good=goodOf(j);
+    if(good.some(x=>x.san===m.san)){solved(q);return}
+    const result=j.moves.find(x=>x.san===m.san)?.category;
+    const why=S.g.in_stalemate()?"스테일메이트예요. 비겨요.":j.category==="win"&&result!=="win"?"이 수로 이기는 자리를 놓쳤어요.":"이 수를 두면 져요.";
+    restore(m,previous,why);
+    showQuizHint(q,good[0]&&{from:good[0].uci.slice(0,2),to:good[0].uci.slice(2,4)});
+  }catch(e){if(turn===S.turn)restore(m,previous,"테이블베이스에 연결하지 못했어요. 다시 두세요.",null,false)}
+}
+function tryMove(from,to,an,beep=true){
+  if(!live())return false;
+  const before=S.g.fen(),previous=S.last,expected=S.ph==="see"?lessonLine()[S.lp]:C.qz[S.qi].line?.[S.lp];
+  const legal=S.g.moves({square:from,verbose:true}).filter(m=>m.to===to);
+  const choice=legal.find(m=>m.san===expected)||legal.find(m=>!m.promotion||m.promotion==="q");
+  S.sel=null;
+  if(!choice){if(beep)play("incorrect");render();return false}
+  const m=S.g.move(choice);S.last=m;S.ar=[];
+  if(S.ph==="see"&&expected&&m.san!==expected){restore(m,previous,"아니에요. 예시 수를 다시 두세요.",new Chess(before).move(expected));return true}
+  play(snd(S.g,m));render(an?m:null);
+  if(S.ph==="quiz"){judge(m,previous,before);return true}
+  if(expected){S.lp++;lessonProgress()}
+  else{S.busy="advance";later(nextLesson,200)}
+  return true;
+}
 
 /* 조작 */
-let drag=null,floatEl=null,hov=null;
 function endFloat(){if(floatEl){floatEl.remove();floatEl=null}if(hov){const o=sqEl(hov);if(o)o.classList.remove("hov");hov=null}document.body.classList.remove("grabbing")}
-bEl.addEventListener("pointerdown",e=>{const s=sqAt(e.clientX,e.clientY);if(!s||e.button!==0)return;e.preventDefault();if(!live())return;const me=S.g.turn(),p=S.g.get(s);
-  if(S.sel&&S.sel!==s&&!(p&&p.color===me)&&S.g.moves({square:S.sel,verbose:true}).some(m=>m.to===s)){tryMove(S.sel,s,true);return}
-  if(p&&p.color===me){const was=S.sel===s;S.sel=s;render();const w=bEl.getBoundingClientRect().width/8;floatEl=document.createElement("i");floatEl.className=`pc ${me}${p.type} float`;floatEl.style.width=floatEl.style.height=w+"px";document.body.appendChild(floatEl);
-    drag={from:s,was,x0:e.clientX,y0:e.clientY,moved:false,w};floatEl.style.transform=`translate(${e.clientX-w/2}px,${e.clientY-w/2}px)`;document.body.classList.add("grabbing");const pe=sqEl(s).querySelector(".pc");if(pe)pe.classList.add("ghost")}
-  else{S.sel=null;render()}});
-addEventListener("pointermove",e=>{if(!drag)return;floatEl.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.w/2}px)`;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>3)drag.moved=true;
+function submit(from,to,animate){
+  if(waiting()){
+    const p=S.g.get(from);
+    if(p?.color===S.me&&premoveShape(p,from,to)){
+      S.pm={from,to};S.sel=null;play("premove");
+    }
+    render();return;
+  }
+  tryMove(from,to,animate);
+}
+bEl.addEventListener("contextmenu",e=>e.preventDefault());
+bEl.addEventListener("pointerdown",e=>{
+  const s=sqAt(e.clientX,e.clientY);
+  if(!s||drag||rdrag||![0,2].includes(e.button))return;
+  e.preventDefault();
+  try{bEl.setPointerCapture(e.pointerId)}catch(_){}
+  if(e.button===2||(e.ctrlKey&&/Mac/i.test(navigator.platform))){
+    S.pm=S.sel=null;rdrag={from:s,id:e.pointerId};render();return;
+  }
+  marks.clear();circles.clear();
+  if(!live()&&!waiting()){render();return}
+  const p=S.g.get(s);
+  if(S.sel&&S.sel!==s&&p?.color!==S.me){submit(S.sel,s,true);return}
+  if(waiting())S.pm=null;
+  if(p?.color!==S.me){S.sel=null;render();return}
+  const was=S.sel===s,w=bEl.getBoundingClientRect().width/8;
+  S.sel=s;
+  drag={from:s,id:e.pointerId,was,x0:e.clientX,y0:e.clientY,moved:false,w};
+  floatEl=document.createElement("i");floatEl.className=`pc ${p.color}${p.type} float`;floatEl.style.width=floatEl.style.height=w+"px";document.body.appendChild(floatEl);
+  floatEl.style.transform=`translate(${e.clientX-w/2}px,${e.clientY-w/2}px)`;document.body.classList.add("grabbing");render();
+});
+addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;floatEl.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.w/2}px)`;if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>3)drag.moved=true;
   const t=sqAt(e.clientX,e.clientY);if(t!==hov){if(hov){const o=sqEl(hov);if(o)o.classList.remove("hov")}hov=t;if(t&&t!==drag.from){const n=sqEl(t);if(n)n.classList.add("hov")}}});
-addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;endFloat();const to=sqAt(e.clientX,e.clientY);
-  if(to&&to!==d.from){if(!tryMove(d.from,to,false)){try{if(S.g.moves({square:d.from,verbose:true,legal:false}).some(m=>m.to===to))play("illegal")}catch(_){}render()}return}
-  if(to===d.from&&d.was&&!d.moved)S.sel=null;render()});
+addEventListener("pointerup",e=>{
+  const to=sqAt(e.clientX,e.clientY);
+  if(rdrag?.id===e.pointerId){
+    const {from}=rdrag;rdrag=null;
+    if(to===from){if(circles.has(to))circles.delete(to);else circles.add(to)}
+    else if(to){const key=from+to;if(marks.has(key))marks.delete(key);else marks.set(key,[from,to])}
+    render();return;
+  }
+  if(drag?.id!==e.pointerId)return;
+  const d=drag;drag=null;endFloat();
+  if(to&&to!==d.from){submit(d.from,to,false);return}
+  if(to===d.from&&d.was&&!d.moved)S.sel=null;render();
+});
+bEl.addEventListener("pointercancel",e=>{
+  if(rdrag?.id===e.pointerId)rdrag=null;
+  if(drag?.id===e.pointerId){drag=null;S.sel=null;endFloat();render()}
+});
 $("#lPrev").onclick=()=>{if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else see(ST.length-1)}else see(S.i-1)};
-$("#lNext").onclick=()=>{if(S.ph==="see"){if(S.i<ST.length-1)see(S.i+1,1);else quiz(0)}else if(S.qi<C.qz.length-1&&!$("#lNext").disabled)quiz(S.qi+1)};
-$("#lQuiz").onclick=()=>quiz(0);
+$("#lNext").onclick=()=>{if(S.ph==="see")nextLesson()};
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
   if(e.key==="ArrowRight"&&S.ph==="see"){e.preventDefault();$("#lNext").click()}
   else if(e.key==="ArrowLeft"&&S.ph==="see"){e.preventDefault();if(S.i>0)see(S.i-1)}
-  else if(e.key==="Enter"){const b=$("#lGo")||$("#lRetry");if(b){e.preventDefault();b.click()}}});
+  else if(e.key==="Escape"&&S.pm){S.pm=S.sel=null;render()}});
 $("#lH1").textContent=C.ko;document.title=C.ko+" - 한 수";$("#lName").textContent=C.ko;$("#lGrp").textContent=GRP[C.grp];
 see(0);
 })();

@@ -14,6 +14,40 @@ window.slidePiece=function(boardEl,from,to){try{
   an.onfinish=function(){el.style.zIndex=""}}catch(e){}};
 window.slideMove=function(boardEl,m,back){if(!m||!m.from)return;slidePiece(boardEl,back?m.to:m.from,back?m.from:m.to);
   if(m.flags&&/[kq]/.test(m.flags)){var r=m.color==="w"?"1":"8",k=m.flags.indexOf("k")>=0,rf=(k?"h":"a")+r,rt=(k?"f":"d")+r;slidePiece(boardEl,back?rt:rf,back?rf:rt)}};
+/* 예약 수는 기물의 이동 모양만 먼저 확인하고, 합법 여부는 상대 수가 끝난 뒤 검사한다. */
+window.premoveShape=function(piece,from,to){
+  if(!piece||from===to)return false;
+  const df=to.charCodeAt(0)-from.charCodeAt(0),dr=Number(to[1])-Number(from[1]);
+  const x=Math.abs(df),y=Math.abs(dr);
+  switch(piece.type){
+    case "n":return x*y===2;
+    case "b":return x===y;
+    case "r":return x===0||y===0;
+    case "q":return x===y||x===0||y===0;
+    case "k":return Math.max(x,y)===1||(from===(piece.color==="w"?"e1":"e8")&&x===2&&y===0);
+    case "p":{
+      const forward=piece.color==="w"?1:-1;
+      return (x<=1&&dr===forward)||(x===0&&from[1]===(piece.color==="w"?"2":"7")&&dr===2*forward);
+    }
+    default:return false;
+  }
+};
+window.premovePieceAt=function(game,move,square){
+  if(!move)return game.get(square);
+  const {from,to}=move,piece=game.get(from);
+  if(!piece)return game.get(square);
+  if(square===from)return null;
+  if(square===to)return piece.type==="p"&&/[18]/.test(to[1])?{type:"q",color:piece.color}:piece;
+  if(piece.type==="k"&&Math.abs(to.charCodeAt(0)-from.charCodeAt(0))===2){
+    const rank=from[1],short=to[0]==="g",rookFrom=(short?"h":"a")+rank;
+    const rook=game.get(rookFrom);
+    if(rook?.type==="r"&&rook.color===piece.color){
+      if(square===rookFrom)return null;
+      if(square===(short?"f":"d")+rank)return rook;
+    }
+  }
+  return game.get(square);
+};
 /* 잡은 기물 + 점수 차 (체스닷컴처럼). c 쪽이 잡은 상대 기물과, c가 앞서면 +점수 */
 window.matBar=function(fen,c){var V={p:1,n:3,b:3,r:5,q:9},S={p:8,b:2,n:2,r:2,q:1},K={w:{p:0,n:0,b:0,r:0,q:0},b:{p:0,n:0,b:0,r:0,q:0}};
   for(var ch of fen.split(" ")[0]){var t=ch.toLowerCase();if(V[t]==null)continue;K[ch===t?"b":"w"][t]++}
