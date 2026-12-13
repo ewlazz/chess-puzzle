@@ -200,15 +200,33 @@ const GRP={tactic:"전술",mate:"메이트 패턴",pawn:"엔드게임 · 킹과 
 const lp=()=>{try{return JSON.parse(localStorage.getItem("hansu-egl")||"{}")}catch(e){return {}}};
 const lsave=o=>{try{localStorage.setItem("hansu-egl",JSON.stringify(o))}catch(e){}};
 const nextOf=id=>{const P=lp(),i=CON.findIndex(c=>c.id===id);return CON.slice(i+1).concat(CON.slice(0,i)).find(c=>!P[c.id])||null};
+const MATE_SAFETY={
+  id:"mate-safety",
+  ko:"한 수 메이트를 막는 법",
+  steps:[],
+  qz:[
+    {fen:"3r2k1/p4ppp/Q7/8/8/8/5PPP/6K1 w - - 0 1",title:"킹의 도망갈 칸을 보세요",prompt:"a7 폰이 공짜처럼 보여요. 하지만 백 킹은 폰에 막혀 있고, 흑 룩은 d1에서 메이트할 수 있어요.",q:"메이트를 막는 수를 두세요.",ar:[["d8","d1"]],hl:["d1"],why:"이 수를 두면 흑의 뒷줄 메이트를 피할 수 있어요.",feedback:{h3:"h2가 비어서 킹이 뒷줄을 벗어날 수 있어요.",Qc8:"퀸이 d8 룩을 흑 킹 앞에 묶어서 룩이 d1으로 갈 수 없어요."}},
+    {fen:"4k3/pp3ppp/8/2b5/7q/2N5/PPPPPPPP/3QKB1R w - - 0 1",title:"체크할 기물을 모두 보세요",prompt:"흑 퀸과 비숍이 같은 칸을 노려요. 내 수를 두고 두 기물 모두의 체크를 다시 확인해요.",q:"상대의 모든 한 수 메이트를 막으세요.",why:"퀸과 비숍, 어느 쪽으로 체크해도 메이트가 없어요.",feedback:{g3:"g3 폰이 퀸의 대각선을 막고 퀸을 공격해요.",Ne4:"나이트가 f2를 지켜 체크한 기물을 잡을 수 있어요."}},
+    {fen:"1r4k1/5ppp/7Q/8/8/8/1B3PPP/6K1 b - - 0 1",title:"체크하는 기물을 잡아도 돼요",prompt:"백 퀸과 비숍이 함께 노리는 칸을 보세요. 둘 중 하나를 잡으면 어떻게 될까요?",q:"메이트를 막는 수를 두세요.",why:"백이 다음 수에 퀸으로 체크메이트할 수 없어요.",feedback:{gxh6:"g7 폰으로 퀸을 잡으면 메이트 위협이 사라져요.",Rxb2:"비숍을 잡아 g7의 백 퀸을 지켜 줄 기물을 없앴어요."}},
+    {fen:"6k1/1b3ppp/8/8/8/7q/5PPP/3QR1K1 w - - 0 1",title:"내가 먼저 끝낼 수 있나요?",prompt:"흑은 g2를 노려요. 백이 지금 체크메이트할 수 있다면 상대에게 차례를 주지 않고 끝낼 수 있어요.",q:"내 킹을 지키거나 먼저 메이트하세요.",why:"흑의 g2 메이트를 막았어요. 이 자리에서는 Qd8#이나 Re8#도 가능해요."}
+  ]
+};
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
     Object.entries(GRP).map(([g,t])=>`<h2 class="gsec">${t}</h2><div class="gcards">${CON.filter(c=>c.grp===g).map(c=>{const s=c.steps[0];
       return `<a class="gcard" href="learn.html?c=${c.id}">${miniBoard(s.fen,c.o||s.fen.split(" ")[1],null)}<span><b>${esc(c.ko)}</b>${P[c.id]?"<small>배움</small>":""}</span></a>`}).join("")}</div>`).join("")}};
 
-const CID=new URL(location.href).searchParams.get("c"),C=CON.find(c=>c.id===CID);
-if(!C){document.body.classList.add("m-list");const el=$("#cList");if(el)el.innerHTML=window.EGL.list();return}
+const CID=new URL(location.href).searchParams.get("c"),course=CID===MATE_SAFETY.id,C=course?MATE_SAFETY:CON.find(c=>c.id===CID);
+if(!C){
+  document.body.classList.add("m-list");
+  const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
+  const start=$("#courseStart");
+  if(start&&lp()[MATE_SAFETY.id])start.textContent="다시 학습하기 →";
+  return;
+}
 document.body.classList.add("m-learn");
+if(course)document.body.classList.add("m-course");
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
 let soundOn=true;try{soundOn=localStorage.getItem("hansu-sound")!=="off"}catch(e){}
@@ -236,6 +254,8 @@ for(const s of C.steps){
 }
 const S={ph:"see",i:0,qi:0,g:null,orient:"w",sel:null,last:null,ar:[],hl:[],busy:false,done:false,me:"w",lp:0,pm:null,bad:null,turn:0,timer:0};
 const marks=new Map(),circles=new Set();
+const courseMistakes=new Set();
+let courseReview=false;
 let drag=null,rdrag=null,floatEl=null,hov=null;
 const order=()=>{const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)a.push(F[S.orient==="w"?c:7-c]+(S.orient==="w"?8-r:r+1));return a};
 const sqEl=s=>bEl.querySelector(`[data-sq="${s}"]`);
@@ -291,18 +311,39 @@ function see(i,forward=false,keepGame=false,pm=null){
 }
 function quiz(qi){
   resetBoard();S.ph="quiz";S.qi=qi;
-  const q=C.qz[qi];S.g=new Chess(q.fen);S.orient=S.me=S.g.turn();S.last=null;S.hl=[];S.ar=[];
-  $("#lStep").textContent=`문제 ${qi+1} / ${C.qz.length}`;$("#lText").hidden=true;$("#lQ").hidden=false;$("#lQ").innerHTML=`<i class="${S.me}"></i>${side(S.me)} 차례 · ${esc(q.q)}`;
-  $("#lPrev").disabled=false;$("#lNext").textContent="다음 →";$("#lNext").disabled=true;msg("수를 두세요.");render();
+  const q=C.qz[qi];S.g=new Chess(q.fen);S.orient=S.me=S.g.turn();S.last=null;S.hl=q.hl||[];S.ar=q.ar||[];
+  $("#lStep").textContent=course?`${qi+1} / ${C.qz.length}`:`문제 ${qi+1} / ${C.qz.length}`;
+  $("#lText").hidden=!course;
+  if(course){
+    $("#lName").textContent=q.title;
+    $("#lText").textContent=q.prompt;
+    $("#courseProgress").value=qi+1;
+    $("#courseProgress").hidden=false;
+  }
+  $("#lQ").hidden=false;$("#lQ").innerHTML=`<i class="${S.me}"></i>${side(S.me)} 차례 · ${esc(q.q)}`;
+  $("#lPrev").disabled=course&&(qi===0||courseReview);$("#lNext").textContent=course&&(courseReview||qi===C.qz.length-1)?"결과 보기 →":"다음 →";$("#lNext").disabled=true;msg(course?"":"수를 두세요.");render();
 }
 function finish(){S.done=true;const P=lp();P[C.id]=1;lsave(P);const nx=nextOf(C.id);$("#lNext").disabled=true;
+  if(course){
+    courseReview=false;
+    $("#lName").textContent="학습 완료";
+    $("#lText").textContent="실전에서는 기물을 놓기 전에 한 번 더 물어보세요. ‘이 수를 두면 상대가 어디서 체크메이트하지?’";
+    $("#lQ").hidden=true;
+    const review=courseMistakes.size?`<div class="eacts course-review"><span>다시 볼 자리</span>${[...courseMistakes].sort((a,b)=>a-b).map(i=>`<button data-review="${i}">${i+1}번</button>`).join("")}</div>`:"";
+    msg(`첫 시도 성공 ${C.qz.length-courseMistakes.size} / ${C.qz.length}${review}<div class="eacts"><button id="lRe">처음부터</button><a class="btn" href="learn.html">학습 홈</a></div>`,"good");
+    $("#lRe").onclick=()=>{courseMistakes.clear();quiz(0)};
+    $("#lMsg").querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{courseReview=true;quiz(Number(b.dataset.review))});
+    return;
+  }
   msg(`다 풀었어요. <div class="eacts" style="margin-top:10px">${C.prac?`<a class="btn main" href="${C.prac.includes(".html")?C.prac:"endgame.html?l="+C.prac}">${C.prac.includes("puzzle")?"퍼즐로 더 풀기":"실전에서 해보기"}</a>`:""}${nx?`<a class="btn" href="learn.html?c=${nx.id}">다음: ${esc(nx.ko)}</a>`:""}<button id="lRe">처음부터</button></div>`,"good");
   $("#lRe").onclick=()=>see(0)}
-function solved(q){
+function solved(q,feedback=q.why){
   S.busy="advance";S.pm=null;
-  msg(`맞아요. ${esc(q.why)}`,"good");render();
-  later(S.qi+1<C.qz.length?()=>quiz(S.qi+1):finish,850);
+  msg(`맞아요. ${esc(feedback)}`,"good");render();
+  if(course)$("#lNext").disabled=false;
+  later(advanceQuiz,course?2700:850);
 }
+function advanceQuiz(){if(!courseReview&&S.qi+1<C.qz.length)quiz(S.qi+1);else finish()}
 function restore(m,previous,text,hint,sound=true){
   S.busy="wrong";S.pm=null;S.bad=m.to;
   if(sound)play("incorrect");
@@ -347,6 +388,16 @@ function showQuizHint(q,hint){
 }
 async function judge(m,previous,before){
   const q=C.qz[S.qi];
+  if(course){
+    if(S.g.in_checkmate()){solved(q,"먼저 체크메이트했어요. 상대에게 다음 차례가 없어요.");return}
+    const mates=S.g.moves({verbose:true}).filter(move=>move.san.endsWith("#"));
+    if(!mates.length){solved(q,q.feedback?.[m.san]||q.why);return}
+    if(!courseReview)courseMistakes.add(S.qi);
+    const threat=mates[0];
+    const replies=mates.map(move=>move.san).join(", ");
+    restore(m,previous,`이 수 뒤에는 ${replies} 메이트예요. 화살표를 보고 다시 두세요.`,threat);
+    return;
+  }
   if(q.line){
     if(m.san===q.line[S.lp]||S.g.in_checkmate()){S.lp++;quizProgress();return}
     restore(m,previous,"아니에요. 다른 수를 찾아봐요.");
@@ -377,7 +428,7 @@ function tryMove(from,to,an,beep=true){
   const legal=S.g.moves({square:from,verbose:true}).filter(m=>m.to===to);
   const choice=legal.find(m=>m.san===expected)||legal.find(m=>!m.promotion||m.promotion==="q");
   S.sel=null;
-  if(!choice){if(beep)play("incorrect");render();return false}
+  if(!choice){if(beep){play("incorrect");if(course&&!courseReview)courseMistakes.add(S.qi)}render();return false}
   const m=S.g.move(choice);S.last=m;S.ar=[];
   if(S.ph==="see"&&expected&&m.san!==expected){restore(m,previous,"아니에요. 예시 수를 다시 두세요.",new Chess(before).move(expected));return true}
   play(snd(S.g,m));render(an?m:null);
@@ -439,12 +490,12 @@ bEl.addEventListener("pointercancel",e=>{
   if(rdrag?.id===e.pointerId)rdrag=null;
   if(drag?.id===e.pointerId){drag=null;S.sel=null;endFloat();render()}
 });
-$("#lPrev").onclick=()=>{if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else see(ST.length-1)}else see(S.i-1)};
-$("#lNext").onclick=()=>{if(S.ph==="see")nextLesson()};
+$("#lPrev").onclick=()=>{if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
+$("#lNext").onclick=()=>{if(S.ph==="see")nextLesson();else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
   if(e.key==="ArrowRight"&&S.ph==="see"){e.preventDefault();$("#lNext").click()}
   else if(e.key==="ArrowLeft"&&S.ph==="see"){e.preventDefault();if(S.i>0)see(S.i-1)}
   else if(e.key==="Escape"&&S.pm){S.pm=S.sel=null;render()}});
-$("#lH1").textContent=C.ko;document.title=C.ko+" - 한 수";$("#lName").textContent=C.ko;$("#lGrp").textContent=GRP[C.grp];
-see(0);
+$("#lH1").textContent=C.ko;document.title=C.ko+" - 한 수";$("#lName").textContent=C.ko;$("#lGrp").textContent=course?"한 수 메이트 방어":GRP[C.grp];
+if(course)quiz(0);else see(0);
 })();

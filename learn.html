@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개념 - 한 수</title>
+<title>체스 학습 - 한 수</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..900&display=swap" rel="stylesheet">
@@ -61,6 +61,35 @@ header .nav,footer .wrap{max-width:1440px}
 #lb8 .s8.lbad::after{content:"";position:absolute;inset:0;background:#c4302b77;pointer-events:none}
 .eacts a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;border:1px solid #C4C9DC;color:#242942;font-weight:700;font-size:15px;text-decoration:none}
 .eacts a.btn.pri{background:#242942;border-color:#242942;color:#EFF0F6}
+.course-home{max-width:1060px;margin:0 auto}
+.course-feature{margin:22px 0 28px;padding:clamp(24px,5vw,52px);border:1px solid var(--line);border-left:4px solid var(--acc);background:#f7f7fc}
+.course-feature p{max-width:36em;margin:12px 0 0;color:var(--muted);font-size:17px}
+.course-feature .course-meta{font-size:15px;font-weight:700;color:var(--ink)}
+.course-feature .btn{display:inline-flex;align-items:center;min-height:46px;margin-top:20px;padding:0 20px;text-decoration:none;font-weight:800}
+.concept-index{border-top:1px solid var(--line)}
+.concept-index>summary{cursor:pointer;padding:14px 0;font-size:16px;font-weight:750}
+.m-course #learnSec{padding-top:clamp(18px,3vw,42px)}
+.m-course .egrid{grid-template-columns:minmax(0,610px) minmax(0,510px);grid-template-areas:"heading heading" "board panel";max-width:1160px;justify-content:center;gap:16px clamp(20px,4vw,46px)}
+.m-course #lH1{grid-area:heading;font-size:clamp(26px,4vw,42px)!important;margin:0}
+.m-course .lesson-board{display:contents}
+.m-course .lesson-board-content{grid-area:board}
+.m-course .epanel{grid-area:panel;padding:0;gap:8px}
+.m-course #lGrp{display:none}
+.m-course #lName{font-size:clamp(20px,2.5vw,27px);line-height:1.25;margin:8px 0 0}
+.m-course #lStep{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+#courseProgress{width:100%;height:6px;accent-color:var(--acc)}
+.m-course .ltext{font-size:17px;line-height:1.5}
+.m-course .egoal{font-size:16px;line-height:1.4;margin:2px 0 0}
+.m-course .emsg{font-size:16px;min-height:0;margin-top:4px}
+.m-course .emsg .eacts{margin-top:12px}
+.course-review{align-items:center}
+.course-review button{padding:0 12px}
+@media(max-width:760px){
+  .m-course .egrid{grid-template-columns:minmax(0,510px);grid-template-areas:"heading" "panel" "board";row-gap:10px}
+  .m-course .epanel{gap:5px}
+  .m-course .ltext,.m-course .emsg{font-size:16px}
+  .m-course .emsg{padding:8px 10px}
+}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#EFF0F6">
@@ -77,18 +106,30 @@ header .nav,footer .wrap{max-width:1440px}
 </header>
 <main>
 <section class="band eb" id="listSec">
-  <div class="ewrap"><h1>개념</h1><div id="cList"></div></div>
+  <div class="ewrap course-home">
+    <h1>체스 학습</h1>
+    <article class="course-feature" aria-labelledby="courseTitle">
+      <h2 id="courseTitle">한 수 메이트를 막는 법</h2>
+      <p>유리한 자리에서도 내 수를 두기 전에, 상대가 다음 수에 체크메이트할 수 있는지 확인하는 연습이에요.</p>
+      <p class="course-meta">4개 포지션 · 약 3분</p>
+      <a id="courseStart" class="btn main" href="learn.html?c=mate-safety">학습 시작 →</a>
+    </article>
+    <details class="concept-index"><summary>다른 개념 찾아보기</summary><div id="cList"></div></details>
+  </div>
 </section>
 <section class="band eb" id="learnSec">
   <div class="egrid">
-    <div>
+    <div class="lesson-board">
       <h1 id="lH1">엔드게임</h1>
-      <div class="wood"><div class="aboard"><div class="ab8" id="lb8" aria-label="배우기 보드"></div><svg class="amarks" id="lmarks" viewBox="0 0 8 8" aria-hidden="true"></svg></div></div>
-      <div class="ebar lbar"><button id="lPrev">← 이전</button><button id="lNext">다음 →</button></div>
+      <div class="lesson-board-content">
+        <div class="wood"><div class="aboard"><div class="ab8" id="lb8" aria-label="배우기 보드"></div><svg class="amarks" id="lmarks" viewBox="0 0 8 8" aria-hidden="true"></svg></div></div>
+        <div class="ebar lbar"><button id="lPrev">← 이전</button><button id="lNext">다음 →</button></div>
+      </div>
     </div>
     <div class="epanel">
-      <div class="etop"><a class="lnk" href="learn.html">← 개념 목록</a><p class="estat" id="lGrp"></p><p class="ename" id="lName"></p></div>
+      <div class="etop"><a class="lnk" href="learn.html">← 학습 홈</a><p class="estat" id="lGrp"></p><p class="ename" id="lName"></p></div>
       <p class="estat" id="lStep"></p>
+      <progress id="courseProgress" max="4" value="1" aria-label="학습 진행" hidden></progress>
       <p class="ltext" id="lText"></p>
       <p class="egoal" id="lQ" hidden></p>
       <div class="emsg" id="lMsg" aria-live="polite" hidden></div>
@@ -104,6 +145,6 @@ header .nav,footer .wrap{max-width:1440px}
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
-<script src="js/eg-learn.js?v=52"></script>
+<script src="js/eg-learn.js?v=53"></script>
 </body>
 </html>
