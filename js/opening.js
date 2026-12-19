@@ -286,7 +286,7 @@ function showOpeningVideos(){
   const panel=$("#oVideos"),list=$("#oVideoList");
   const played=line.slice(0,idx),selected=MODE==="study"?ST.cur?.mv:null;
   const path=selected&&played.every((move,i)=>selected[i]===move)?selected:played;
-  const videos=QZ?.on?[]:window.openingVideoLessons(path);
+  const videos=DR.on||QZ?.on?[]:window.openingVideoLessons(path);
   panel.hidden=!videos.length;
   const links=videos.map(({id,title,author,time})=>{
     const url=new URL("https://www.youtube.com/watch");
@@ -457,6 +457,7 @@ let eT=0;function engine(){clearTimeout(eT);const fen=fenAt(),g=new Chess(fen);
   $("#oEng").innerHTML='<p class="cnt">엔진 계산 중…</p>';eT=setTimeout(()=>E.init().then(()=>{if(fenAt()===fen)E.go(fen)}).catch(()=>{$("#oEng").textContent=""}),150)}
 /* 연습: 받은 수순(prefix)이 있으면 그 순서대로, 끝나면 마스터 게임에서 많이 둔 수로 이어감 */
 function drill(){
+  showOpeningVideos();
   const el=$("#tDrill");
   if(!DR.on){el.innerHTML=`<div class="pr"><div class="seg" id="drC"><button class="chip" data-c="w" aria-pressed="${DR.color==="w"}">백으로</button><button class="chip" data-c="b" aria-pressed="${DR.color==="b"}">흑으로</button></div>
     <button class="bgo" id="drGo">지금 위치부터 연습</button></div>`;return}
@@ -513,7 +514,7 @@ async function dStep(){
   else{const nm=!prefix&&!DR.rep&&Openings.at(fenAt());dMsg(`상대: ${m.san}${nm&&nm.name?" · "+(Openings.ko(nm.name)||nm.name):""} · 내 차례예요.`)}
   if(pm&&!tryMove(pm.from,pm.to,true)){dMsg("프리무브가 취소됐어요. 내 차례예요.");if(DR.tree&&DR.learn)trGuide(m.san)}
 }
-function el2(){$("#tDrill").innerHTML=`<div class="pr"><div class="prm good">${esc(DR.msg)}</div>${DR.tree?`<div class="racts">${DR.learn?'<button class="bgo" data-trre="T">이제 외워서 두기</button><button class="chip" data-trre="L">다시 배우기</button>':'<button class="bgo" data-trre="T">다시</button><button class="chip" data-trre="L">배우기로</button>'}<button class="chip" data-stbk="1">갈래로</button></div>`:DR.rep?`<button class="bgo" data-redo="${DR.color}">다시 연습</button>`:'<button class="bgo" id="drGo">다시 연습</button>'}</div>`}
+function el2(){showOpeningVideos();$("#tDrill").innerHTML=`<div class="pr"><div class="prm good">${esc(DR.msg)}</div>${DR.tree?`<div class="racts">${DR.learn?'<button class="bgo" data-trre="T">이제 외워서 두기</button><button class="chip" data-trre="L">다시 배우기</button>':'<button class="bgo" data-trre="T">다시</button><button class="chip" data-trre="L">배우기로</button>'}<button class="chip" data-stbk="1">갈래로</button></div>`:DR.rep?`<button class="bgo" data-redo="${DR.color}">다시 연습</button>`:'<button class="bgo" id="drGo">다시 연습</button>'}</div>`}
 $("#tDrill").addEventListener("click",e=>{const r=e.target.closest("[data-redo]");if(!r)return;const R=reps().filter(x=>x.color===r.dataset.redo&&x.moves.length).map(x=>x.moves);if(!R.length)return;DR={on:true,color:r.dataset.redo,hits:0,miss:0,busy:false,msg:"",rep:R};line=[];idx=0;orient=DR.color;refresh();drill();dStep()});
 async function dCheck(m,fenBefore){
   const session=DR,pos=idx;
@@ -629,7 +630,7 @@ $("#bStart").onclick=()=>kstep("Home");$("#bBack").onclick=()=>kstep("ArrowLeft"
 $("#bFlip").onclick=()=>{orient=orient==="w"?"b":"w";render()};
 document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key==="Escape"&&DR.pm){DR.pm=null;sel=null;render();return}
-  const step=i=>{if(DR.on){if(DR.busy)return;const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;stepSnd(was);render();info();showOpeningVideos();drill();return}go(i)};
+  const step=i=>{if(DR.on){if(DR.busy)return;const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;stepSnd(was);render();info();drill();return}go(i)};
   if(e.key==="ArrowLeft"){step(idx-1);e.preventDefault()}else if(e.key==="ArrowRight"){step(idx+1);e.preventDefault()}else if(e.key==="Home"){step(0);e.preventDefault()}else if(e.key==="End"){step(line.length);e.preventDefault()}});
 /* 시작: 목록 화면 / ?study=id 공부 화면 / ?line=e4,c5 자유 탐색 */
 stTop();
