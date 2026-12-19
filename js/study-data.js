@@ -1,6 +1,16 @@
 /* 오프닝 공부 데이터. 수순과 평가는 Stockfish 19 깊이 18로 확인함.
    notes의 키는 몇 번째 수(반수) 뒤에 보여 줄지. gam은 이 오프닝을 고르는 수의 위치(0부터, 레이팅별 채택률 계산용). tags: bee(낮은 레이팅에서 승률 좋음), chad(전설의 갬빗) */
 window.STUDY=[
+{id:"alapin",ko:"시실리안 알라핀",en:"Sicilian Defense: Alapin Variation",eco:"B22",side:"w",tags:[],
+ one:"2.c3로 d4를 준비해요. 흑의 두 가지 중앙 반격에 어떻게 대응하는지 배워요.",
+ trunk:"e4 c5 c3",gam:2,
+ notes:{2:"흑이 c5로 백의 d4 전진을 견제해요.",3:"c3 폰으로 d4를 받쳐요. 흑은 d5나 Nf6로 중앙을 바로 압박할 수 있어요."},
+ lines:[
+  {id:"d5",ko:"2…d5",sub:"중앙 폰 교환 뒤 기물 전개",moves:"d5 exd5 Qxd5 d4 Nf6 Nf3",
+   notes:{4:"흑이 d5로 중앙을 바로 열어요.",5:"e폰으로 교환해요.",6:"여기서는 흑 퀸이 다시 잡았어요.",7:"c3 폰이 받치는 d4에 중앙 폰을 세워요.",9:"나이트를 내보내 d4를 지키고 캐슬링을 준비해요."}},
+  {id:"nf6",ko:"2…Nf6",sub:"e5로 나이트를 밀고 d4",moves:"Nf6 e5 Nd5 d4 cxd4 cxd4",
+   notes:{4:"흑 나이트가 e4를 공격해요.",5:"e5로 밀어 나이트를 공격하고 공간을 얻어요.",6:"흑 나이트가 d5에 자리 잡아요.",7:"d4로 e5를 지켜요.",9:"c폰으로 다시 잡으면 d4와 e5의 중앙 폰이 남아요."}}
+ ]},
 {id:"greco",ko:"그레코 갬빗",en:"Italian Game: Classical Variation, Greco Gambit",eco:"C54",side:"w",tags:["chad"],
  one:"중앙 폰 두 개 밀고 e4를 줘요. 개발 앞서서 흑 킹 노리기",
  trunk:"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O",thumb:13,gam:12,

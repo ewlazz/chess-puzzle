@@ -32,6 +32,13 @@
 .oline button{border:0;background:var(--soft);color:var(--ink);border-radius:6px;padding:3px 7px;font:inherit}
 .oline button.on{background:var(--acc);color:var(--accink)}
 .oline em{font-style:normal;color:var(--muted)}
+.opening-videos{border-block:1px solid var(--line);padding:12px 0}
+.opening-videos h2{font-size:16px!important;line-height:1.4;margin:0 0 4px}
+.opening-videos ul{list-style:none;margin:0;padding:0}
+.opening-video{min-height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 6px;color:var(--ink);font-size:15px;text-decoration:none}
+.opening-video:hover{background:var(--soft)}
+.opening-video small{display:block;margin-top:2px;color:var(--muted);font-size:13px;line-height:1.4}
+.opening-video .video-time{color:var(--acc);font-size:14px;white-space:nowrap}
 .otabs{display:flex;gap:6px;flex-wrap:wrap}
 .eng2{font-size:14px;color:var(--muted)}.eng2 b{color:var(--ink)}
 .xt{width:100%;border-collapse:collapse;font-size:14px}
@@ -179,6 +186,10 @@
       <div class="osearch"><input id="oq" placeholder="오프닝 이름이나 ECO 코드 (예: Sicilian, B90)" autocomplete="off" spellcheck="false" aria-label="오프닝 검색"><div class="ores" id="ores" hidden></div></div>
       <div class="oname2" id="oName"></div>
       <div class="oline" id="oLine"></div>
+      <section class="opening-videos" id="oVideos" aria-labelledby="oVideosTitle" hidden>
+        <h2 id="oVideosTitle">관련 강의 영상</h2>
+        <ul id="oVideoList"></ul>
+      </section>
       <div class="oeng" id="oEng"></div>
       <div class="otabs" role="tablist"><button class="tab" data-t="ex" aria-selected="true">수 통계</button><button class="tab" data-t="games" aria-selected="false">대표 게임</button><button class="tab" data-t="drill" aria-selected="false">연습</button><button class="tab" data-t="saved" aria-selected="false">저장</button></div>
       <div id="tEx"></div>
@@ -201,7 +212,8 @@
 <script src="js/theme.js"></script>
 <script src="js/common.js?v=52"></script>
 <script src="js/openings.js"></script>
-<script src="js/study-data.js"></script>
-<script src="js/opening.js?v=52"></script>
+<script src="js/study-data.js?v=54"></script>
+<script src="js/opening-videos.js?v=54"></script>
+<script src="js/opening.js?v=54"></script>
 </body>
 </html>

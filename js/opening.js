@@ -89,7 +89,7 @@ $("#oLine").onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.
 function go(i){if(DR.on&&DR.busy)return;const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;marks.clear();circ.clear();stepSnd(was);refresh()}
 /* 수순을 넘길 때도 소리: 앞으로 가면 그 수 소리, 뒤로 가면 기본 소리 */
 function stepSnd(was){if(idx===was)return;if(idx<was){play("move-self");if(was-idx===1){const g=game(idx),m=g.move(line[idx]);if(m)animNext={m,back:true}}return}const g=game(idx-1),m=g.move(line[idx-1]);if(!m)return;if(idx-was===1)animNext={m};const k=snd(m,g);play(k==="move-self"&&m.color!==orient?"move-opponent":k)}
-function refresh(){render();info();if(MODE==="ex")explore();engine();if(tab==="games")games();stNote();if(MODE==="tree")treePanel()}
+function refresh(){render();info();if(MODE==="ex")explore();engine();if(tab==="games")games();stNote();showOpeningVideos();if(MODE==="tree")treePanel()}
 function setLine(sans){if(DR.on){DR.on=false;drill()}line=sans.slice();idx=line.length;sel=null;marks.clear();circ.clear();refresh()}
 function pushMove(san){if(line[idx]===san){idx++}else{line=line.slice(0,idx);line.push(san);idx++}}
 /* 수 통계 */
@@ -282,6 +282,21 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-fk]");if(!
 const fenOf=(mv,n)=>{const g=new Chess();for(let i=0;i<n;i++)g.move(mv[i]);return g.fen()};
 document.addEventListener("click",e=>{if(e.target.closest("#liGo2"))LI.login()});
 function stSet(o,l){const mv=stFull(o,l);ST.cur={key:o.id+"/"+(l?l.id:"_"),o,l,mv,notes:stNotes(o,l),name:l?l.ko:"공통 수순"}}
+function showOpeningVideos(){
+  const panel=$("#oVideos"),list=$("#oVideoList");
+  const played=line.slice(0,idx),selected=MODE==="study"?ST.cur?.mv:null;
+  const path=selected&&played.every((move,i)=>selected[i]===move)?selected:played;
+  const videos=QZ?.on?[]:window.openingVideoLessons(path);
+  panel.hidden=!videos.length;
+  const links=videos.map(({id,title,author,time})=>{
+    const url=new URL("https://www.youtube.com/watch");
+    url.searchParams.set("v",id);
+    if(time)url.searchParams.set("t",`${time}s`);
+    const chapter=time?`${Math.floor(time/60)}:${String(time%60).padStart(2,"0")}`:"";
+    return `<li><a class="opening-video" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer"><span><strong>${esc(title)}</strong><small>${esc(author.name)} · ${esc(author.lang)} · ${esc(author.detail)}</small></span><span class="video-time">${chapter?esc(chapter):"YouTube"} ↗</span></a></li>`;
+  }).join("");
+  if(list.dataset.links!==links){list.innerHTML=links;list.dataset.links=links}
+}
 function stView(o,l,at,noScroll){stSet(o,l);DR.on=false;if(QZ)QZ.on=false;orient=o.side;line=ST.cur.mv.slice();idx=at!=null?at:l?Math.max(0,stBase(o,ST.cur.mv)):0;sel=null;marks.clear();circ.clear();
   if(tab!=="study")showTab("study");else study();refresh();
   if(!noScroll&&innerWidth<=980){const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh"))||64;scrollTo({top:$("#ob8").getBoundingClientRect().top+scrollY-hh-8,behavior:"smooth"})}}
@@ -336,6 +351,11 @@ function treePanel(){if(!TR.trie)return;const path=line.slice(0,idx),r=TR.root,R
   $("#stTop").innerHTML=`<a class="lnk" href="opening.html">← 오프닝 목록</a><div class="tcrumb">${cr.join('<span>›</span>')}</div>`;
   let here=null;for(let k=idx;k>=R.length&&!here;k--)here=nameAt(k);
   const st=trStudy(path),key=fen+"|"+TR.more;
+  const branches=st?.lines.filter(l=>{
+    const moves=stFull(st,l);
+    return path.length>stBase(st,moves)&&path.slice(0,Math.min(path.length,moves.length)).every((move,i)=>moves[i]===move);
+  })||[];
+  const branch=branches.length===1?branches[0]:null;
   const draw=j=>{const tot=j?j.white+j.draws+j.black:0,K=trKidsAll(path,fen,j);
     const top=K.filter(x=>x.c>=Math.max(5,tot*.01)).slice(0,10),rest=K.filter(x=>!top.includes(x));
     const item=k=>{const sp=trPasses(path.concat(k.chain)),m=k.m,c=k.c;
@@ -343,7 +363,7 @@ function treePanel(){if(!TR.trie)return;const path=line.slice(0,idx),r=TR.root,R
     const mr=myRec(path),drb=`<div class="trdr"><button class="bgo" data-tdrill="L">따라 두며 배우기</button><button class="chip" data-tdrill="T">외워서 두기</button><span class="cnt">이 자리부터 ${CK[r.side]}으로</span></div>`;
     el.innerHTML=(here?`<div class="trh"><b>${esc(Openings.ko(here.name)||here.name)}</b><small>${esc(here.name)}${here.eco?" · "+esc(here.eco):""}</small></div>`:"")+
       (mr&&mr.n?`<div class="mybox"><small>${esc(MY.user)} · 최근 3달 이 자리까지 온 판</small>${(r.side==="b"?["b","w"]:["w","b"]).filter(c=>mr[c].n).map(c=>{const x=mr[c],v=myVerdict(x);return `<div class="myl${v==="강함"?" st":v==="공부 필요"?" wk":""}"><b>${CK[c]}으로 ${x.n}판</b><span>${x.w}승 ${x.d}무 ${x.l}패 · 점수 ${Math.round(x.sc*100)}%</span><em>${v||(x.n<5?"판수 적음":"")}</em></div>`}).join("")}</div>`:"")+
-      drb+(st?`<a class="stgo" href="opening.html?study=${st.id}">${st.tags.includes("chad")?CHAD("상남자 라인"):""}<b>${esc(st.ko)} 공부하기</b><span>변화 ${st.lines.length}개 · 수마다 설명 · 연습</span></a>`:"")+
+      drb+(st?`<a class="stgo" href="opening.html?study=${st.id}${branch?`&amp;variation=${branch.id}`:""}">${st.tags.includes("chad")?CHAD("상남자 라인"):""}<b>${esc(st.ko)} 공부하기</b><span>변화 ${st.lines.length}개 · 수마다 설명 · 연습</span></a>`:"")+
       (K.length?`<p class="cnt trq">다음 갈림길 · 오른쪽 숫자는 마스터 게임에서 이 수를 둔 비율</p><div class="stlist">${top.map(item).join("")}${TR.more?rest.map(item).join(""):""}</div>${rest.length?`<button class="chip" data-tmore="1">${TR.more?"접기":`드물게 두는 수 ${rest.length}개 더 보기`}</button>`:""}`:(j?'<p class="cnt">여기서 더 갈라지는 수가 없어요.</p>':'<p class="cnt">불러오는 중…</p>'))};
   if(TR.lastKey!==key){TR.lastKey=key;draw(trStats&&trStats.fen===fen?trStats.j:null)}
   clearTimeout(TR.T);TR.T=setTimeout(()=>trMasters(fen).then(j=>{if(game().fen()!==fen)return;trStats={fen,j};draw(j);TR.lastKey=key;drawArrows()}),200);
@@ -609,7 +629,7 @@ $("#bStart").onclick=()=>kstep("Home");$("#bBack").onclick=()=>kstep("ArrowLeft"
 $("#bFlip").onclick=()=>{orient=orient==="w"?"b":"w";render()};
 document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key==="Escape"&&DR.pm){DR.pm=null;sel=null;render();return}
-  const step=i=>{if(DR.on){if(DR.busy)return;const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;stepSnd(was);render();info();drill();return}go(i)};
+  const step=i=>{if(DR.on){if(DR.busy)return;const was=idx;idx=Math.max(0,Math.min(line.length,i));sel=null;stepSnd(was);render();info();showOpeningVideos();drill();return}go(i)};
   if(e.key==="ArrowLeft"){step(idx-1);e.preventDefault()}else if(e.key==="ArrowRight"){step(idx+1);e.preventDefault()}else if(e.key==="Home"){step(0);e.preventDefault()}else if(e.key==="End"){step(line.length);e.preventDefault()}});
 /* 시작: 목록 화면 / ?study=id 공부 화면 / ?line=e4,c5 자유 탐색 */
 stTop();
@@ -621,7 +641,7 @@ if(MODE==="tree"){const r=(window.OROOTS||[]).find(x=>x.id===SP0.get("tree"));TR
   Openings.load().then(()=>{if(!r){$("#tStudy").innerHTML='<p class="cnt">없는 오프닝이에요.</p>';return}TR.trie=trBuild(r);
     const at=(SP0.get("at")||"").split(",").filter(Boolean),base=r.moves.split(" "),g=new Chess(),ok=[];for(const x of at.length?at:base){const m=g.move(x);if(!m)break;ok.push(m.san)}
     line=ok.length>=base.length?ok:base;idx=line.length;refresh()})}
-else if(MODE==="study"){const o=stObj();if(o){$("#oH1").innerHTML=esc(o.ko)+stBadge(o);document.title=o.ko+" - 한 수"}Openings.load().then(()=>{if(o)stView(o,null,0,true);else{showTab("study")}})}
+else if(MODE==="study"){const o=stObj();if(o){$("#oH1").innerHTML=esc(o.ko)+stBadge(o);document.title=o.ko+" - 한 수"}Openings.load().then(()=>{if(o){const l=o.lines.find(x=>x.id===SP0.get("variation"));stView(o,l||null,l?null:0,true)}else{showTab("study")}})}
 else Promise.all([Openings.load(),LI.ready]).then(()=>{if(LI.tok&&SRC==="m"&&LI.fresh){SRC="1600";try{localStorage.setItem("hansu-src",SRC)}catch(e){}}
   const q=new URL(location.href).searchParams.get("line");
   const sp=new URL(location.href).searchParams,dr=sp.get("drill");
