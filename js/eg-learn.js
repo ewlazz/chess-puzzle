@@ -203,6 +203,7 @@ const nextOf=id=>{const P=lp(),i=CON.findIndex(c=>c.id===id);return CON.slice(i+
 const MATE_SAFETY={
   id:"mate-safety",
   ko:"한 수 메이트를 막는 법",
+  recap:"실전에서는 기물을 놓기 전에 한 번 더 물어보세요. ‘이 수를 두면 상대가 어디서 체크메이트하지?’",
   steps:[],
   qz:[
     {fen:"3r2k1/p4ppp/Q7/8/8/8/5PPP/6K1 w - - 0 1",title:"킹의 도망갈 칸을 보세요",prompt:"a7 폰이 공짜처럼 보여요. 하지만 백 킹은 폰에 막혀 있고, 흑 룩은 d1에서 메이트할 수 있어요.",q:"메이트를 막는 수를 두세요.",ar:[["d8","d1"]],hl:["d1"],why:"이 수를 두면 흑의 뒷줄 메이트를 피할 수 있어요.",feedback:{h3:"h2가 비어서 킹이 뒷줄을 벗어날 수 있어요.",Qc8:"퀸이 d8 룩을 흑 킹 앞에 묶어서 룩이 d1으로 갈 수 없어요."}},
@@ -211,22 +212,37 @@ const MATE_SAFETY={
     {fen:"6k1/1b3ppp/8/8/8/7q/5PPP/3QR1K1 w - - 0 1",title:"내가 먼저 끝낼 수 있나요?",prompt:"흑은 g2를 노려요. 백이 지금 체크메이트할 수 있다면 상대에게 차례를 주지 않고 끝낼 수 있어요.",q:"내 킹을 지키거나 먼저 메이트하세요.",why:"흑의 g2 메이트를 막았어요. 이 자리에서는 Qd8#이나 Re8#도 가능해요."}
   ]
 };
+const QUEEN_MATE={
+  id:"queen-mate",
+  ko:"킹과 퀸으로 메이트하기",
+  steps:[],
+  qz:[
+    {fen:"6k1/8/2Q5/8/3K4/8/8/8 w - - 0 1",title:"퀸을 나이트 거리에"},
+    {fen:"8/7k/5Q2/8/3K4/8/8/8 w - - 2 2",title:"킹 데려오기"},
+    {title:"랜덤 메이트"}
+  ]
+};
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
     Object.entries(GRP).map(([g,t])=>`<h2 class="gsec">${t}</h2><div class="gcards">${CON.filter(c=>c.grp===g).map(c=>{const s=c.steps[0];
       return `<a class="gcard" href="learn.html?c=${c.id}">${miniBoard(s.fen,c.o||s.fen.split(" ")[1],null)}<span><b>${esc(c.ko)}</b>${P[c.id]?"<small>배움</small>":""}</span></a>`}).join("")}</div>`).join("")}};
 
-const CID=new URL(location.href).searchParams.get("c"),course=CID===MATE_SAFETY.id,C=course?MATE_SAFETY:CON.find(c=>c.id===CID);
+const CID=new URL(location.href).searchParams.get("c"),course=[QUEEN_MATE,MATE_SAFETY].find(c=>c.id===CID),C=course||CON.find(c=>c.id===CID);
 if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
-  const start=$("#courseStart");
-  if(start&&lp()[MATE_SAFETY.id])start.textContent="다시 학습하기 →";
+  const progress=lp();
+  for(const [id,selector] of [[QUEEN_MATE.id,"#queenCourseStart"],[MATE_SAFETY.id,"#courseStart"]]){
+    const start=$(selector);
+    if(start&&progress[id])start.textContent="다시 학습하기 →";
+  }
   return;
 }
 document.body.classList.add("m-learn");
 if(course)document.body.classList.add("m-course");
+const queenCourse=course===QUEEN_MATE;
+if(queenCourse)document.body.classList.add("m-queen");
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
 let soundOn=true;try{soundOn=localStorage.getItem("hansu-sound")!=="off"}catch(e){}
@@ -257,6 +273,79 @@ const marks=new Map(),circles=new Set();
 const courseMistakes=new Set();
 let courseReview=false;
 let drag=null,rdrag=null,floatEl=null,hov=null;
+const queen={table:null,loading:null,show:false,hint:null,finish:false,pool:[],previous:null,played:new Map()};
+const queenCage=["g8","h7"], queenTarget="e7";
+const positionKey=g=>g.fen().split(" ").slice(0,2).join(" ");
+const kingDistance=(a,b)=>Math.max(Math.abs(fi(a)-fi(b)),Math.abs(Number(a[1])-Number(b[1])));
+function loadQueenTable(){
+  if(queen.table)return Promise.resolve(true);
+  if(!queen.loading)queen.loading=new Promise(resolve=>{
+    let worker;
+    try{worker=new Worker("js/queen-mate-worker.js?v=1")}catch(e){resolve(false);return}
+    const end=table=>{clearTimeout(timeout);worker.terminate();queen.table=table;resolve(!!table)};
+    const timeout=setTimeout(()=>end(null),5000);
+    worker.onmessage=e=>end(e.data);
+    worker.onerror=e=>{e.preventDefault();end(null)};
+  }).finally(()=>{queen.loading=null});
+  return queen.loading;
+}
+function queenDistance(g){
+  let w,q,b;
+  g.board().forEach((row,r)=>row.forEach((p,f)=>{
+    if(p){const at=(7-r)*8+f;if(p.type==="q")q=at;else if(p.color==="w")w=at;else b=at}
+  }));
+  return q===undefined?0:queen.table[((w*64+q)*64+b)*2+(g.turn()==="b"?1:0)];
+}
+function noteQueenPosition(){const k=positionKey(S.g);queen.played.set(k,(queen.played.get(k)||0)+1)}
+const queenRepeated=g=>(queen.played.get(positionKey(g))||0)>=2;
+function blackQueenReply(g,moves=g.moves({verbose:true})){
+  let reply=null,highest=-1;
+  for(const m of moves){
+    g.move(m);
+    const d=queenDistance(g),score=!d||queenRepeated(g)?Infinity:d;
+    g.undo();
+    if(score>highest){highest=score;reply=m}
+  }
+  return {reply,highest};
+}
+function queenScore(g){
+  if(g.in_checkmate())return 1;
+  const d=queenDistance(g);
+  if(!d||queenRepeated(g)||Number(g.fen().split(" ")[4])+d-1>100)return 0;
+  return blackQueenReply(g).highest===Infinity?0:d;
+}
+function randomQueenFen(){
+  // Start with forced mates in three to seven moves, not a one-move puzzle.
+  const pool=queen.pool;
+  if(!pool.length)for(let i=0;i<64**3;i++)if(queen.table[i*2]>=6&&queen.table[i*2]<=14&&i!==queen.previous)pool.push(i);
+  const n=Math.floor(Math.random()*pool.length),i=pool[n];
+  pool[n]=pool[pool.length-1];pool.pop();queen.previous=i;
+  const pieces={ [i>>12]:"K",[(i>>6)&63]:"Q",[i&63]:"k" };
+  const rows=[];
+  for(let r=7;r>=0;r--){
+    let row="",empty=0;
+    for(let f=0;f<8;f++){
+      const p=pieces[r*8+f];
+      if(!p){empty++;continue}
+      row+=(empty||"")+p;empty=0;
+    }
+    rows.push(row+(empty||""));
+  }
+  return rows.join("/")+" w - - 0 1";
+}
+function queenRecommendation(){
+  if(S.qi===0)return {from:"c6",to:"f6"};
+  let best=null, score=Infinity;
+  const moves=S.g.moves({verbose:true});
+  for(const m of moves){
+    if(S.qi===1&&!queen.finish&&(m.piece!=="k"||kingDistance(m.to,queenTarget)>=kingDistance(m.from,queenTarget)))continue;
+    S.g.move(m);
+    const d=S.qi===1&&!queen.finish?(S.g.moves().length===1?kingDistance(m.to,queenTarget)+1:0):queenScore(S.g);
+    S.g.undo();
+    if(d&&d<score){score=d;best=m}
+  }
+  return best;
+}
 const order=()=>{const a=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)a.push(F[S.orient==="w"?c:7-c]+(S.orient==="w"?8-r:r+1));return a};
 const sqEl=s=>bEl.querySelector(`[data-sq="${s}"]`);
 function sqAt(x,y){const b=bEl.getBoundingClientRect(),c=Math.floor((x-b.left)/b.width*8),r=Math.floor((y-b.top)/b.height*8);if(c<0||c>7||r<0||r>7)return null;return F[S.orient==="w"?c:7-c]+(S.orient==="w"?8-r:r+1)}
@@ -268,14 +357,22 @@ function arrowSvg(from,to,col){const d=s=>{const f=fi(s),r=+s[1];return S.orient
 function render(an,back=false){const g=S.g,dots=S.sel&&(live()||waiting())?targets(S.sel):[];let chk=null;
   if(g.in_check())for(const s of order()){const p=g.get(s);if(p&&p.type==="k"&&p.color===g.turn())chk=s}
   bEl.innerHTML=order().map((s,n)=>{const p=premovePieceAt(g,S.pm,s),r=Math.floor(n/8),c=n%8,dark=(fi(s)+ +s[1])%2===1;
-    const cls=["s8",dark?"d":"l",S.last&&(S.last.from===s||S.last.to===s)?"lm":"",S.hl.includes(s)?"hl":"",S.pm&&(S.pm.from===s||S.pm.to===s)?"pre":"",S.bad===s?"lbad":"",S.sel===s?"sel":"",chk===s?"chk":"",p&&(live()||waiting())&&p.color===S.me?"own":""].join(" ");
+    const cage=queenCourse&&S.hl.includes(s), from=queenCourse&&queen.hint?.from===s, to=queenCourse&&queen.hint?.to===s;
+    const cls=["s8",dark?"d":"l",S.last&&(S.last.from===s||S.last.to===s)?"lm":"",!queenCourse&&S.hl.includes(s)?"hl":"",S.pm&&(S.pm.from===s||S.pm.to===s)?"pre":"",S.bad===s?"lbad":"",S.sel===s?"sel":"",chk===s?"chk":"",p&&(live()||waiting())&&p.color===S.me?"own":""].join(" ");
     const co=(c===0?`<span class="co r">${s[1]}</span>`:"")+(r===7?`<span class="co f">${s[0]}</span>`:"");
     const dot=dots.includes(s)?(p?'<b class="cp8"></b>':'<b class="dt8"></b>'):"";
     const mark=circles.has(s)?'<span class="mk" style="background:#6A80B4"></span>':"";
-    return `<div class="${cls}" data-sq="${s}">${mark}${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
-  mk.innerHTML=S.ar.map(([a,b])=>arrowSvg(a,b,"#5C54D6")).join("")+Array.from(marks.values(),([a,b])=>arrowSvg(a,b,"#242942")).join("");
+    const guide=(cage?'<span class="qcage"></span>':"")+(from||to?`<span class="qhint ${from?"from":"to"}"></span>`:"");
+    return `<div class="${cls}" data-sq="${s}">${mark}${guide}${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
+  mk.innerHTML=S.ar.map(([a,b])=>arrowSvg(a,b,"#5C54D6")).join("")+(queenCourse&&queen.hint?`<g class="recommendation">${arrowSvg(queen.hint.from,queen.hint.to,"#00756D")}</g>`:"")+Array.from(marks.values(),([a,b])=>`<g class="user-arrow">${arrowSvg(a,b,"#242942")}</g>`).join("");
+  if(queenCourse){
+    const hint=$("#queenHint");
+    hint.disabled=!live();
+    hint.setAttribute("aria-pressed",String(!!queen.hint));
+    hint.textContent=queen.hint?"추천 수 숨기기":"추천 수 보기";
+  }
   if(an)slideMove(bEl,an,back)}
-const msg=(t,c)=>{const e=$("#lMsg");e.hidden=!t;e.className="emsg"+(c?" "+c:"");e.innerHTML=t};
+const msg=(t,c)=>{const e=$(queenCourse?"#queenFeedback":"#lMsg");e.hidden=!t;e.className="emsg"+(c?" "+c:"");e.innerHTML=t};
 const side=c=>c==="w"?"백":"흑";
 
 function resetBoard(keepDrag=false){
@@ -310,6 +407,7 @@ function see(i,forward=false,keepGame=false,pm=null){
   if(keepGame&&i===ST.length-1)later(()=>quiz(0),1000);
 }
 function quiz(qi){
+  if(queenCourse){queenQuiz(qi);return}
   resetBoard();S.ph="quiz";S.qi=qi;
   const q=C.qz[qi];S.g=new Chess(q.fen);S.orient=S.me=S.g.turn();S.last=null;S.hl=q.hl||[];S.ar=q.ar||[];
   $("#lStep").textContent=course?`${qi+1} / ${C.qz.length}`:`문제 ${qi+1} / ${C.qz.length}`;
@@ -317,6 +415,7 @@ function quiz(qi){
   if(course){
     $("#lName").textContent=q.title;
     $("#lText").textContent=q.prompt;
+    $("#courseProgress").max=C.qz.length;
     $("#courseProgress").value=qi+1;
     $("#courseProgress").hidden=false;
   }
@@ -327,7 +426,7 @@ function finish(){S.done=true;const P=lp();P[C.id]=1;lsave(P);const nx=nextOf(C.
   if(course){
     courseReview=false;
     $("#lName").textContent="학습 완료";
-    $("#lText").textContent="실전에서는 기물을 놓기 전에 한 번 더 물어보세요. ‘이 수를 두면 상대가 어디서 체크메이트하지?’";
+    $("#lText").textContent=course.recap;
     $("#lQ").hidden=true;
     const review=courseMistakes.size?`<div class="eacts course-review"><span>다시 볼 자리</span>${[...courseMistakes].sort((a,b)=>a-b).map(i=>`<button data-review="${i}">${i+1}번</button>`).join("")}</div>`:"";
     msg(`첫 시도 성공 ${C.qz.length-courseMistakes.size} / ${C.qz.length}${review}<div class="eacts"><button id="lRe">처음부터</button><a class="btn" href="learn.html">학습 홈</a></div>`,"good");
@@ -351,8 +450,89 @@ function restore(m,previous,text,hint,sound=true){
   later(()=>{
     S.g.undo();S.last=previous;S.bad=null;S.busy=false;
     if(hint)S.ar=[[hint.from,hint.to]];
+    if(queenCourse&&queen.show)queen.hint=queenRecommendation();
     render(m,true);
   },330);
+}
+async function queenQuiz(qi){
+  resetBoard();S.ph="quiz";S.qi=qi;S.last=null;S.hl=[];S.ar=[];S.me=S.orient="w";
+  queen.finish=false;queen.show=qi===0;queen.hint=null;queen.played.clear();
+  const q=C.qz[qi];
+  $("#lName").textContent=q.title;
+  $("#lStep").textContent=`${qi+1} / ${C.qz.length}`;
+  $("#courseProgress").max=C.qz.length;$("#courseProgress").value=qi+1;$("#courseProgress").hidden=false;
+  $("#lQ").hidden=true;$("#lText").hidden=true;
+  $("#lPrev").disabled=qi===0;msg("");
+  if(qi===2){
+    S.busy="load";render();
+    msg("준비 중…");
+    const turn=S.turn,ok=await loadQueenTable();
+    if(turn!==S.turn)return;
+    if(!ok){
+      msg('연습을 불러오지 못했어요. <button class="btn" id="queenRetry">다시 시도</button>',"bad");
+      $("#queenRetry").onclick=()=>queenQuiz(qi);
+      return;
+    }
+    msg("");S.busy=false;
+  }
+  S.g=new Chess(q.fen||randomQueenFen());noteQueenPosition();
+  if(qi===0){queen.hint=queenRecommendation();loadQueenTable()}
+  if(qi===1)S.hl=queenCage;
+  render();
+}
+function queenDone(){
+  S.done=true;S.busy=false;S.pm=null;queen.hint=null;S.hl=[];
+  const P=lp();P[C.id]=1;lsave(P);
+  msg('<strong>체크메이트!</strong><div class="eacts"><button class="pri" id="queenAgain">새 배치 →</button></div>',"good");
+  $("#queenAgain").onclick=()=>queenQuiz(2);
+  render();
+}
+function queenReply(m,after){
+  S.busy="reply";render();
+  later(()=>{
+    S.g.move(m);noteQueenPosition();S.last=m;play(snd(S.g,m));
+    const pm=S.pm;S.pm=null;S.busy=false;
+    if(after?.())return;
+    render(m);
+    if(pm)tryMove(pm.from,pm.to,true,false);
+  },380);
+}
+async function judgeQueen(m,previous){
+  const g=S.g, moves=g.moves({verbose:true});
+  if(g.in_stalemate()){restore(m,previous,"스테일메이트 · 체크 없음");return}
+  if(moves.some(x=>x.captured==="q")){restore(m,previous,"퀸이 잡혀요.");return}
+  if(S.qi===0){
+    if(m.piece!=="q"||m.to!=="f6"){restore(m,previous,"흑 킹을 두 칸에 가둬요.");return}
+    S.hl=queenCage;queen.show=false;msg("");play(snd(g,m));
+    queenReply(moves[0],()=>{quiz(1);return true});return;
+  }
+  if(S.qi===1&&!queen.finish){
+    if(m.piece!=="k"||kingDistance(m.to,queenTarget)>=kingDistance(m.from,queenTarget)||moves.length!==1){
+      restore(m,previous,"퀸은 두고 킹만 움직여요.");return;
+    }
+    noteQueenPosition();msg("");play(snd(g,m));
+    queenReply(moves[0],()=>{
+      if(m.to===queenTarget){
+        queen.finish=true;S.hl=[];
+        $("#lName").textContent="메이트하기";
+      }
+      return false;
+    });return;
+  }
+  if(g.in_checkmate()){
+    play(snd(g,m));
+    if(S.qi===1){quiz(2);return}
+    queenDone();return;
+  }
+  if(!queen.table){
+    S.busy="load";render();
+    const turn=S.turn,ready=await loadQueenTable();
+    if(turn!==S.turn)return;
+    if(!ready){restore(m,previous,"판정 준비가 안 됐어요. 다시 두세요.",null,false);return}
+  }
+  if(!queenScore(g)){restore(m,previous,"이 수는 무승부예요.");return}
+  noteQueenPosition();msg("");play(snd(g,m));
+  queenReply(blackQueenReply(g,moves).reply);
 }
 function reply(line,progress){
   S.busy="reply";render();
@@ -388,6 +568,7 @@ function showQuizHint(q,hint){
 }
 async function judge(m,previous,before){
   const q=C.qz[S.qi];
+  if(queenCourse){await judgeQueen(m,previous);return}
   if(course){
     if(S.g.in_checkmate()){solved(q,"먼저 체크메이트했어요. 상대에게 다음 차례가 없어요.");return}
     const mates=S.g.moves({verbose:true}).filter(move=>move.san.endsWith("#"));
@@ -428,10 +609,12 @@ function tryMove(from,to,an,beep=true){
   const legal=S.g.moves({square:from,verbose:true}).filter(m=>m.to===to);
   const choice=legal.find(m=>m.san===expected)||legal.find(m=>!m.promotion||m.promotion==="q");
   S.sel=null;
-  if(!choice){if(beep){play("incorrect");if(course&&!courseReview)courseMistakes.add(S.qi)}render();return false}
+  if(!choice){if(beep){play("incorrect");if(course&&!queenCourse&&!courseReview)courseMistakes.add(S.qi)}render();return false}
   const m=S.g.move(choice);S.last=m;S.ar=[];
+  if(queenCourse){queen.hint=null;if(S.qi!==0)queen.show=false}
   if(S.ph==="see"&&expected&&m.san!==expected){restore(m,previous,"아니에요. 예시 수를 다시 두세요.",new Chess(before).move(expected));return true}
-  play(snd(S.g,m));render(an?m:null);
+  if(!queenCourse)play(snd(S.g,m));
+  render(an?m:null);
   if(S.ph==="quiz"){judge(m,previous,before);return true}
   if(expected){S.lp++;lessonProgress()}
   else{S.busy="advance";later(nextLesson,200)}
@@ -492,10 +675,14 @@ bEl.addEventListener("pointercancel",e=>{
 });
 $("#lPrev").onclick=()=>{if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
 $("#lNext").onclick=()=>{if(S.ph==="see")nextLesson();else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
+$("#queenHint").onclick=()=>{
+  if(!queenCourse||!live())return;
+  queen.show=!queen.show;queen.hint=queen.show?queenRecommendation():null;render();
+};
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
   if(e.key==="ArrowRight"&&S.ph==="see"){e.preventDefault();$("#lNext").click()}
   else if(e.key==="ArrowLeft"&&S.ph==="see"){e.preventDefault();if(S.i>0)see(S.i-1)}
   else if(e.key==="Escape"&&S.pm){S.pm=S.sel=null;render()}});
-$("#lH1").textContent=C.ko;document.title=C.ko+" - 한 수";$("#lName").textContent=C.ko;$("#lGrp").textContent=course?"한 수 메이트 방어":GRP[C.grp];
+$("#lH1").textContent=C.ko;document.title=C.ko+" - 한 수";$("#lName").textContent=C.ko;$("#lGrp").textContent=course?"학습 예제":GRP[C.grp];
 if(course)quiz(0);else see(0);
 })();
