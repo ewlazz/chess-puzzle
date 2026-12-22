@@ -66,6 +66,16 @@ header .nav,footer .wrap{max-width:1440px}
 .course-feature p{max-width:36em;margin:12px 0 0;color:var(--muted);font-size:17px}
 .course-feature .course-meta{font-size:15px;font-weight:700;color:var(--ink)}
 .course-feature .btn{display:inline-flex;align-items:center;min-height:46px;margin-top:20px;padding:0 20px;text-decoration:none;font-weight:800}
+.course-feature{position:relative;min-height:236px;padding-right:calc(clamp(24px,5vw,52px) + 200px)}
+.course-feature .lpic{position:absolute;top:50%;right:clamp(24px,5vw,52px);width:180px;transform:translateY(-50%)}
+@media(max-width:640px){.course-feature{min-height:0;padding-right:140px}.course-feature .lpic{right:20px;width:108px}}
+.lpic{position:relative;aspect-ratio:1}
+.lpic8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:100%}
+.lpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
+.lcard{display:block;color:#242942;text-decoration:none;font-size:16px;line-height:1.35}
+.lcard b{display:block;margin-top:8px}.lcard small{color:#505A82}
+.lcard:hover .lpic{outline:3px solid #5C54D6}
+@media(max-width:760px){.lpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .concept-index{border-top:1px solid var(--line)}
 .concept-index>summary{cursor:pointer;padding:14px 0;font-size:16px;font-weight:750}
 .m-course #learnSec{padding-top:clamp(18px,3vw,42px)}
@@ -143,24 +153,28 @@ header .nav,footer .wrap{max-width:1440px}
 <section class="band eb" id="listSec">
   <div class="ewrap course-home">
     <h1>체스 학습</h1>
-    <article class="course-feature" aria-labelledby="queenCourseTitle">
+    <article class="course-feature" data-course="queen-mate" aria-labelledby="queenCourseTitle">
       <h2 id="queenCourseTitle">킹과 퀸으로 메이트하기</h2>
       <p class="course-meta">3단계 · 랜덤 연습</p>
-      <a id="queenCourseStart" class="btn main" href="learn.html?c=queen-mate">학습 시작 →</a>
+      <a class="btn main" href="learn.html?c=queen-mate">학습 시작 →</a>
     </article>
-    <article class="course-feature" aria-labelledby="courseTitle">
+    <article class="course-feature" data-course="mate-safety" aria-labelledby="courseTitle">
       <h2 id="courseTitle">한 수 메이트를 막는 법</h2>
       <p>유리한 자리에서도 내 수를 두기 전에, 상대가 다음 수에 체크메이트할 수 있는지 확인하는 연습이에요.</p>
       <p class="course-meta">4개 포지션 · 약 3분</p>
-      <a id="courseStart" class="btn main" href="learn.html?c=mate-safety">학습 시작 →</a>
+      <a class="btn main" href="learn.html?c=mate-safety">학습 시작 →</a>
     </article>
-    <article class="course-feature" aria-labelledby="staleTitle">
+    <article class="course-feature" data-course="stalemate" aria-labelledby="staleTitle">
       <h2 id="staleTitle">스테일메이트</h2>
-            <a id="staleCourseStart" class="btn main" href="learn.html?c=stalemate">학습 시작 →</a>
+            <a class="btn main" href="learn.html?c=stalemate">학습 시작 →</a>
     </article>
-    <article class="course-feature" aria-labelledby="epTitle">
+    <article class="course-feature" data-course="en-passant" aria-labelledby="epTitle">
       <h2 id="epTitle">앙파상</h2>
-      <a id="epCourseStart" class="btn main" href="learn.html?c=en-passant">학습 시작 →</a>
+      <a class="btn main" href="learn.html?c=en-passant">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="castling" aria-labelledby="castleTitle">
+      <h2 id="castleTitle">캐슬링</h2>
+      <a class="btn main" href="learn.html?c=castling">학습 시작 →</a>
     </article>
     <details class="concept-index"><summary>다른 개념 찾아보기</summary><div id="cList"></div></details>
   </div>
@@ -194,7 +208,7 @@ header .nav,footer .wrap{max-width:1440px}
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
-<script src="js/stalemate.js?v=4"></script>
-<script src="js/eg-learn.js?v=62"></script>
+<script src="js/board-marks.js?v=1"></script>
+<script src="js/eg-learn.js?v=63"></script>
 </body>
 </html>
