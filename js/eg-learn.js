@@ -65,23 +65,6 @@ const CON=[
   {fen:"7k/4K3/6P1/8/8/8/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Kf6. Kf7은 스테일메이트예요."},
   {fen:"k7/8/1K1Q4/8/8/8/8/8 w - - 0 1",q:"한 수에 메이트하세요.",mate:1,why:"Qd8이나 Qf8. Qc7은 스테일메이트예요."},
   {fen:"7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",q:"한 수에 메이트하세요.",mate:1,why:"Qf8. Qf7은 스테일메이트예요."}]},
- {id:"wrongb",grp:"minor",ko:"잘못된 색 비숍",steps:[
-  {fen:"k7/8/1K6/P7/8/8/3B4/8 w - - 0 1",hl:["a8"],t:"a8은 흰 칸인데 비숍은 검은 칸 비숍이에요. 흑 킹이 a8에 들어가면 쫓아낼 방법이 없어서 비겨요. 비숍이 하나 더 있어도 마찬가지예요."},
-  {fen:"k7/8/1K6/P7/8/8/4B3/8 w - - 0 1",hl:["a8"],t:"흰 칸 비숍이면 a8을 체크로 쫓아낼 수 있어서 이겨요. a줄, h줄 폰은 승진 칸 색을 먼저 봐요."}],
- qz:[
-  {fen:"4k3/8/8/P7/5K2/4B3/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"a6. 흑 킹이 a8에 오기 전에 폰부터 밀어요. 비숍으로는 a8을 지킬 수 없어요."},
-  {fen:"8/8/8/P6K/2k4B/8/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"a6. 흑 킹이 b6로 오기 전에 밀어야 해요."},
-  {fen:"8/4K3/8/P2k4/8/B7/8/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Kc6로 b7, a8 쪽 구석을 향해요. 구석에만 들어가면 비겨요."}]},
- {id:"qvp",grp:"minor",ko:"퀸 대 7단 폰",o:"w",steps:[
-  {fen:"K7/8/8/8/8/8/3pk3/7Q w - - 0 1",t:"d폰이 7단까지 왔어요. 퀸은 체크를 이어서 흑 킹을 폰 앞으로 몰아넣어요."},
-  {m:"Qe4+ Kf1 Qd3+ Ke1 Qe3+ Kd1",hl:["d1"],t:"흑 킹이 d1에서 폰 앞을 막았어요. 이번 한 수는 승진을 못 해요."},
-  {m:"Kb7",t:"그 틈에 백 킹이 한 칸 다가와요. 이걸 되풀이하면 킹이 도착해서 이겨요."},
-  {fen:"K7/8/8/8/1Q6/8/1kp5/8 b - - 0 1",t:"c폰과 a폰은 달라요. 흑 킹이 a1 구석으로 가면 퀸이 폰을 잡는 순간 스테일메이트예요."},
-  {m:"Ka1",hl:["a1"],t:"Ka1. 이제 Qxc2는 스테일메이트예요."},
-  {m:"Qa3+ Kb1 Qb3+ Ka1",t:"체크해도 다시 a1로 가요. 백 킹이 멀면 비겨요."}],
- qz:[
-  {fen:"K7/8/8/8/8/8/3pk3/7Q w - - 0 1",q:"이기려면 어떤 수부터?",why:"체크예요. Qe4+, Qh2+처럼 체크를 이어서 흑 킹을 d1으로 몰아요. 체크가 아니면 바로 승진해요."},
-  {fen:"8/8/3K4/6Q1/8/8/2pk4/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Kd1. 폰 옆을 지켜야 해요. 멀어지면 퀸이 폰을 잡아요."}]},
  {id:"behind",grp:"rook",ko:"룩은 통과폰 뒤에",prac:"rup",steps:[
   {fen:"r5k1/8/8/P7/8/8/5PK1/1R6 w - - 0 1",ar:[["b1","a1"]],t:"룩은 통과폰 뒤에 둬요. 폰이 나갈수록 내 룩이 다닐 길은 길어지고, 폰 앞의 상대 룩은 갇혀요."},
   {m:"Ra1",t:"Ra1. 흑 룩은 a8에 묶이고 백 킹은 자유롭게 움직여요."},
@@ -1095,7 +1078,7 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list)];
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list),...OTHER_LESSONS];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -1115,8 +1098,8 @@ if(!C){
   const rooks=[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
   const defense=[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS];
   const plans=STRATEGY.flatMap(g=>g.list);
-  const tactics=COURSES.filter(c=>![...mates,...basics,...pawns,...rooks,...defense,...ROOK_LESSONS,...plans].includes(c));
-  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],...STRATEGY.map(g=>[g.t,g.list]),["폰 엔드게임",pawns],["룩 엔드게임",rooks],["룩 엔드게임 심화",ROOK_LESSONS]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  const tactics=COURSES.filter(c=>![...mates,...basics,...pawns,...rooks,...defense,...ROOK_LESSONS,...OTHER_LESSONS,...plans].includes(c));
+  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],...STRATEGY.map(g=>[g.t,g.list]),["폰 엔드게임",pawns],["룩 엔드게임",rooks],["룩 엔드게임 심화",ROOK_LESSONS],["다른 엔드게임",OTHER_LESSONS]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
