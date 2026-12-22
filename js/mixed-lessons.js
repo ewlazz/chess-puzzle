@@ -55,6 +55,42 @@ const MIXED_LESSONS=[
   ]
 },
 {
+  id:"tactics-mix-4",
+  ko:"전술 종합 (4)",
+  pic:{fen:"2kr3r/ppp2ppp/2n5/3P4/2Bq4/1Pb5/PBP3QP/2K2R2 w - - 0 20",at:"a4"},
+  steps:[],
+  qz:[
+    {fen:"8/p1R5/4pk2/5pq1/P2P4/5K2/4RPP1/8 b - - 3 40",goal:"line",line:["Qg4+","Ke3","Qe4+","Kd2","Qf4+","Kd3","Qxc7"],end:"−+",tag:"포크",q:"이기는 수를 두세요."},
+    {fen:"r6r/pp2qk1p/2p2np1/4p3/2b1P2Q/2N1P3/PPP3PP/3R1RK1 w - - 6 16",goal:"line",line:["Rxf6+","Qxf6","Rd7+","Ke8","Qxf6"],tag:"디플렉션",q:"이기는 수를 두세요."},
+    {fen:"6k1/p7/3Q2p1/2p1n3/4P3/3P4/3qBKP1/8 b - - 0 37",goal:"line",line:["Qf4+","Ke1","Nf3+","Bxf3","Qxd6"],end:"−+",tag:"디스커버드 어택",q:"이기는 수를 두세요."},
+    {fen:"6k1/p4pp1/1p2p2p/4P2P/Pb1RP2N/2r2Q2/2q2PP1/6K1 w - - 1 31",goal:"line",line:["Rd8+","Bf8","Ng6","Rc8","Ne7+"],tag:"핀",q:"이기는 수를 두세요."},
+    {fen:"2kr3r/ppp2ppp/2n5/3P4/2Bq4/1Pb5/PBP3QP/2K2R2 w - - 0 20",goal:"line",line:["Qh3+","Kb8","Bxc3","Qc5","dxc6"],tag:"사잇수",q:"이기는 수를 두세요."},
+    {fen:"r4rk1/1qpbbppp/p2p1n2/1p4B1/4P3/PPN2N2/1P3PPP/R2QR1K1 w - - 5 15",goal:"line",line:["e5","dxe5","Bxf6","Bxf6","Qxd7"],tag:"수비수 잡기",q:"이기는 수를 두세요."},
+    {fen:"6k1/4n1b1/8/1Q1Pp3/4NqPp/5p1P/rB3K2/4RB2 b - - 2 37",goal:"line",line:["Rxb2+","Qxb2","Qh2+","Kxf3","Qxb2"],end:"−+",tag:"스큐어",q:"이기는 수를 두세요."},
+    {fen:"3r1rk1/Qbq2ppp/2p1n3/R2NP3/3P4/5N2/1P3PPP/2R3K1 b - - 0 22",goal:"line",line:["Rxd5","Rxd5","Ra8","Qxa8+","Bxa8"],end:"−+",tag:"기물 트래핑",q:"이기는 수를 두세요."},
+    {fen:"4r1k1/p4pp1/8/2Qp4/3N1qb1/2P5/PP4PP/5RK1 b - - 1 30",goal:"line",line:["Qe3+","Kh1","Qf2","Rg1","Re1"],end:"−+",tag:"클리어런스",q:"이기는 수를 두세요."},
+    {fen:"r5k1/p4p2/1p2rqPQ/8/1P1p4/P5R1/6PK/8 w - - 3 36",goal:"line",line:["gxf7+","Kxf7","Qh7+","Ke8","Rg8+"],tag:"어트랙션",q:"이기는 수를 두세요."}
+  ]
+},
+{
+  id:"tactics-mix-5",
+  ko:"전술 종합 (5)",
+  pic:{fen:"1r3rk1/p3p1b1/2p3qp/4N3/B7/8/PPPQ2P1/2KR3R b - - 0 21",at:"e8"},
+  steps:[],
+  qz:[
+    {fen:"8/1p2k1pp/p1p2n2/2PpN3/5QB1/4P3/PP3KPP/3q4 b - - 8 26",goal:"line",line:["Ne4+","Qxe4","Qd2+","Be2","dxe4"],end:"−+",tag:"사잇수",q:"이기는 수를 두세요."},
+    {fen:"3r3k/3bbpp1/2p5/r4B2/Pp1N4/n7/1B3PPP/R2R2K1 w - - 2 33",goal:"line",line:["Bxd7","Rxd7","Nxc6","Rxd1+","Rxd1","Ra6","Nxe7"],tag:"수비수 잡기",q:"이기는 수를 두세요."},
+    {fen:"4r3/1p4kp/2p3p1/p2pPq2/P5b1/2N1Q3/1PP2P2/R3R1K1 b - - 0 24",goal:"line",line:["Bf3","Ne2","Qh3","Qxf3","Qxf3"],end:"−+",tag:"클리어런스",q:"이기는 수를 두세요."},
+    {fen:"2r1r2k/1b3Qp1/pp1bp3/3pNq2/3P1P2/P1P4P/1P5K/2R1R3 w - - 1 32",goal:"line",line:["Qxf5","exf5","Nf7+","Kg8","Nxd6","Rxe1","Rxe1"],tag:"포크",q:"이기는 수를 두세요."},
+    {fen:"1r3rk1/p3p1b1/2p3qp/4N3/B7/8/PPPQ2P1/2KR3R b - - 0 21",goal:"line",line:["Bxe5","Bb3+","Rxb3","axb3","Bf4","Kb1","Bxd2"],end:"−+",tag:"핀",q:"이기는 수를 두세요."},
+    {fen:"R2rr3/1k4pp/1p1b1p2/1Q1p4/1P3P2/2q5/6PP/5R1K w - - 2 29",goal:"line",line:["Qxd5+","Qc6","Ra7+","Kxa7","Qxc6"],tag:"디플렉션",q:"이기는 수를 두세요."},
+    {fen:"r3q1k1/1Qb3p1/4pp1p/3n4/3P1N2/6P1/PP5P/K2R3R b - - 1 28",goal:"line",line:["Qa4","a3","Rb8","Qxb8+","Bxb8"],end:"−+",tag:"기물 트래핑",q:"이기는 수를 두세요."},
+    {fen:"r4q1k/pQ1R4/5rp1/4p3/3nP1P1/6P1/PP4K1/4R3 w - - 4 28",goal:"line",line:["Rh7+","Kg8","Rh8+","Kxh8","Rh1+"],tag:"어트랙션",q:"이기는 수를 두세요."},
+    {fen:"6r1/5rP1/2B5/3p4/p3k3/PpP3Rp/1P2K2P/8 w - - 0 43",goal:"line",line:["Re3+","Kf4","Rf3+","Ke5","Rxf7"],tag:"스큐어",q:"이기는 수를 두세요."},
+    {fen:"3rk2r/bq4pp/p3pp2/P2nP3/1PRp4/6Q1/3B1PPP/2R3K1 w k - 0 26",goal:"line",line:["Rc7","Nxc7","Qxg7","Rf8","Rxc7","Qxc7","Qxc7"],tag:"간섭",q:"이기는 수를 두세요."}
+  ]
+},
+{
   id:"mates-mix-1",
   ko:"메이트 종합 (1)",
   pic:{fen:"8/1ppR3p/p4kp1/5r2/8/Pq6/4QPPP/6K1 w - - 2 29",at:"e4"},
@@ -88,6 +124,42 @@ const MIXED_LESSONS=[
     {fen:"r3r1k1/6pp/2q1p3/ppBnP3/2pP1Q2/2P3P1/5R1P/4R1K1 w - - 3 30",goal:"line",line:["Qf7+","Kh8","Bf8","Rxf8","Qxf8+","Rxf8","Rxf8#"],end:"1–0",tag:"백랭크 메이트",q:"4수 메이트하세요."},
     {fen:"6k1/6P1/2p5/8/4nP2/3KP3/3P2q1/6RR b - - 2 34",goal:"line",line:["Qxd2+","Kxe4","Qd5#"],end:"0–1",tag:"도브테일 메이트",q:"2수 메이트하세요."},
     {fen:"r3rk2/1p1n1pp1/p2bpnb1/q2p2N1/3P1PP1/P1P1BB2/1P1NQ3/2KR3R b - - 0 17",goal:"line",line:["Qxc3+","bxc3","Bxa3#"],end:"0–1",tag:"보덴 메이트",q:"2수 메이트하세요."}
+  ]
+},
+{
+  id:"defense-mix-1",
+  ko:"수비 종합 (1)",
+  pic:{fen:"1r3k2/p5p1/2Q3p1/P3p2p/6n1/2P3P1/5r2/3K4 w - - 0 36",at:"e8"},
+  steps:[],
+  qz:[
+    {fen:"8/6pk/7p/4b3/8/1q4PP/6QK/8 w - - 0 40",goal:"line",line:["Qe4+","Kg8","Qxe5"],end:"=",tag:"포크",q:"버티는 수를 두세요."},
+    {fen:"3r3r/p1p4b/k4p1p/4p3/6pN/1P2B1P1/n2N1P1P/4R1K1 w - - 0 25",goal:"line",line:["Ra1","Kb5","Rxa2"],end:"=",tag:"핀",q:"버티는 수를 두세요."},
+    {fen:"r5k1/1p5p/p2pq1p1/5p2/2P5/1P4P1/P3NQKP/1R6 b - - 0 30",goal:"line",line:["Qe4+","Qf3","Qxb1"],end:"=",tag:"포크",q:"버티는 수를 두세요."},
+    {fen:"8/8/2p2kpp/1pNbbP2/pP4K1/B6P/8/8 w - - 0 48",goal:"line",line:["Nd7+","Ke7","Nxe5"],end:"=",tag:"디플렉션",q:"버티는 수를 두세요."},
+    {fen:"1r3k2/p5p1/2Q3p1/P3p2p/6n1/2P3P1/5r2/3K4 w - - 0 36",goal:"line",line:["Qd6+","Kg8","Qxb8+"],end:"=",tag:"포크",q:"버티는 수를 두세요."},
+    {fen:"2kr3r/pp4p1/4ppp1/3n2B1/1b6/3P1Q2/P1q2PPP/3R1K1R w - - 0 20",goal:"line",line:["Rc1","Qxc1+","Bxc1"],end:"=",tag:"핀",q:"버티는 수를 두세요."},
+    {fen:"5bnr/B1k1qpp1/Bpp3bp/2n1p3/1Q2P1P1/2N2N1P/PPP2P2/2KR4 b - - 3 17",goal:"line",line:["Nd3+","Rxd3","Qxb4"],end:"=",tag:"디스커버드 어택",q:"버티는 수를 두세요."},
+    {fen:"8/5k1p/4p2B/1B4P1/4b2P/4r1P1/4n2K/8 w - - 17 44",goal:"line",line:["g6+","Kxg6","Bxe3"],end:"=",tag:"디스커버드 어택",q:"버티는 수를 두세요."},
+    {fen:"8/8/4k3/4P1PR/5P2/5K2/2b5/6b1 b - - 0 40",goal:"line",line:["Bd1+","Kg2","Bxh5"],end:"=",tag:"스큐어",q:"버티는 수를 두세요."},
+    {fen:"2k5/1p3R1p/2r5/N7/8/5N2/PPP2r1P/2KR4 b - - 0 31",goal:"line",line:["Rcxc2+","Kb1","Rxb2+","Ka1","Rxa2+"],end:"½–½",tag:"퍼페추얼 체크",q:"버티는 수를 두세요."}
+  ]
+},
+{
+  id:"defense-mix-2",
+  ko:"수비 종합 (2)",
+  pic:{fen:"r2r2k1/p4p2/1p2pNp1/3q4/P2p1P2/2Q1P3/1P1K1P2/R6R b - - 1 26",at:"c5"},
+  steps:[],
+  qz:[
+    {fen:"6B1/8/2p5/1p2pkpp/1N2b2P/6P1/Pb3K2/8 w - - 0 36",goal:"line",line:["Bh7+","Kg4","Bxe4"],end:"=",tag:"스큐어",q:"버티는 수를 두세요."},
+    {fen:"8/8/8/7R/5N1p/1k2p2P/3r1P2/5K2 b - - 1 50",goal:"line",line:["Rxf2+","Ke1","Rxf4"],end:"=",tag:"포크",q:"버티는 수를 두세요."},
+    {fen:"r4rk1/1q2ppbp/1pn1b1p1/pB1N4/8/1Q2B2P/PP3PP1/4K1NR w K - 2 19",goal:"line",line:["Bxc6","Qxc6","Nxe7+","Kh8","Nxc6","Bxb3","axb3"],end:"=",tag:"어트랙션",q:"버티는 수를 두세요."},
+    {fen:"8/5p1k/Q5pp/8/1P3P2/P5P1/q2r2BP/6RK b - - 0 38",goal:"line",line:["Rxg2","Rxg2","Qb1+","Rg1","Qe4+"],end:"½–½",tag:"퍼페추얼 체크",q:"버티는 수를 두세요."},
+    {fen:"r2r2k1/p4p2/1p2pNp1/3q4/P2p1P2/2Q1P3/1P1K1P2/R6R b - - 1 26",goal:"line",line:["Kg7","Nxd5","dxc3+"],end:"=",tag:"핀",q:"버티는 수를 두세요."},
+    {fen:"8/2p5/k1P5/3K4/2P5/8/8/8 b - - 0 46",goal:"line",line:["Kb6","Ke6","Kxc6"],end:"=",tag:"추크추방",q:"버티는 수를 두세요."},
+    {fen:"8/ppR5/2nN2pk/4p3/1P4P1/2Pn4/P1r5/K7 w - - 3 33",goal:"line",line:["Nf7+","Kg7","Nxe5+","Kf6","Nxd3"],end:"=",tag:"디스커버드 어택",q:"버티는 수를 두세요."},
+    {fen:"1r4rk/2QR2R1/2p2q1p/p1P2p2/4p3/1B5P/P4P2/1K6 b - - 0 32",goal:"line",line:["Rxb3+","axb3","Rxg7"],end:"=",tag:"사잇수",q:"버티는 수를 두세요."},
+    {fen:"7R/8/1k6/8/4p2p/6bP/1PBK4/1b6 b - - 1 50",goal:"line",line:["e3+","Kxe3","Bxc2"],end:"=",tag:"디플렉션",q:"버티는 수를 두세요."},
+    {fen:"6k1/pb3rp1/1pn1p3/b2rq1PQ/8/2P5/PP4P1/5R1K w - - 0 25",goal:"line",line:["Qxf7+","Kh7","Qh5+"],end:"½–½",tag:"퍼페추얼 체크",q:"버티는 수를 두세요."}
   ]
 }
 ];
