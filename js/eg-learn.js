@@ -1233,7 +1233,7 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...STRATEGY.flatMap(g=>g.list)];
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list)];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -1253,8 +1253,8 @@ if(!C){
   const rooks=[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
   const defense=[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS];
   const plans=STRATEGY.flatMap(g=>g.list);
-  const tactics=COURSES.filter(c=>![...mates,...basics,...pawns,...rooks,...defense,...plans].includes(c));
-  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],...STRATEGY.map(g=>[g.t,g.list]),["폰 엔드게임",pawns],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  const tactics=COURSES.filter(c=>![...mates,...basics,...pawns,...rooks,...defense,...ROOK_LESSONS,...plans].includes(c));
+  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],...STRATEGY.map(g=>[g.t,g.list]),["폰 엔드게임",pawns],["룩 엔드게임",rooks],["룩 엔드게임 심화",ROOK_LESSONS]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
@@ -1752,7 +1752,7 @@ async function judgePlay(m,previous){
     j=await tb(fen);
     if(turn!==S.turn)return;
     if(j.category!==(win?"loss":"draw")){restore(m,previous,j.category==="draw"?"비기는 수다.":"지는 수다.");return}
-    if(win?m.promotion:g.history({verbose:true}).filter(x=>x.color===S.me).length>=q.hold){bookDone(win?"1–0":"½–½");return}
+    if(win?m.promotion||q.take&&m.captured:g.history({verbose:true}).filter(x=>x.color===S.me).length>=q.hold){bookDone(win?"1–0":"½–½");return}
     uci=await engineMove(fen).catch(()=>j.moves[0].uci);
   }catch(e){
     if(turn===S.turn)restore(m,previous,"테이블베이스에 연결하지 못했습니다. 다시 두세요.",null,false);
