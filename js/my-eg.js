@@ -3,7 +3,7 @@
 (()=>{
 const box=document.getElementById("myEg");if(!box||new URL(location.href).searchParams.get("l"))return;
 const TB="https://tablebase.lichess.ovh/standard?fen=",CK="hansu-myeg",F="abcdefgh";
-const CON={opp:"오포지션",act:"킹 앞세우기",key:"핵심 칸",square:"스퀘어 규칙",rookp:"룩 폰",stale:"스테일메이트 함정",lucena:"루세나",philidor:"필리도어",cutoff:"킹 차단",vancura:"바쿠라",rookpawnr:"룩 a폰",rvp:"룩 대 폰",qvp:"퀸 대 7단 폰",wrongb:"잘못된 색 비숍",longside:"옆선 수비"};
+const CON={opp:"오포지션",act:"킹 앞세우기",key:"핵심 칸",square:"스퀘어 규칙",rookp:"룩 폰",stale:"스테일메이트 함정",lucena:"루세나",philidor:"필리도어",cutoff:"킹 차단",vancura:"바쿠라",rookpawnr:"룩 a폰",rvp:"룩 대 폰",qvp:"퀸 대 폰",wrongb:"맨 끝 줄 폰과 비숍",longside:"옆선 수비"};
 const PRAC={kq:"퀸 메이트",kr:"룩 메이트",kbn:"비숍+나이트 메이트",kbb:"비숍 두 개 메이트"};
 const load=()=>{try{return JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){return {}}};
 const save=o=>{try{localStorage.setItem(CK,JSON.stringify(o))}catch(e){}};
