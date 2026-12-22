@@ -48,9 +48,9 @@ const FISHING={
   steps:[],
   qz:[
     {fen:"r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",pre:["Nf6","O-O","Ng4","h3","h5"],ar:[["h5","g4"]],text:["나이트가 공격당했는데 안 피한다. g4 나이트가 미끼다.","백이 잡으면 h폰이 다시 잡으면서 h8 룩의 길이 열린다."]},
-    {fen:"r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6",pre:["hxg4","hxg4","Ne1"],goal:"line",line:["Qh4","f3","g3","Bxc6","Qh1#|Qh2#"],end:"0–1",text:["h줄이 열렸다. 백 킹이 도망갈 길은 f2뿐이다."],q:"메이트하세요."},
+    {fen:"r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6",pre:["hxg4","hxg4","Ne1"],goal:"line",line:["Qh4","f3","g3","Bxc6","Qh1#|Qh2#"],end:"0–1",text:["h줄이 열렸다. 백 킹이 도망가려면 f폰을 밀고 f2로 나가야 한다."],q:"메이트하세요."},
     {fen:"r1bqkb1r/pppp1ppp/2n5/1B2p3/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 0 5",pre:"h5",goal:"line",line:["d4"],hit:[["c1","g5"]],bad:{hxg4:["hxg4","Ne1","Qh4","f3","g3"]},end:"",text:["**안 잡으면 된다.** 나이트를 잡지 않아도 흑은 h폰을 미느라 전개가 늦었다."],q:"중앙을 치세요."},
-    {fen:"r1bqkb1r/pppp1pp1/2n5/1B2p2p/3PP1n1/5N1P/PPP2PP1/RNBQ1RK1 b kq - 0 6",pre:"exd4",goal:"line",line:["c3"],hit:[["c3","d4"]],end:"",text:["지금도 h3 폰으로 나이트를 잡으면 h줄이 열린다. 중앙을 더 연다."],q:"중앙을 여세요."}
+    {fen:"r1bqkb1r/pppp1pp1/2n5/1B2p2p/3PP1n1/5N1P/PPP2PP1/RNBQ1RK1 b kq - 0 6",pre:"exd4",goal:"line",line:["c3"],hit:[["c3","d4"]],end:"",text:["지금도 h3 폰으로 나이트를 잡으면 h줄이 열린다."],q:"중앙을 여세요."}
   ]
 };
 const SIBERIAN={
