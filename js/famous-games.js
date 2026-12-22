@@ -49,7 +49,7 @@ const GAME_EVERGREEN={
     {fen:"1r2k2r/pbppnppp/1bn5/4P2q/Q3N3/B1PB1N2/P4PPP/R3R1K1 w k - 1 17",pre:["Nf6+","gxf6"],goal:"line",line:["exf6"],hit:[["e1","e7"]],end:"",text:["나이트를 희생해서 e줄을 연다.[1]"],tip:"엔진은 나이트를 희생하지 않고 Rad1을 두는 편이 더 낫다고 본다.",q:"e줄을 여세요."},
     {fen:"1r2k2r/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/R3R1K1 b k - 0 18",pre:["Rg8","Rad1","Qxf3"],ar:[["f3","g2"],["g8","g2"]],text:["f3 나이트가 공격받는데 룩을 d1에 뒀다.[1]","흑은 나이트를 잡고 g2 메이트를 노린다."],tip:"엔진으로 보면 최선은 아니다. 흑이 여기서 Rxg2+를 뒀으면 버틸 수 있었다."},
     {fen:"1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3RR1K1 w - - 0 20",ar:[["f3","g2"]],goal:"line",line:["Rxe7+"],hit:[["e7","e8"]],end:"",text:["백이 한 수라도 쉬면 진다."],q:"공격을 시작하세요."},
-    {fen:"1r2k1r1/pbppRp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3R2K1 b - - 0 20",pre:"Nxe7",goal:"line",line:["Qxd7+","Kxd7","Bf5+","Ke8","Bd7+","Kf8","Bxe7#"],end:"1–0",text:["Kd8로 피했으면 더 버틸 수 있었다. 나이트로 잡으면 메이트다.","더블 체크는 막거나 잡을 수 없다."],q:"4수 메이트하세요."}
+    {fen:"1r2k1r1/pbppRp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3R2K1 b - - 0 20",pre:"Nxe7",goal:"line",line:["Qxd7+","Kxd7","Bf5+","Ke8","Bd7+","Kf8","Bxe7#"],end:"1–0",text:["Kd8로 피했으면 더 버틸 수 있었다. 나이트로 잡으면 메이트다.","더블 체크를 받으면 킹이 움직여야 한다."],q:"4수 메이트하세요."}
   ]
 };
 const GAME_CAPABLANCA={
