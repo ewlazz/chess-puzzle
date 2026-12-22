@@ -1271,7 +1271,19 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list),...OTHER_LESSONS];
+/* 학습 홈의 칸과 레슨 순서. 마지막 화면의 추천도 이 순서를 따른다 */
+const HOME=[
+  ["기본",[STALEMATE,EN_PASSANT,CASTLING,PROMOTION]],
+  ["전술",[FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL]],
+  ["메이트",[QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL]],
+  ["수비",[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS]],
+  ...STRATEGY.map(g=>[g.t,g.list]),
+  ["폰 엔드게임",[SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION]],
+  ["룩 엔드게임",[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA]],
+  ["룩 엔드게임 심화",ROOK_LESSONS],
+  ["다른 엔드게임",OTHER_LESSONS]
+];
+const COURSES=HOME.flatMap(([,list])=>list);
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -1286,13 +1298,7 @@ if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  const mates=[QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
-  const pawns=[SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION];
-  const rooks=[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
-  const defense=[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS];
-  const plans=STRATEGY.flatMap(g=>g.list);
-  const tactics=COURSES.filter(c=>![...mates,...basics,...pawns,...rooks,...defense,...ROOK_LESSONS,...OTHER_LESSONS,...plans].includes(c));
-  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],...STRATEGY.map(g=>[g.t,g.list]),["폰 엔드게임",pawns],["룩 엔드게임",rooks],["룩 엔드게임 심화",ROOK_LESSONS],["다른 엔드게임",OTHER_LESSONS]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  $("#courseList").innerHTML=HOME.map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
