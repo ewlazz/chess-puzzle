@@ -165,7 +165,7 @@ const MIXED_LESSONS=[
 {
   id:"pawn-mix-1",
   ko:"엔드게임 종합: 폰 (1)",
-  pic:{fen:"8/8/2p3p1/8/1k4P1/7P/1K6/8 w - - 0 46",at:"b5"},
+  pic:{fen:"8/5pp1/pp2p2p/8/P1P5/1k1K3P/5PP1/8 w - - 0 34",at:"a6"},
   steps:[],
   qz:[
     {fen:"8/3k4/6p1/3Kp3/6P1/8/8/8 w - - 1 46",goal:"line",line:["Kxe5","Ke7","g5"],q:"이기는 수를 두세요.",after:"여분의 템포. 폰으로 차례를 넘기면 오포지션을 잡는다."},
@@ -201,7 +201,7 @@ const MIXED_LESSONS=[
 {
   id:"rook-mix-1",
   ko:"엔드게임 종합: 룩 (1)",
-  pic:{fen:"1R6/8/4p3/3pPk1p/5P2/5K2/8/6r1 w - - 0 52",at:"e6"},
+  pic:{fen:"6k1/5p2/1R4p1/1pK1P2p/1r5P/1P3p2/P7/8 w - - 0 38",at:"a6"},
   steps:[],
   qz:[
     {fen:"8/4k3/8/2r2R2/P2p2P1/7K/6P1/8 b - - 5 52",goal:"line",line:["Rxf5","gxf5","d3","Kg4","d2"],end:"−+",q:"이기는 수를 두세요.",after:"스퀘어 규칙. 룩을 바꾸면 백 킹이 d폰을 못 따라간다."},
@@ -219,7 +219,7 @@ const MIXED_LESSONS=[
 {
   id:"rook-mix-2",
   ko:"엔드게임 종합: 룩 (2)",
-  pic:{fen:"8/5K2/R5P1/3kp3/8/8/8/5r2 w - - 4 72",at:"d8"},
+  pic:{fen:"8/8/8/3k2P1/1rp5/R4K2/8/8 b - - 0 46",at:"a6"},
   steps:[],
   qz:[
     {fen:"8/8/8/3k2P1/1rp5/R4K2/8/8 b - - 0 46",goal:"line",line:["Rb3+","Rxb3","cxb3","g6","Ke6","Ke2","b2","g7","Kf7"],end:"−+",q:"이기는 수를 두세요.",after:"스퀘어 규칙. 룩을 바꾸면 흑 킹은 정사각형 안이고 백 킹은 밖이다."},
