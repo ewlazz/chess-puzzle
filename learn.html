@@ -61,22 +61,19 @@ header .nav,footer .wrap{max-width:1440px}
 #lb8 .s8.lbad::after{content:"";position:absolute;inset:0;background:#c4302b77;pointer-events:none}
 .eacts a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;border:1px solid #C4C9DC;color:#242942;font-weight:700;font-size:15px;text-decoration:none}
 .eacts a.btn.pri{background:#242942;border-color:#242942;color:#EFF0F6}
-.course-home{max-width:1060px;margin:0 auto}
-.course-feature{margin:22px 0 28px;padding:clamp(24px,5vw,52px);border:1px solid var(--line);border-left:4px solid var(--acc);background:#f7f7fc}
-.course-feature p{max-width:36em;margin:12px 0 0;color:var(--muted);font-size:17px}
-.course-feature .course-meta{font-size:15px;font-weight:700;color:var(--ink)}
-.course-feature .btn{display:inline-flex;align-items:center;min-height:46px;margin-top:20px;padding:0 20px;text-decoration:none;font-weight:800}
-.course-feature{position:relative;min-height:236px;padding-right:calc(clamp(24px,5vw,52px) + 200px)}
-.course-feature .lpic{position:absolute;top:50%;right:clamp(24px,5vw,52px);width:180px;transform:translateY(-50%)}
-@media(max-width:640px){.course-feature{min-height:0;padding-right:140px}.course-feature .lpic{right:20px;width:108px}}
+.course-home{max-width:1160px;margin:0 auto}
+.course-home h2{margin:34px 0 14px;font-size:22px}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:24px 20px}
+.course-grid .lcard{font-size:17px}
 .lpic{position:relative;aspect-ratio:1}
 .lpic8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:100%}
-.lpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 10px}
-.lcard{display:block;color:#242942;text-decoration:none;font-size:14px;line-height:1.3;word-break:keep-all}
+.lpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
+.lcard{display:block;color:#242942;text-decoration:none;font-size:16px;line-height:1.3;word-break:keep-all}
 .lcard b{display:block;margin-top:6px}.lcard small{color:#505A82}
 .lcard:hover .lpic{outline:3px solid #5C54D6}
-@media(max-width:760px){.lpick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}}
-.concept-index{border-top:1px solid var(--line)}
+@media(max-width:600px){.course-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.course-grid .lcard{font-size:14px}}
+@media(max-width:760px){.lpick{gap:12px 10px}.lpick .lcard{font-size:14px}}
+.concept-index{margin-top:34px;border-top:1px solid var(--line)}
 .concept-index>summary{cursor:pointer;padding:14px 0;font-size:16px;font-weight:750}
 .m-course #learnSec{padding-top:clamp(18px,3vw,42px)}
 .m-course .egrid{grid-template-columns:minmax(0,610px) minmax(0,510px);grid-template-areas:"heading heading" "board panel";max-width:1160px;justify-content:center;gap:16px clamp(20px,4vw,46px)}
@@ -122,6 +119,13 @@ header .nav,footer .wrap{max-width:1440px}
 @keyframes half-in{from{transform:scale(0)}70%{transform:scale(1.2)}}
 .book-end #lMsg{border:0;padding:0}
 .m-course.book-end .ltext{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em}
+.book-end .etop{display:none}
+.book-end .eacts .btn{flex:1;justify-content:center}
+@media(min-width:761px){
+  /* 마지막 화면은 오른쪽 칸을 레슨 제목과 같은 줄에서 시작한다 */
+  .m-course.book-end .egrid{grid-template-areas:"heading panel" "board panel";grid-template-rows:auto 1fr}
+  .m-course.book-end .ltext{line-height:clamp(33px,5vw,53px)}
+}
 .book-end #lb8 .s8::before{content:"";position:absolute;inset:0;background:#5C54D6;opacity:0;pointer-events:none;animation:book-wave .6s ease-out calc(var(--d)*90ms)}
 .book-end #lb8 .s8 .pc{animation:book-hop .45s ease-out calc(var(--d)*90ms)}
 @keyframes book-wave{30%{opacity:.75}}
@@ -156,133 +160,7 @@ header .nav,footer .wrap{max-width:1440px}
 <section class="band eb" id="listSec">
   <div class="ewrap course-home">
     <h1>체스 학습</h1>
-    <article class="course-feature" data-course="queen-mate" aria-labelledby="queenCourseTitle">
-      <h2 id="queenCourseTitle">킹과 퀸으로 메이트하기</h2>
-      <p class="course-meta">3단계 · 랜덤 연습</p>
-      <a class="btn main" href="learn.html?c=queen-mate">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="mate-safety" aria-labelledby="courseTitle">
-      <h2 id="courseTitle">한 수 메이트를 막는 법</h2>
-      <p>유리한 자리에서도 내 수를 두기 전에, 상대가 다음 수에 체크메이트할 수 있는지 확인하는 연습이에요.</p>
-      <p class="course-meta">4개 포지션 · 약 3분</p>
-      <a class="btn main" href="learn.html?c=mate-safety">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="stalemate" aria-labelledby="staleTitle">
-      <h2 id="staleTitle">스테일메이트</h2>
-            <a class="btn main" href="learn.html?c=stalemate">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="en-passant" aria-labelledby="epTitle">
-      <h2 id="epTitle">앙파상</h2>
-      <a class="btn main" href="learn.html?c=en-passant">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="castling" aria-labelledby="castleTitle">
-      <h2 id="castleTitle">캐슬링</h2>
-      <a class="btn main" href="learn.html?c=castling">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="fork" aria-labelledby="forkTitle">
-      <h2 id="forkTitle">포크</h2>
-      <a class="btn main" href="learn.html?c=fork">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="pin" aria-labelledby="pinTitle">
-      <h2 id="pinTitle">핀</h2>
-      <a class="btn main" href="learn.html?c=pin">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="skewer" aria-labelledby="skewerTitle">
-      <h2 id="skewerTitle">스큐어</h2>
-      <a class="btn main" href="learn.html?c=skewer">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="discovered" aria-labelledby="discoveredTitle">
-      <h2 id="discoveredTitle">디스커버드 어택</h2>
-      <a class="btn main" href="learn.html?c=discovered">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="discoveredcheck" aria-labelledby="discoveredcheckTitle">
-      <h2 id="discoveredcheckTitle">디스커버드 체크</h2>
-      <a class="btn main" href="learn.html?c=discoveredcheck">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="doublecheck" aria-labelledby="doublecheckTitle">
-      <h2 id="doublecheckTitle">더블 체크</h2>
-      <a class="btn main" href="learn.html?c=doublecheck">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="windmill" aria-labelledby="windmillTitle">
-      <h2 id="windmillTitle">풍차</h2>
-      <a class="btn main" href="learn.html?c=windmill">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="defender" aria-labelledby="defenderTitle">
-      <h2 id="defenderTitle">수비수 잡기</h2>
-      <a class="btn main" href="learn.html?c=defender">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="deflection" aria-labelledby="deflectionTitle">
-      <h2 id="deflectionTitle">디플렉션</h2>
-      <a class="btn main" href="learn.html?c=deflection">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="attraction" aria-labelledby="attractionTitle">
-      <h2 id="attractionTitle">어트랙션</h2>
-      <a class="btn main" href="learn.html?c=attraction">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="overload" aria-labelledby="overloadTitle">
-      <h2 id="overloadTitle">과부하</h2>
-      <a class="btn main" href="learn.html?c=overload">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="interference" aria-labelledby="interferenceTitle">
-      <h2 id="interferenceTitle">간섭</h2>
-      <a class="btn main" href="learn.html?c=interference">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="clearance" aria-labelledby="clearanceTitle">
-      <h2 id="clearanceTitle">클리어런스</h2>
-      <a class="btn main" href="learn.html?c=clearance">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="xray" aria-labelledby="xrayTitle">
-      <h2 id="xrayTitle">엑스레이</h2>
-      <a class="btn main" href="learn.html?c=xray">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="zwischenzug" aria-labelledby="zwischenzugTitle">
-      <h2 id="zwischenzugTitle">사이 수</h2>
-      <a class="btn main" href="learn.html?c=zwischenzug">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="trapping" aria-labelledby="trappingTitle">
-      <h2 id="trappingTitle">기물 트래핑</h2>
-      <a class="btn main" href="learn.html?c=trapping">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="backrank" aria-labelledby="backrankTitle">
-      <h2 id="backrankTitle">백랭크 메이트</h2>
-      <a class="btn main" href="learn.html?c=backrank">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="smothered" aria-labelledby="smotheredTitle">
-      <h2 id="smotheredTitle">스머더드 메이트</h2>
-      <a class="btn main" href="learn.html?c=smothered">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="anastasia" aria-labelledby="anastasiaTitle">
-      <h2 id="anastasiaTitle">아나스타시아 메이트</h2>
-      <a class="btn main" href="learn.html?c=anastasia">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="arabian" aria-labelledby="arabianTitle">
-      <h2 id="arabianTitle">아라비안 메이트</h2>
-      <a class="btn main" href="learn.html?c=arabian">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="boden" aria-labelledby="bodenTitle">
-      <h2 id="bodenTitle">보덴 메이트</h2>
-      <a class="btn main" href="learn.html?c=boden">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="damiano" aria-labelledby="damianoTitle">
-      <h2 id="damianoTitle">다미아노 메이트</h2>
-      <a class="btn main" href="learn.html?c=damiano">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="greekgift" aria-labelledby="greekgiftTitle">
-      <h2 id="greekgiftTitle">그릭 기프트</h2>
-      <a class="btn main" href="learn.html?c=greekgift">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="zugzwang" aria-labelledby="zugzwangTitle">
-      <h2 id="zugzwangTitle">추크추방</h2>
-      <a class="btn main" href="learn.html?c=zugzwang">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="underpromotion" aria-labelledby="underpromotionTitle">
-      <h2 id="underpromotionTitle">언더프로모션</h2>
-      <a class="btn main" href="learn.html?c=underpromotion">학습 시작 →</a>
-    </article>
-    <article class="course-feature" data-course="perpetual" aria-labelledby="perpetualTitle">
-      <h2 id="perpetualTitle">퍼페추얼 체크</h2>
-      <a class="btn main" href="learn.html?c=perpetual">학습 시작 →</a>
-    </article>
+    <div id="courseList"></div>
     <details class="concept-index"><summary>다른 개념 찾아보기</summary><div id="cList"></div></details>
   </div>
 </section>
@@ -316,6 +194,6 @@ header .nav,footer .wrap{max-width:1440px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
 <script src="js/board-marks.js?v=1"></script>
-<script src="js/eg-learn.js?v=71"></script>
+<script src="js/eg-learn.js?v=72"></script>
 </body>
 </html>

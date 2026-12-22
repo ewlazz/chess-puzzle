@@ -607,6 +607,7 @@ const DAMIANO={
   ]
 };
 const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY];
+const lessonCard=(c,done)=>`<a class="lcard" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?"<small>배움</small>":""}</a>`;
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
@@ -618,12 +619,9 @@ if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  for(const c of COURSES){
-    const card=document.querySelector(`[data-course="${c.id}"]`);
-    if(!card)continue;
-    card.insertAdjacentHTML("beforeend",lessonPic(c.pic));
-    if(progress[c.id])card.querySelector(".btn").textContent="다시 학습하기 →";
-  }
+  const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,UNDERPROMOTION];
+  const tactics=COURSES.filter(c=>!mates.includes(c)&&!basics.includes(c));
+  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
@@ -920,8 +918,10 @@ function bookEnd(){
   $("#lStep").hidden=$("#courseProgress").hidden=$("#lQ").hidden=true;
   $("#lText").hidden=false;$("#lText").textContent="개념을 모두 알아봤어요.";
   $("#lNext").textContent="다시 보기";$("#lNext").disabled=false;$("#lPrev").disabled=false;
-  const done=lp();
-  msg(`<div class="lpick">${COURSES.filter(c=>c!==C).map(c=>`<a class="lcard" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?"<small>배움</small>":""}</a>`).join("")}</div>`);
+  /* 다음 순서부터, 아직 안 배운 레슨을 먼저 추천한다 */
+  const at=COURSES.indexOf(C),rest=COURSES.slice(at+1).concat(COURSES.slice(0,at));
+  const picks=rest.filter(c=>!P[c.id]).concat(rest.filter(c=>P[c.id])).slice(0,6);
+  msg(`<div class="lpick">${picks.map(c=>lessonCard(c,P)).join("")}</div><div class="eacts"><a class="btn" href="learn.html">모두 보기</a></div>`);
 }
 /* 지금까지 둔 수를 책의 수순처럼 적는다 */
 function bookMoves(result=""){
