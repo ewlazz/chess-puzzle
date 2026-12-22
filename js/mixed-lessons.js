@@ -174,7 +174,7 @@ const MIXED_LESSONS=[
     {fen:"8/8/2p3p1/8/1k4P1/7P/1K6/8 w - - 0 46",goal:"line",line:["h4","Kc4","h5","Kd5","h6"],q:"이기는 수를 두세요.",after:"스퀘어 규칙. 흑 킹은 정사각형에 못 들어온다."},
     {fen:"8/5pp1/pp2p2p/8/P1P5/1k1K3P/5PP1/8 w - - 0 34",goal:"line",line:["a5","bxa5","c5","Kb4","c6","Kc5","c7"],q:"이기는 수를 두세요.",after:"폰 돌파. a폰을 희생하면 c폰이 뛰어간다."},
     {fen:"8/8/5p1k/5K2/8/8/6P1/8 w - - 3 58",goal:"line",line:["Kxf6","Kh5","Kf5"],q:"이기는 수를 두세요.",after:"어깨치기. 흑 킹이 g폰으로 못 온다."},
-    {fen:"8/8/5p2/2K1k2p/7P/5PP1/8/8 b - - 2 58",goal:"line",line:["f5","f4+","Ke4","Kd6","Kf3","Ke6","Kxg3","Kxf5","Kxh4"],end:"½–½",q:"비기는 수를 두세요.",after:"폰을 하나씩 잡고 둘 다 승진한다. 그래서 비긴다."},
+    {fen:"8/8/5p2/2K1k2p/7P/5PP1/8/8 b - - 2 58",goal:"line",line:["f5","f4+","Ke4","Kd6","Kf3","Ke6","Kxg3","Kxf5","Kxh4"],end:"½–½",q:"비기는 수를 두세요.",after:"서로 폰을 잡고 둘 다 승진한다. 그래서 비긴다."},
     {fen:"8/8/4k3/3P3p/p3K2P/8/8/8 b - - 0 44",goal:"line",line:["Kd6","Kd4","a3","Kc3","Kxd5"],end:"−+",q:"이기는 수를 두세요.",after:"다른 쪽의 통과폰. a폰이 백 킹을 끌고 간다."},
     {fen:"8/6p1/8/8/5k2/7P/7K/8 b - - 2 53",goal:"line",line:["Kf3","Kg1","Kg3"],end:"−+",q:"이기는 수를 두세요.",after:"오포지션."},
     {fen:"8/5p2/5p2/5P2/6Pk/5K2/8/8 w - - 1 55",goal:"line",line:["Kf4","Kh3","g5","fxg5+","Kxg5","Kg3","f6"],q:"이기는 수를 두세요.",after:"폰을 희생해서 킹이 들어갈 길을 연다."}
@@ -209,7 +209,7 @@ const MIXED_LESSONS=[
     {fen:"5R2/8/8/1p6/8/1r2k3/6K1/8 w - - 4 55",goal:"line",line:["Rf3+","Kd4","Rxb3","Kc4","Rb1"],q:"이기는 수를 두세요.",after:"스큐어. 룩을 잡고 나서 룩으로 폰을 막는다."},
     {fen:"8/8/8/5p2/2r2Pk1/5R2/6K1/8 b - - 4 77",goal:"line",line:["Rc2+","Rf2","Rxf2+","Kxf2","Kxf4"],end:"−+",q:"이기는 수를 두세요.",after:"룩을 바꾸면 오포지션을 잡는다."},
     {fen:"8/p3r2k/1p2P3/3R4/5ppp/2P5/PP6/5K2 w - - 1 40",goal:"line",line:["Rd7","Rg7","e7","Rxe7","Rxe7+"],q:"이기는 수를 두세요.",after:"핀. 룩을 7단에 묶어두고 폰을 민다."},
-    {fen:"8/P7/1K6/2R3p1/5k1p/r7/5P2/8 w - - 0 60",goal:"line",line:["Ra5","Rxa5","Kxa5"],q:"이기는 수를 두세요.",after:"룩을 희생해도 a폰을 못 막는다."},
+    {fen:"8/P7/1K6/2R3p1/5k1p/r7/5P2/8 w - - 0 60",goal:"line",line:["Ra5","Rxa5","Kxa5"],q:"이기는 수를 두세요.",after:"룩을 바꾸면 a폰을 막을 기물이 없다."},
     {fen:"6k1/5p2/1R4p1/1pK1P2p/1r5P/1P3p2/P7/8 w - - 0 38",goal:"line",line:["Kxb4","f2","Rf6"],q:"이기는 수를 두세요.",after:"상대 통과폰도 룩이 뒤에서 막는다."},
     {fen:"8/8/4k3/8/2R1pK2/6P1/8/4r3 w - - 2 49",goal:"line",line:["Rxe4+","Rxe4+","Kxe4","Kf7","Kf5","Kg7","Kg5"],q:"이기는 수를 두세요.",after:"룩을 바꾸고 오포지션을 잡는다."},
     {fen:"R7/6pk/7p/8/4P1PP/8/p4K2/r7 b - - 0 43",goal:"line",line:["Rh1","Rxa2","Rh2+","Ke3","Rxa2"],end:"−+",q:"이기는 수를 두세요.",after:"스큐어. 승진을 막으려면 a2를 잡아야 하고, 그러면 룩이 잡힌다."},
