@@ -666,7 +666,60 @@ const PHILIDOR={
     ],goal:"hold",hold:12,text:["이건 실전이다. 룩이 6단에 갈 수 있는지부터 본다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR];
+/* 수비 */
+const LUFT={
+  id:"luft",
+  ko:"백랭크 숨구멍",
+  pic:{fen:"k7/8/8/8/8/7P/5PP1/4r1K1 w - - 0 1",at:"e4",ar:[["g1","h2"]]},
+  steps:[],
+  qz:[
+    {fen:"3r2k1/5ppp/8/8/8/8/PR3PPP/6K1 w - - 0 1",pre:"h3",ar:[["g1","h2"]],text:["킹이 뒷줄에서 나갈 칸을 미리 만들어 두는 수다."]},
+    {fen:"3r2k1/5ppp/8/8/8/7P/PR3PP1/6K1 b - - 0 1",pre:"Rd1+",goal:"line",line:["Kh2"],end:"",text:["폰을 안 밀었으면 메이트다. 밀어 두면 그냥 체크다."],q:"체크를 피하세요."},
+    {fen:"5r2/2R5/1p1P2kp/1PpP4/P1P5/8/6PP/2n3K1 w - - 3 30",goal:"line",line:["h3|h4|g3|g4"],text:["승진이 급해 보여도 킹부터 본다. d7을 두면 두 수 만에 메이트당한다."],q:"숨구멍을 만드세요."},
+    {fen:"4r1k1/5ppp/3b4/N7/8/1R6/5PPP/6K1 w - - 0 1",pre:["h3","Re1#"],ar:[["d6","h2"]],text:["아무 폰이나 민다고 되는 건 아니다.","비숍이 h2를 보고 있으면 h3는 소용없다."]},
+    {fen:"4r1k1/5ppp/3b4/N7/8/1R6/5PPP/6K1 w - - 0 1",goal:"line",line:["g3|g4"],end:"",text:["비숍이 못 보는 색 칸을 열어야 한다."],q:"숨구멍을 만드세요."},
+    {fen:"r5k1/5pp1/2Q4p/3R4/3Pp1q1/8/1P3PPP/r1R3K1 w - - 1 27",goal:"line",line:["h3"],hit:[["h3","g4"]],end:"",text:["상대 기물을 공격하면서 만들면 한 수를 번다."],q:"퀸을 공격하면서 숨구멍을 만드세요."},
+    {fen:"5r1k/pp4pp/2p1Q3/8/1P3q2/P1N1R3/6PP/6K1 w - - 3 29",goal:"line",line:["h3|h4|Rf3"],q:"메이트를 막으세요."},
+    {fen:"1rr4k/6pp/5p2/q6P/4Q3/1pp5/3B1PP1/2R1R1K1 b - - 1 39",goal:"line",line:["h6"],end:"",text:["비숍이 공짜로 보이지만 잡으면 뒷줄이 뚫린다."],q:"숨구멍을 만드세요."},
+    {fen:"1k1r4/1pp5/p1p5/5QR1/8/4r3/PPP1qP2/2K3R1 w - - 1 26",goal:"line",line:["b3"],end:"",text:["퀸사이드도 똑같다. 여기서는 룩을 잡으면 메이트당한다."],q:"숨구멍을 만드세요."}
+  ]
+};
+const SCHOLAR={
+  id:"scholar",
+  ko:"학자 메이트 막기",
+  pic:{fen:"4k3/5p1p/6p1/7Q/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["g6","h5"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",pre:"Qxf7#",ar:[["c4","f7"],["f7","e8"]],text:["퀸과 비숍으로 f7을 노려서 4수 만에 끝내는 메이트다.","f7은 킹 혼자 지키는 칸이라 제일 약하다."]},
+    {fen:"rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",pre:["g6","Qxe5+"],ar:[["e5","e8"],["e5","h8"]],text:["퀸을 바로 쫓으면 e5 폰이 잡히면서 룩까지 걸린다."]},
+    {fen:"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",pre:"Qh5",ar:[["h5","e5"]],goal:"line",line:["Nc6|d6|Qe7|Qf6|Bd6"],end:"",text:["그래서 순서가 있다. **폰부터 지키고, 그다음에 퀸을 쫓는다.**"],q:"e5 폰을 지키세요."},
+    {fen:"r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",pre:"Bc4",ar:[["h5","f7"],["c4","f7"]],goal:"line",line:["g6"],end:"",text:["Nf6도 퀸을 공격하지만 f7을 못 막는다."],q:"퀸을 쫓으면서 메이트를 막으세요."},
+    {fen:"r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",pre:"Qf3",ar:[["f3","f7"],["c4","f7"]],goal:"line",line:["Nf6"],end:"",text:["퀸이 물러나면서 한 번 더 노린다."],q:"나이트로 길을 막으세요."},
+    {fen:"r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",pre:"Qb3",goal:"line",line:["Nd4","Bxf7+","Ke7","Qc4","b5|c6"],hit:[["d4","b3"]],end:"−+",text:["또 f7이다. 이번에는 f7을 내주고 퀸을 공격한다.","퀸 혼자 너무 일찍 나오면 계속 쫓겨 다닌다."],q:"퀸을 공격하세요."},
+    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3",pre:"Qh5",ar:[["h5","e5"],["h5","f7"]],goal:"line",line:["Qe7|Qf6"],end:"",text:["나이트 대신 비숍을 먼저 꺼냈으면 g6를 둘 수 없다. e5 폰이 잡힌다."],q:"f7과 e5를 한꺼번에 지키세요."},
+    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/4P3/2NP4/PPP2PPP/R1BQKBNR b KQkq - 0 3",pre:"Qf6",ar:[["f6","f2"],["c5","f2"]],goal:"line",line:["Nf3|f4|Qf3|Be3|Qd2|Nh3|Qe2|f3|d4"],end:"",text:["백도 똑같이 당한다. 백은 f2가 약하다."],q:"메이트를 막으세요."},
+    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/4P3/2NP4/PPP2PPP/R1BQKBNR b KQkq - 0 3",pre:"Qh4",ar:[["h4","f2"],["c5","f2"]],goal:"line",line:["g3|Qd2|Qf3|Qe2|Nh3|Be3|d4"],end:"",text:["퀸이 h4에 있으면 Nf3로는 못 막는다."],q:"메이트를 막으세요."}
+  ]
+};
+const FORTRESS={
+  id:"fortress",
+  ko:"요새",
+  pic:{fen:"6k1/6p1/5r2/4Q3/8/8/8/4K3 w - - 0 1",at:"e8",ar:[["f6","h6"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"6k1/6p1/5r2/8/4Q3/4K3/8/8 w - - 0 1",cage:["f6","h6"],text:["**기물이 모자라도 상대가 뚫지 못하는 자리다.**","지는 판을 비기는 방법이다. 룩은 폰이 지키는 f6과 h6에 서고, 킹은 폰 옆에 붙어 있는다."]},
+    {fen:"6k1/6p1/5r2/8/4Q3/4K3/8/8 b - - 0 1",pre:["Rf1","Qc4+"],ar:[["c4","g8"],["c4","f1"]],text:["룩이 밖으로 나가면 퀸의 포크에 걸린다."]},
+    {fen:"6k1/6p1/5r2/6K1/4Q3/8/8/8 b - - 0 1",goal:"line",line:["Rh6","Qe8+","Kh7","Qe4+","Kg8|Kh8","Kf5","Rf6+"],end:"½–½",text:["공격할 필요가 없다. 킹이 다가와도 f6과 h6을 왔다 갔다 하면 된다."],q:"룩을 f6과 h6에만 두면서 버티세요."},
+    {fen:"6bk/8/6K1/8/8/8/4R3/8 w - - 0 1",pre:"Re8",text:["룩 대 비숍도 비길 수 있다. 킹이 비숍과 다른 색 구석에 들어가면 된다.","비숍을 묶어도 스테일메이트다."]},
+    {fen:"5b1k/8/6K1/8/8/8/4R3/8 b - - 0 1",pre:["Kg8","Re8","Kh8","Rxf8#"],text:["비숍과 같은 색 구석이면 진다."]},
+    {fen:"5k2/8/5K2/8/5R2/8/8/3b4 b - - 0 1",goal:"hold",hold:10,text:["구석 색부터 본다."],q:"10수 버티세요."},
+    {fen:"8/4k3/8/6KP/8/3B4/8/8 b - - 0 1",goal:"hold",hold:8,text:["맨 끝 줄 폰은 비숍이 승진 칸과 다른 색이면 못 이긴다.","킹이 구석에 먼저 들어가면 쫓아낼 방법이 없다."],q:"8수 버티세요."},
+    {fen:"3B4/1r2p3/r2p1p2/bkp1P1p1/1p1P1PPp/p1P1K2P/PPB5/8 w - - 0 1",goal:"line",line:["Ba4+","Kxa4","b3+","Kb5","c4+","Kc6","d5+","Kd7","e6+","Kxd8","f5"],end:"½–½",text:["폰만으로도 요새를 만들 수 있다.[1]","비숍 두 개를 희생하고 폰으로 벽을 쌓는다. 벽이 완성되면 룩이 두 개여도 못 들어온다."],tip:"1911년에 루돌프가 만든 문제다.",q:"체크를 이어서 벽을 쌓으세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,LUCENA,PHILIDOR];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -681,10 +734,11 @@ if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
+  const mates=[QUEEN_MATE,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
   const rooks=[LUCENA,PHILIDOR];
-  const tactics=COURSES.filter(c=>![...mates,...basics,...rooks].includes(c));
-  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  const defense=[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS];
+  const tactics=COURSES.filter(c=>![...mates,...basics,...rooks,...defense].includes(c));
+  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
@@ -838,7 +892,7 @@ function bookMove(){
     case "sac":return after(sacForced);
     case "castle":return moves.find(m=>/[kq]/.test(m.flags)&&(!q.side||m.flags.includes(q.side)));
     case "ep":return moves.find(m=>m.flags.includes("e"));
-    case "line":return moves.find(m=>q.line[S.lp].split("|").includes(m.san));
+    case "line":return q.line[S.lp].split("|").map(san=>moves.find(m=>m.san===san)).find(Boolean);
     case "knight":return moves.find(m=>m.piece==="q"&&isKnight(m.to,pieceSq(g,"k","b")));
     case "two":case "drive":{
       /* 킹이 움직인 만큼 퀸도 따라간다 */
