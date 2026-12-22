@@ -332,7 +332,7 @@ const DOUBLE_CHECK={
     {fen:"2kr1bnr/p2b2pp/2p2p2/8/8/1BN5/PPP2PPP/R1BKR3 b - - 2 12",goal:"mate",hit:[["g4","d1"],["d8","d1"]],q:"더블 체크로 메이트하세요."},
     {fen:"r2q2k1/p1p3bp/1p1pR1p1/2n5/3r4/1Q4N1/PPP2PPP/6K1 w - - 2 19",goal:"mate",hit:[["e8","g8"],["b3","g8"]],q:"더블 체크로 메이트하세요."},
     {fen:"r2q1rk1/ppp4p/2n1p1pB/3pPb2/3P3b/2PB3P/PP4P1/RN1Q1KNR b - - 0 12",goal:"mate",hit:[["d3","f1"],["f8","f1"]],q:"더블 체크로 메이트하세요."},
-    {fen:"rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",goal:"line",line:["Qd8+","Kxd8","Bg5+","Kc7","Bd8#"],end:"1–0",text:["더블 체크를 위해서라면 퀸도 버린다.[1]"],tip:"1910년 빈, 레티 대 타르타코버.",q:"3수 메이트하세요."}
+    {fen:"rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",goal:"line",line:["Qd8+","Kxd8","Bg5+","Kc7","Bd8#"],end:"1–0",text:["더블 체크를 위해서라면 퀸도 희생한다.[1]"],tip:"1910년 빈, 레티 대 타르타코버.",q:"3수 메이트하세요."}
   ]
 };
 const DEFENDER={
@@ -358,7 +358,7 @@ const BACK_RANK={
     {fen:"6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",pre:"Rd8#",ar:[["d8","g8"]],text:["맨 뒷줄에 갇힌 킹을 룩이나 퀸으로 메이트하는 수다.","킹을 가둔 건? 자기 폰이다."]},
     {fen:"6k1/5pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1",pre:"Rd8+",ar:[["d8","g8"]],text:["폰을 한 칸 밀어 두면? 그냥 체크다."]},
     {fen:"6k1/1q3ppp/3p4/r3R3/1P6/2Pp4/3B1PPP/6K1 w - - 0 29",goal:"mate",hit:[["e8","g8"]],q:"메이트하세요."},
-    {fen:"r5k1/pb3ppp/1p3r2/8/3Qp3/7P/PPP2PPq/3RRKN1 w - - 0 21",goal:"line",line:["Qd8+","Rxd8","Rxd8#"],end:"1–0",text:["룩이 지키고 있으면? 퀸을 버리면 된다."],q:"2수 메이트하세요."},
+    {fen:"r5k1/pb3ppp/1p3r2/8/3Qp3/7P/PPP2PPq/3RRKN1 w - - 0 21",goal:"line",line:["Qd8+","Rxd8","Rxd8#"],end:"1–0",text:["룩이 지키고 있으면? 퀸을 희생하면 된다."],q:"2수 메이트하세요."},
     {fen:"6k1/1rRNbppp/q3p3/5n2/P7/6P1/1P3P1P/2R3K1 w - - 0 28",goal:"line",line:["Rc8+","Bd8","Rxd8#"],end:"1–0",q:"2수 메이트하세요."}
   ]
 };
@@ -372,7 +372,7 @@ const SMOTHERED={
     {fen:"6rk/pR4pp/5p1N/8/2pP2P1/P1P1P3/2q2PP1/5K2 w - - 0 30",goal:"mate",hit:[["f7","h8"]],q:"메이트하세요."},
     {fen:"rn1qr1nk/ppp3pp/3b3N/8/8/8/PPP2PPP/RNB1R1K1 w - - 0 16",goal:"mate",hit:[["f7","h8"]],q:"메이트하세요."},
     {fen:"4N1k1/3p4/7p/6p1/PB1N1p2/2P4n/1P4PP/6RK b - - 0 35",goal:"mate",hit:[["f2","h1"]],q:"메이트하세요."},
-    {fen:"r5k1/5Npp/8/8/2Q5/8/5PPP/6K1 w - - 0 1",goal:"line",line:["Nh6+","Kh8","Qg8+","Rxg8","Nf7#"],hit:[["h6","g8"],["c4","g8"]],end:"1–0",text:["킹 옆이 비어 있으면? 퀸을 버려서 룩을 부른다."],q:"3수 메이트하세요."}
+    {fen:"r5k1/5Npp/8/8/2Q5/8/5PPP/6K1 w - - 0 1",goal:"line",line:["Nh6+","Kh8","Qg8+","Rxg8","Nf7#"],hit:[["h6","g8"],["c4","g8"]],end:"1–0",text:["킹 옆이 비어 있으면? 퀸을 희생해서 룩을 부른다."],q:"3수 메이트하세요."}
   ]
 };
 const DEFLECTION={
@@ -450,7 +450,7 @@ const WINDMILL={
   qz:[
     {fen:"r4n1k/pb3pR1/5B1p/8/8/8/5PPP/6K1 w - - 0 1",pre:"Rxf7+",ar:[["f6","h8"]],text:["디스커버드 체크를 반복하면서 계속 잡는 수다."]},
     {fen:"r4n1k/pb3R2/5B1p/8/8/8/5PPP/6K1 b - - 0 1",pre:"Kg8",goal:"line",line:["Rg7+","Kh8","Rxb7+","Kg8","Rg7+","Kh8","Rxa7+","Kg8","Rxa8"],text:["킹은 두 칸만 왔다 갔다 한다.","그동안? 하나씩 다 잡힌다."],q:"풍차를 돌리세요."},
-    {fen:"r3rnk1/pb3pp1/3ppB1p/7q/1P1P4/4N1R1/P4PPP/4R1K1 w - - 0 26",goal:"line",line:["Rxg7+","Kh8","Rxf7+","Kg8","Rg7+","Kh8","Rxb7+","Kg8","Rg7+","Kh8","Rg5+","Kh7","Rxh5"],text:["퀸을 버리고 돌린 풍차다.[1]"],tip:"1925년 모스크바, 토레 대 라스커.",q:"풍차를 돌리고 퀸을 되찾으세요."}
+    {fen:"r3rnk1/pb3pp1/3ppB1p/7q/1P1P4/4N1R1/P4PPP/4R1K1 w - - 0 26",goal:"line",line:["Rxg7+","Kh8","Rxf7+","Kg8","Rg7+","Kh8","Rxb7+","Kg8","Rg7+","Kh8","Rg5+","Kh7","Rxh5"],text:["퀸을 희생하고 돌린 풍차다.[1]"],tip:"1925년 모스크바, 토레 대 라스커.",q:"풍차를 돌리고 퀸을 되찾으세요."}
   ]
 };
 const GREEK_GIFT={
@@ -459,7 +459,7 @@ const GREEK_GIFT={
   pic:{fen:"6k1/5ppB/8/8/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["h7","g8"]]},
   steps:[],
   qz:[
-    {fen:"rnbq1rk1/ppp2ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 8",pre:"Bxh7+",ar:[["h7","g8"]],text:["캐슬링한 킹 앞 h7에 비숍을 바치는 수다.[1]"],tip:"트로이 목마에서 온 이름이라는 말이 있다."},
+    {fen:"rnbq1rk1/ppp2ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 8",pre:"Bxh7+",ar:[["h7","g8"]],text:["캐슬링한 킹 앞 h7에 비숍을 희생하는 수다.[1]"],tip:"트로이 목마에서 온 이름이라는 말이 있다."},
     {fen:"rnbq1rk1/ppp2ppB/4p3/3pP3/1b1P4/2N2N2/PPP2PPP/R1BQK2R b KQ - 0 8",pre:"Kxh7",goal:"line",line:["Ng5+","Kg8","Qh5|Qd3"],hit:[["g5","h7"]],text:["킹이 선물을 받으면? 나이트와 퀸이 온다."],q:"공격하세요."},
     {fen:"rnbq1rk1/ppp2pp1/4p3/3pP1NQ/1b1P4/2N5/PPP2PPP/R1B1K2R b KQ - 3 10",pre:"Re8",goal:"line",line:["Qxf7+","Kh8","Qh5+","Kg8","Qh7+","Kf8","Qh8+","Ke7","Qxg7#"],end:"1–0",text:["룩이 비켜 줘도? 늦었다."],q:"5수 메이트하세요."},
     {fen:"rnbq1r2/ppp2pp1/4p1k1/3pP1N1/1b1P4/2N5/PPP2PPP/R1BQK2R w KQ - 2 10",pre:"Qg4",ar:[["g4","g6"]],text:["킹이 앞으로 나오면? 퀸이 따라간다."]}
@@ -515,7 +515,7 @@ const PERPETUAL={
     {fen:"5rk1/5p2/8/7Q/8/1p6/qr6/7K w - - 0 1",pre:"Qg5+",ar:[["g5","g8"]],text:["체크를 계속해서 비기는 수다."]},
     {fen:"5rk1/5p2/8/6Q1/8/1p6/qr6/7K b - - 1 1",pre:"Kh7",goal:"line",line:["Qh5+|Qh4+|Qf5+","Kg7","Qg5+|Qg4+","Kh7","Qh5+|Qh4+|Qf5+"],end:"½–½",text:["체크를 멈추면? 진다.","안 멈추면? 비긴다."],q:"비기세요."},
     {fen:"6k1/6p1/8/7Q/8/8/qr6/7K w - - 0 1",goal:"line",line:["Qe8+","Kh7","Qh5+","Kg8","Qe8+"],end:"½–½",q:"비기세요."},
-    {fen:"5rk1/5pp1/8/8/7Q/6R1/qr6/7K w - - 0 1",goal:"line",line:["Rxg7+","Kxg7","Qg5+","Kh7","Qh5+|Qh4+|Qf5+","Kg7","Qg5+|Qg4+"],end:"½–½",text:["룩을 버려서라도 비긴다."],q:"비기세요."}
+    {fen:"5rk1/5pp1/8/8/7Q/6R1/qr6/7K w - - 0 1",goal:"line",line:["Rxg7+","Kxg7","Qg5+","Kh7","Qh5+|Qh4+|Qf5+","Kg7","Qg5+|Qg4+"],end:"½–½",text:["룩을 희생해서라도 비긴다."],q:"비기세요."}
   ]
 };
 const INTERFERENCE={
