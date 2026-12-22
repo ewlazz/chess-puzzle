@@ -109,10 +109,13 @@ header .nav,footer .wrap{max-width:1440px}
 .m-course.m-book .ltext{font-size:clamp(18px,2vw,20px);line-height:1.6;word-break:keep-all}
 .m-book .egoal{font-size:19px}
 .bmoves{font-family:"Inter","Pretendard",sans-serif;font-size:18px;white-space:pre-wrap}
-.btip{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;margin:0 -3px;border:0;background:none;vertical-align:-9px;cursor:pointer}
-.btip img{width:22px;height:22px}
-.btext{display:block;margin-top:12px;padding:12px 14px;border:1px solid #C4C9DC;border-radius:4px;font-size:17px}
-.btext[hidden]{display:none}
+.m-book .ltext{position:relative}
+.fn{position:relative;padding:0 1px;border:0;background:none;color:#5C54D6;font:700 .68em/1 "Inter","Pretendard",sans-serif;vertical-align:.55em;cursor:pointer}
+.fn::before{content:"";position:absolute;inset:-14px -12px}
+.fn:hover,.fn[aria-expanded=true]{text-decoration:underline}
+.fnbox{position:absolute;z-index:30;width:max-content;max-width:min(320px,100%);padding:12px 14px;border:1px solid #C4C9DC;border-radius:4px;background:#fff;font-size:15px;line-height:1.55;box-shadow:0 6px 18px #24294226}
+.fnbox::before{content:"";position:absolute;top:-6px;left:calc(var(--at) - 5px);width:10px;height:10px;border:1px solid #C4C9DC;border-width:1px 0 0 1px;background:#fff;transform:rotate(45deg)}
+.fnbox[hidden]{display:none}
 .bcount{display:inline-block;min-width:1em;font-family:"Inter","Pretendard",sans-serif;font-weight:900;color:var(--acc);animation:bcount 1s ease-out}
 @keyframes bcount{from{transform:scale(1.7)}35%{transform:scale(1)}}
 .half{transform-box:fill-box;transform-origin:center;animation:half-in .35s ease-out}
@@ -209,6 +212,6 @@ header .nav,footer .wrap{max-width:1440px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
 <script src="js/board-marks.js?v=1"></script>
-<script src="js/eg-learn.js?v=63"></script>
+<script src="js/eg-learn.js?v=64"></script>
 </body>
 </html>

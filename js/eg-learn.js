@@ -226,7 +226,7 @@ const QUEEN_MATE={
 };
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순, sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
-   text: 글, tip: 글 속 [!]를 누르면 나오는 말, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸 */
+   text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸 */
 const STALEMATE={
   id:"stalemate",
   ko:"스테일메이트",
@@ -250,7 +250,7 @@ const EN_PASSANT={
   steps:[],
   qz:[
     {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",ar:[["e5","d6"]],text:["앙파상은 상대방의 폰이 첫 이동으로 2칸을 전진했는데 그 바로 옆 칸에 자신의 폰이 있을 경우에 사용할 수 있다.","바로 다음 수에만 가능하다."]},
-    {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",ar:[["e5","d6"]],goal:"ep",text:["상대 폰을 잡을 수 있는데 이는 선택수[!]이며 폰을 잡은 대각선 방향으로 이동하고, 턴이 끝난다."],tip:"체스밈으로 앙파상은 강제라는 밈이 있다. 운영자도 동의한다!"},
+    {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",ar:[["e5","d6"]],goal:"ep",text:["상대 폰을 잡을 수 있는데 이는 선택수[1]이며 폰을 잡은 대각선 방향으로 이동하고, 턴이 끝난다."],tip:"체스밈으로 앙파상은 강제라는 밈이 있다. 운영자도 동의한다!"},
     {fen:"rnbqkbnr/ppp1pppp/8/8/3p4/P4N2/1PPPPPPP/RNBQKB1R w KQkq - 0 3",pre:"e4",goal:"ep",q:"앙파상하세요."},
     {fen:"r1bq1r2/pp2n1p1/4N2k/3pPp1P/1b1n2Q1/2N5/PP3PP1/R1B1K2R b KQ - 0 14",pre:"g5",goal:"ep",q:"앙파상하세요."}
   ]
@@ -524,6 +524,27 @@ function bookDraw(){
   }).join("");
   return (C.qz[S.qi].plain?"":staleMarks(S.g,boardXY))+half;
 }
+addEventListener("pointerdown",e=>{
+  const t=$("#bookTipText");
+  if(t&&!t.hidden&&!e.target.closest("#bookTip,#bookTipText"))$("#bookTip").onclose();
+},true);
+/* 각주: 마우스를 올리면 보이고, 누르면 고정된다. 바깥을 누르거나 Esc로 닫는다 */
+function footnote(text){
+  const box=$("#lText"),b=$("#bookTip");
+  box.insertAdjacentHTML("beforeend",`<span class="fnbox" id="bookTipText" role="tooltip" hidden>${esc(text)}</span>`);
+  const t=$("#bookTipText");let pinned=false;
+  const show=on=>{
+    t.hidden=!on;b.setAttribute("aria-expanded",String(on));
+    if(!on){pinned=false;return}
+    const at=b.offsetLeft+b.offsetWidth/2,left=Math.max(0,Math.min(at-t.offsetWidth/2,box.clientWidth-t.offsetWidth));
+    t.style.left=left+"px";t.style.top=b.offsetTop+b.offsetHeight+16+"px";t.style.setProperty("--at",at-left+"px");
+  };
+  const mouse=on=>e=>{if(e.pointerType==="mouse"&&!pinned)show(on)};
+  b.onpointerenter=mouse(true);b.onpointerleave=mouse(false);
+  b.onclick=()=>{pinned=!pinned;show(pinned)};
+  b.onclose=()=>show(false);
+  b.onkeydown=e=>{if(e.key==="Escape")show(false)};
+}
 function bookPage(qi){
   resetBoard();counting=false;S.ph="quiz";S.qi=qi;
   const q=C.qz[qi];
@@ -536,11 +557,8 @@ function bookPage(qi){
   $("#courseProgress").max=C.qz.length;$("#courseProgress").value=qi+1;$("#courseProgress").hidden=false;
   $("#lName").hidden=true;
   $("#lText").hidden=!q.text;
-  $("#lText").innerHTML=(q.text||[]).map(esc).join("<br>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace("[!]",'<button class="btip" id="bookTip" aria-expanded="false" aria-label="앙파상 밈"><img src="icons/great.svg" alt=""></button>');
-  if(q.tip){
-    $("#lText").insertAdjacentHTML("beforeend",`<span class="btext" id="bookTipText" hidden>${esc(q.tip)}</span>`);
-    $("#bookTip").onclick=e=>{const t=$("#bookTipText");t.hidden=!t.hidden;e.currentTarget.setAttribute("aria-expanded",String(!t.hidden))};
-  }
+  $("#lText").innerHTML=(q.text||[]).map(esc).join("<br>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace("[1]",'<button class="fn" id="bookTip" aria-describedby="bookTipText" aria-expanded="false">[1]</button>');
+  if(q.tip)footnote(q.tip);
   $("#lQ").hidden=!q.q;$("#lQ").innerHTML=q.q?`<i class="${S.me}"></i>${side(S.me)} 차례 · ${esc(q.q)}`:"";
   $("#lPrev").disabled=qi===0;
   $("#lNext").textContent="다음 →";$("#lNext").disabled=!!q.goal&&!bookSolved.has(qi);
