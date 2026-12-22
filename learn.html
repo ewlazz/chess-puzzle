@@ -71,11 +71,11 @@ header .nav,footer .wrap{max-width:1440px}
 @media(max-width:640px){.course-feature{min-height:0;padding-right:140px}.course-feature .lpic{right:20px;width:108px}}
 .lpic{position:relative;aspect-ratio:1}
 .lpic8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:100%}
-.lpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px}
-.lcard{display:block;color:#242942;text-decoration:none;font-size:16px;line-height:1.35}
-.lcard b{display:block;margin-top:8px}.lcard small{color:#505A82}
+.lpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 10px}
+.lcard{display:block;color:#242942;text-decoration:none;font-size:14px;line-height:1.3;word-break:keep-all}
+.lcard b{display:block;margin-top:6px}.lcard small{color:#505A82}
 .lcard:hover .lpic{outline:3px solid #5C54D6}
-@media(max-width:760px){.lpick{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}}
+@media(max-width:760px){.lpick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}}
 .concept-index{border-top:1px solid var(--line)}
 .concept-index>summary{cursor:pointer;padding:14px 0;font-size:16px;font-weight:750}
 .m-course #learnSec{padding-top:clamp(18px,3vw,42px)}
@@ -195,13 +195,41 @@ header .nav,footer .wrap{max-width:1440px}
       <h2 id="discoveredTitle">디스커버드 어택</h2>
       <a class="btn main" href="learn.html?c=discovered">학습 시작 →</a>
     </article>
+    <article class="course-feature" data-course="discoveredcheck" aria-labelledby="discoveredcheckTitle">
+      <h2 id="discoveredcheckTitle">디스커버드 체크</h2>
+      <a class="btn main" href="learn.html?c=discoveredcheck">학습 시작 →</a>
+    </article>
     <article class="course-feature" data-course="doublecheck" aria-labelledby="doublecheckTitle">
       <h2 id="doublecheckTitle">더블 체크</h2>
       <a class="btn main" href="learn.html?c=doublecheck">학습 시작 →</a>
     </article>
+    <article class="course-feature" data-course="windmill" aria-labelledby="windmillTitle">
+      <h2 id="windmillTitle">풍차</h2>
+      <a class="btn main" href="learn.html?c=windmill">학습 시작 →</a>
+    </article>
     <article class="course-feature" data-course="defender" aria-labelledby="defenderTitle">
       <h2 id="defenderTitle">수비수 잡기</h2>
       <a class="btn main" href="learn.html?c=defender">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="deflection" aria-labelledby="deflectionTitle">
+      <h2 id="deflectionTitle">디플렉션</h2>
+      <a class="btn main" href="learn.html?c=deflection">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="attraction" aria-labelledby="attractionTitle">
+      <h2 id="attractionTitle">어트랙션</h2>
+      <a class="btn main" href="learn.html?c=attraction">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="overload" aria-labelledby="overloadTitle">
+      <h2 id="overloadTitle">과부하</h2>
+      <a class="btn main" href="learn.html?c=overload">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="zwischenzug" aria-labelledby="zwischenzugTitle">
+      <h2 id="zwischenzugTitle">사이 수</h2>
+      <a class="btn main" href="learn.html?c=zwischenzug">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="trapping" aria-labelledby="trappingTitle">
+      <h2 id="trappingTitle">기물 트래핑</h2>
+      <a class="btn main" href="learn.html?c=trapping">학습 시작 →</a>
     </article>
     <article class="course-feature" data-course="backrank" aria-labelledby="backrankTitle">
       <h2 id="backrankTitle">백랭크 메이트</h2>
@@ -210,6 +238,22 @@ header .nav,footer .wrap{max-width:1440px}
     <article class="course-feature" data-course="smothered" aria-labelledby="smotheredTitle">
       <h2 id="smotheredTitle">스머더드 메이트</h2>
       <a class="btn main" href="learn.html?c=smothered">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="greekgift" aria-labelledby="greekgiftTitle">
+      <h2 id="greekgiftTitle">그릭 기프트</h2>
+      <a class="btn main" href="learn.html?c=greekgift">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="zugzwang" aria-labelledby="zugzwangTitle">
+      <h2 id="zugzwangTitle">추크추방</h2>
+      <a class="btn main" href="learn.html?c=zugzwang">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="underpromotion" aria-labelledby="underpromotionTitle">
+      <h2 id="underpromotionTitle">언더프로모션</h2>
+      <a class="btn main" href="learn.html?c=underpromotion">학습 시작 →</a>
+    </article>
+    <article class="course-feature" data-course="perpetual" aria-labelledby="perpetualTitle">
+      <h2 id="perpetualTitle">퍼페추얼 체크</h2>
+      <a class="btn main" href="learn.html?c=perpetual">학습 시작 →</a>
     </article>
     <details class="concept-index"><summary>다른 개념 찾아보기</summary><div id="cList"></div></details>
   </div>
@@ -220,7 +264,7 @@ header .nav,footer .wrap{max-width:1440px}
       <h1 id="lH1">엔드게임</h1>
       <div class="lesson-board-content">
         <div class="queen-feedback-slot"><div class="emsg" id="queenFeedback" aria-live="polite" hidden></div></div>
-        <div class="wood"><div class="aboard"><div class="ab8" id="lb8" aria-label="배우기 보드"></div><svg class="amarks" id="lmarks" viewBox="0 0 8 8" aria-hidden="true"></svg></div></div>
+        <div class="wood"><div class="aboard"><div class="ab8" id="lb8" aria-label="배우기 보드"></div><svg class="amarks" id="lmarks" viewBox="0 0 8 8" aria-hidden="true"></svg><div class="apromo" id="lpromo"><div></div></div></div></div>
         <div class="ebar lbar"><button id="lPrev">← 이전</button><button id="lNext">다음 →</button><button class="queen-hint" id="queenHint" aria-pressed="false">추천 수 보기</button></div>
       </div>
     </div>
@@ -244,6 +288,6 @@ header .nav,footer .wrap{max-width:1440px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
 <script src="js/board-marks.js?v=1"></script>
-<script src="js/eg-learn.js?v=67"></script>
+<script src="js/eg-learn.js?v=68"></script>
 </body>
 </html>
