@@ -2,7 +2,6 @@
    모든 자리와 수순은 리체스 테이블베이스로 확인한 것만 씀 */
 (()=>{
 const CON=[
-{"id": "fork", "grp": "tactic", "ko": "포크", "prac": "puzzle.html?theme=fork", "steps": [{"fen": "r3k3/8/8/1N6/8/8/7P/4K3 w - - 0 1", "hl": ["e8", "a8"], "ar": [["b5", "c7"]], "t": "기물 하나로 두 개를 동시에 공격하는 게 포크예요. Nc7+는 킹과 a8 룩을 한꺼번에 노려요."}, {"m": "Nc7+ Kd7 Nxa8", "t": "킹이 체크를 피하는 사이 룩을 가져와요. 포크는 체크와 같이 올 때 제일 강해요."}], "qz": [{"fen": "8/6k1/p1p3p1/4P3/PP1r1N2/6P1/6K1/8 w - - 0 47", "line": ["Ne6+", "Kf7", "Nxd4"], "q": "포크를 찾아요.", "why": "정답 수순: Ne6+ Kf7 Nxd4."}, {"fen": "r1b1k1nr/p1pn2p1/7p/1p2pN1q/1P1p4/P2P2P1/1BP1PP2/R2QKR2 w Qkq - 1 16", "line": ["Nxg7+", "Kd8", "Nxh5"], "q": "포크를 찾아요.", "why": "정답 수순: Nxg7+ Kd8 Nxh5."}, {"fen": "5bk1/Q2pqp2/1p4pp/2p5/2P5/6P1/PP3PKP/1R6 b - - 0 27", "line": ["Qe4+", "Kg1", "Qxb1+"], "q": "퀸으로도 포크가 돼요. 찾아요.", "why": "정답 수순: Qe4+ Kg1 Qxb1+."}]},
 {"id": "pin", "grp": "tactic", "ko": "핀", "prac": "puzzle.html?theme=pin", "steps": [{"fen": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1", "hl": ["c6", "e8"], "ar": [["b5", "e8"]], "t": "b5 비숍이 c6 나이트를 킹 앞에 묶었어요. 나이트가 움직이면 킹이 체크를 받으니 못 움직여요. 이게 핀이에요."}, {"m": "d5", "t": "묶인 기물은 도망을 못 가요. 폰으로 공격하면 그대로 잡혀요."}], "qz": [{"fen": "r3kb1r/p1pp1p1p/b1p3p1/3nq3/2P1N3/8/PP2QPPP/R1B1KB1R w KQkq - 0 11", "line": ["Nf6+", "Nxf6", "Qxe5+"], "q": "핀을 이용해요.", "why": "정답 수순: Nf6+ Nxf6 Qxe5+."}, {"fen": "2br4/5kpp/p4b2/5N1P/2p1R3/2P1B3/PP6/1K5R b - - 0 31", "line": ["Bxf5", "Kc1", "Bxe4"], "q": "핀을 이용해요.", "why": "정답 수순: Bxf5 Kc1 Bxe4."}, {"fen": "6r1/R5pk/3R4/7K/5p1P/6r1/8/8 w - - 0 43", "line": ["Rh6#"], "q": "묶인 폰을 이용해 메이트해요.", "why": "정답 수순: Rh6#."}]},
 {"id": "skewer", "grp": "tactic", "ko": "스큐어", "prac": "puzzle.html?theme=skewer", "steps": [{"fen": "4k2q/8/8/8/8/8/8/R3K3 w - - 0 1", "hl": ["e8", "h8"], "ar": [["a1", "a8"]], "t": "핀과 반대예요. 앞에 있는 큰 기물을 공격해서 비키게 하고 뒤에 있는 기물을 잡아요."}, {"m": "Ra8+ Kd7 Rxh8", "t": "킹이 비키면 h8 퀸이 떨어져요."}], "qz": [{"fen": "7R/p4p2/r4k2/5p1p/7P/6P1/5K2/8 w - - 0 47", "line": ["Rh6+", "Ke5", "Rxa6"], "q": "스큐어를 찾아요.", "why": "정답 수순: Rh6+ Ke5 Rxa6."}, {"fen": "3k3r/3n4/p1R2r1p/P2p4/3P4/4P3/1P2K1P1/2R5 w - - 1 29", "line": ["Rc8+", "Ke7", "Rxh8"], "q": "스큐어를 찾아요.", "why": "정답 수순: Rc8+ Ke7 Rxh8."}, {"fen": "2q2k2/5p2/3p2p1/1P4Pn/2P4P/2Q5/5PK1/8 w - - 0 41", "line": ["Qh8+", "Ke7", "Qxc8"], "q": "퀸으로 스큐어해요.", "why": "정답 수순: Qh8+ Ke7 Qxc8."}]},
 {"id": "discovered", "grp": "tactic", "ko": "디스커버드 어택", "prac": "puzzle.html?theme=discoveredAttack", "steps": [{"fen": "4k3/8/8/1q6/8/8/4B3/4R1K1 w - - 0 1", "hl": ["e1", "e8"], "ar": [["e2", "b5"]], "t": "앞의 기물이 비키면서 뒤 기물의 공격이 열려요. 비숍이 움직이면 e1 룩이 킹을 체크해요."}, {"m": "Bxb5+", "t": "비숍은 퀸을 잡고 체크는 룩이 해요. 흑은 체크부터 막아야 해서 비숍을 못 잡아요."}], "qz": [{"fen": "b1r3k1/5p1p/p7/4pp2/2B5/8/P4PPP/2R3K1 w - - 1 29", "line": ["Bxf7+", "Kxf7", "Rxc8"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Bxf7+ Kxf7 Rxc8."}, {"fen": "r1bq3k/ppp3p1/1bp4p/6r1/2BP3Q/2P5/PP3PPP/R1B2RK1 b - - 0 15", "line": ["Rxg2+", "Kxg2", "Qxh4"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Rxg2+ Kxg2 Qxh4."}, {"fen": "8/pp1k4/1bp5/3p4/1P2p2P/P5K1/6P1/2RB1r2 w - - 1 30", "line": ["Bg4+", "Ke7", "Rxf1"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Bg4+ Ke7 Rxf1."}]},
@@ -226,7 +225,8 @@ const QUEEN_MATE={
 };
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순, sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
-   text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸 */
+   text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸,
+   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가 */
 const STALEMATE={
   id:"stalemate",
   ko:"스테일메이트",
@@ -273,7 +273,21 @@ const CASTLING={
     {fen:"r3k2r/pppq1ppp/2n1bn2/4p3/4P3/BP3N2/P1PN1PPP/R2QK2R b KQkq - 0 9",goal:"castle",q:"캐슬링하세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,QUEEN_MATE,MATE_SAFETY];
+const FORK={
+  id:"fork",
+  ko:"포크",
+  pic:{fen:"r1k5/8/1N6/8/8/8/8/4K3 b - - 0 1",at:"a8",ar:[["b6","a8"],["b6","c8"]]},
+  steps:[],
+  qz:[
+    {fen:"r3k3/8/8/1N6/8/8/7P/4K3 w - - 0 1",pre:"Nc7+",ar:[["c7","e8"],["c7","a8"]],text:["기물 하나로 둘 이상을 동시에 공격하는 수다."]},
+    {fen:"r3k3/2N5/8/8/8/8/7P/4K3 b - - 1 1",pre:"Kd7",ar:[["c7","a8"]],goal:"line",line:["Nxa8"],end:"+−",text:["체크라서 킹이 먼저 피해야 한다.","킹이 피하면? 룩이 잡힌다."]},
+    {fen:"8/6k1/p1p3p1/4P3/PP1r1N2/6P1/6K1/8 w - - 0 47",goal:"line",line:["Ne6+","Kf7","Nxd4"],hit:[["e6","g7"],["e6","d4"]],end:"+−",q:"포크하세요."},
+    {fen:"r1b1k1nr/p1pn2p1/7p/1p2pN1q/1P1p4/P2P2P1/1BP1PP2/R2QKR2 w Qkq - 1 16",goal:"line",line:["Nxg7+","Kd8","Nxh5"],hit:[["g7","e8"],["g7","h5"]],end:"+−",q:"포크하세요."},
+    {fen:"5bk1/Q2pqp2/1p4pp/2p5/2P5/6P1/PP3PKP/1R6 b - - 0 27",goal:"line",line:["Qe4+","Kg1","Qxb1+"],hit:[["e4","g2"],["e4","b1"]],end:"−+",text:["나이트만 하는 게 아니다. 퀸도 한다."],q:"포크하세요."},
+    {fen:"r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",goal:"line",line:["d5","Bd3","dxe4"],hit:[["d5","c4"],["d5","e4"]],end:"",text:["폰도 한다."],q:"포크하세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,QUEEN_MATE,MATE_SAFETY];
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
@@ -297,7 +311,7 @@ document.body.classList.add("m-learn");
 if(course)document.body.classList.add("m-course");
 const queenCourse=course===QUEEN_MATE;
 if(queenCourse)document.body.classList.add("m-queen");
-const bookCourse=[STALEMATE,EN_PASSANT,CASTLING].includes(course),bookSolved=new Set();
+const bookCourse=[STALEMATE,EN_PASSANT,CASTLING,FORK].includes(course),bookSolved=new Set();
 if(bookCourse)document.body.classList.add("m-book");
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
@@ -615,8 +629,10 @@ function bookCount(n){
 function bookHold(){counting=false;clearTimeout(S.timer);$("#lNext").textContent="다음 →"}
 function bookProgress(){
   const q=C.qz[S.qi];
+  /* 상대가 피한 뒤에는 아직 잡을 수 있는 쪽 화살표만 남긴다 */
+  if(q.hit)S.ar=S.ar.filter(([,to])=>{const p=S.g.get(to);return p&&p.color!==S.me});
   if(S.g.in_stalemate()){bookDone("½–½");return true}
-  if(S.lp>=q.line.length){bookDone("+−");return true}
+  if(S.lp>=q.line.length){bookDone(q.end??"+−");return true}
   msg(bookMoves());
   return false;
 }
@@ -626,6 +642,7 @@ function judgeBook(m,previous){
   if(q.goal==="castle"&&/[kq]/.test(m.flags)&&(!q.side||m.flags.includes(q.side))){bookDone("");return}
   if(q.goal==="ep"&&m.flags.includes("e")){bookDone(g.in_checkmate()?"1–0":"");return}
   if(q.goal==="line"&&m.san===q.line[S.lp]){
+    if(S.lp===0&&q.hit)S.ar=q.hit;
     S.lp++;
     if(!bookProgress())reply(q.line,bookProgress);
     return;
