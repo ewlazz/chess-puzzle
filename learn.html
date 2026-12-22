@@ -96,6 +96,9 @@ header .nav,footer .wrap{max-width:1440px}
 .m-queen .qhint.to{background:#25cab191}
 .m-queen .ebar button{font-size:16px}
 .queen-feedback-slot{display:none}
+.m-book .ltext{font-size:20px;line-height:1.6}
+.m-book .egoal{font-size:19px}
+.bmoves{font-family:"Inter","Pretendard",sans-serif;font-size:18px;white-space:pre-wrap}
 .m-queen .queen-feedback-slot{display:block;min-height:58px}
 .m-queen #queenFeedback{margin:0 0 8px}
 .m-queen #queenFeedback:not([hidden]){background:var(--card);line-height:1.35}
@@ -139,7 +142,7 @@ header .nav,footer .wrap{max-width:1440px}
     <article class="course-feature" aria-labelledby="staleTitle">
       <h2 id="staleTitle">스테일메이트</h2>
       <p>메이트가 아닌데 둘 곳이 없음 (무승부)</p>
-      <a class="btn main" href="stalemate.html">보기 →</a>
+      <a id="staleCourseStart" class="btn main" href="learn.html?c=stalemate">학습 시작 →</a>
     </article>
     <details class="concept-index"><summary>다른 개념 찾아보기</summary><div id="cList"></div></details>
   </div>
@@ -173,6 +176,7 @@ header .nav,footer .wrap{max-width:1440px}
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
-<script src="js/eg-learn.js?v=58"></script>
+<script src="js/stalemate.js?v=3"></script>
+<script src="js/eg-learn.js?v=59"></script>
 </body>
 </html>
