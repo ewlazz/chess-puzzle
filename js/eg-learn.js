@@ -498,7 +498,7 @@ function bookDraw(){
   return (C.qz[S.qi].plain?"":staleMarks(S.g,boardXY))+half;
 }
 function bookPage(qi){
-  resetBoard();S.ph="quiz";S.qi=qi;
+  resetBoard();counting=false;S.ph="quiz";S.qi=qi;
   const q=C.qz[qi];
   document.body.classList.remove("book-end");
   S.g=new Chess(q.fen);
@@ -532,6 +532,7 @@ function bookNext(){
 /* 마지막 장이 끝나면 보드에 물결이 한 번 지나간다 */
 function bookEnd(){
   const P=lp();P[C.id]=1;lsave(P);
+  counting=false;$("#lNext").textContent="다음 →";
   document.body.classList.add("book-end");
   const from=S.last?.to||"d4";
   order().forEach(s=>sqEl(s).style.setProperty("--d",Math.hypot(fi(s)-fi(from),s[1]-from[1]).toFixed(2)));
@@ -552,8 +553,18 @@ function bookMoves(result=""){
 function bookDone(result){
   S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);
   msg(bookMoves(result),"good");$("#lNext").disabled=false;render();
-  if(S.qi===C.qz.length-1)later(bookEnd,1600);
+  bookCount(3);
 }
+/* 풀고 나면 다음 버튼이 3, 2, 1을 세고 넘어간다. 세는 동안 누르면 멈추고, 다시 누르면 넘어간다 */
+let counting=false;
+function bookCount(n){
+  const b=$("#lNext");
+  counting=n>0;
+  if(!n){bookNext();return}
+  b.innerHTML=`다음 <span class="bcount">${n}</span>`;
+  later(()=>bookCount(n-1),1000);
+}
+function bookHold(){counting=false;clearTimeout(S.timer);$("#lNext").textContent="다음 →"}
 function bookProgress(){
   const q=C.qz[S.qi];
   if(S.g.in_stalemate()){bookDone("½–½");return true}
@@ -804,13 +815,13 @@ bEl.addEventListener("pointercancel",e=>{
   if(drag?.id===e.pointerId){drag=null;S.sel=null;endFloat();render()}
 });
 $("#lPrev").onclick=()=>{if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
-$("#lNext").onclick=()=>{if(S.ph==="see")nextLesson();else if(bookCourse)bookNext();else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
+$("#lNext").onclick=()=>{if(S.ph==="see")nextLesson();else if(bookCourse){if(counting)bookHold();else bookNext()}else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
 $("#queenHint").onclick=()=>{
   if(!queenCourse||!live())return;
   queen.show=!queen.show;queen.hint=queen.show?queenRecommendation():null;render();
 };
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
-  if(bookCourse&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();$(e.key==="ArrowRight"?"#lNext":"#lPrev").click();return}
+  if(bookCourse&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();if(e.key==="ArrowRight"&&counting)bookHold();$(e.key==="ArrowRight"?"#lNext":"#lPrev").click();return}
   if(e.key==="ArrowRight"&&S.ph==="see"){e.preventDefault();$("#lNext").click()}
   else if(e.key==="ArrowLeft"&&S.ph==="see"){e.preventDefault();if(S.i>0)see(S.i-1)}
   else if(e.key==="Escape"&&S.pm){S.pm=S.sel=null;render()}});

@@ -103,6 +103,8 @@ header .nav,footer .wrap{max-width:1440px}
 .btip img{width:22px;height:22px}
 .btext{display:block;margin-top:12px;padding:12px 14px;border:1px solid #C4C9DC;border-radius:4px;font-size:17px}
 .btext[hidden]{display:none}
+.bcount{display:inline-block;min-width:1em;font-family:"Inter","Pretendard",sans-serif;font-weight:900;color:var(--acc);animation:bcount 1s ease-out}
+@keyframes bcount{from{transform:scale(1.7)}35%{transform:scale(1)}}
 .half{transform-box:fill-box;transform-origin:center;animation:half-in .35s ease-out}
 @keyframes half-in{from{transform:scale(0)}70%{transform:scale(1.2)}}
 .book-end #lMsg{border:0;padding:0}
@@ -111,7 +113,7 @@ header .nav,footer .wrap{max-width:1440px}
 .book-end #lb8 .s8 .pc{animation:book-hop .45s ease-out calc(var(--d)*90ms)}
 @keyframes book-wave{30%{opacity:.75}}
 @keyframes book-hop{40%{transform:translateY(-14%) scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.half,.book-end #lb8 .s8::before,.book-end #lb8 .s8 .pc{animation:none}}
+@media(prefers-reduced-motion:reduce){.half,.bcount,.book-end #lb8 .s8::before,.book-end #lb8 .s8 .pc{animation:none}}
 .m-queen .queen-feedback-slot{display:block;min-height:58px}
 .m-queen #queenFeedback{margin:0 0 8px}
 .m-queen #queenFeedback:not([hidden]){background:var(--card);line-height:1.35}
@@ -193,6 +195,6 @@ header .nav,footer .wrap{max-width:1440px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
 <script src="js/stalemate.js?v=3"></script>
-<script src="js/eg-learn.js?v=60"></script>
+<script src="js/eg-learn.js?v=61"></script>
 </body>
 </html>
