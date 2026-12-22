@@ -2,10 +2,6 @@
    모든 자리와 수순은 리체스 테이블베이스로 확인한 것만 씀 */
 (()=>{
 const CON=[
-{"id": "anastasia", "grp": "mate", "ko": "아나스타시아 메이트", "prac": "puzzle.html?theme=mateIn1", "steps": [{"fen": "5r2/4Nppk/8/8/8/8/6PP/3Q2K1 w - - 0 1", "hl": ["g6", "g8"], "ar": [["d1", "h5"]], "t": "e7 나이트가 g6, g8을 막고 g7 폰도 길을 막아요. h줄에서 체크 한 번이면 메이트예요."}, {"m": "Qh5#", "t": "Qh5 메이트."}], "qz": [{"fen": "5r2/4Nppk/8/8/8/8/6P1/K2R4 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Rh1#. h줄 체크예요."}, {"fen": "2r5/kppN4/8/8/8/8/PP6/1K2Q3 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Qa5#. 좌우만 바뀌었어요."}]},
-{"id": "arabian", "grp": "mate", "ko": "아라비안 메이트", "prac": "puzzle.html?theme=mateIn1", "steps": [{"fen": "7k/6R1/5N2/8/8/8/8/6K1 w - - 0 1", "hl": ["g8", "h7"], "ar": [["g7", "h7"]], "t": "나이트가 룩을 지키고 g8을 막아요. 구석에 있는 킹은 Rh7 한 번에 끝나요."}, {"m": "Rh7#", "t": "Rh7 메이트."}], "qz": [{"fen": "7k/6R1/5N2/8/8/8/8/6K1 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Rh7#. Rg8#도 메이트예요."}, {"fen": "k7/1R6/2N5/8/8/8/8/1K6 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Ra7#. Rb8#도 메이트예요."}]},
-{"id": "boden", "grp": "mate", "ko": "보덴 메이트", "prac": "puzzle.html?theme=mateIn1", "steps": [{"fen": "2kr4/p2p4/2p5/8/5B2/8/4B3/6K1 w - - 0 1", "hl": ["b8", "c7"], "ar": [["e2", "a6"]], "t": "비숍 두 개가 엇갈린 대각선으로 킹을 가둬요. f4 비숍이 b8, c7을 막고 다른 비숍이 a6에서 체크해요."}, {"m": "Ba6#", "t": "Ba6 메이트."}], "qz": [{"fen": "2kr4/p2p4/2p5/8/5B2/8/4B3/6K1 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Ba6#."}, {"fen": "4rk2/4p2p/5p2/8/2B5/8/3B4/1K6 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Bh6#. 좌우만 바뀌었어요."}]},
-{"id": "damiano", "grp": "mate", "ko": "다미아노 메이트", "prac": "puzzle.html?theme=mateIn1", "steps": [{"fen": "5rk1/5p2/6P1/8/8/8/8/6KQ w - - 0 1", "hl": ["h7"], "ar": [["h1", "h7"]], "t": "g6 폰이 h7을 지켜 주면 퀸이 h7로 들어가 메이트예요. 킹 옆 f8은 자기 룩이 막고 있어요."}, {"m": "Qh7#", "t": "Qh7 메이트."}], "qz": [{"fen": "5rk1/5p2/6P1/8/8/8/8/6KQ w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Qh7#."}, {"fen": "1kr5/2p5/1P6/8/8/8/8/QK6 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Qa7#. 좌우만 바뀌었어요."}]},
  {id:"square",grp:"pawn",ko:"스퀘어 규칙",prac:"square",steps:[
   {fen:"7k/8/8/8/p7/8/4K3/8 w - - 0 1",hl:["a1","b1","c1","d1","a2","b2","c2","d2","a3","b3","c3","d3","a4","b4","c4","d4"],ar:[["e2","d3"]],t:"폰에서 승진 칸까지를 한 변으로 정사각형을 그려 봐요. 내 킹이 이 사각형 안에 들어가면 폰을 잡을 수 있어요."},
   {m:"Kd3",t:"Kd3로 사각형 안에 들어왔어요. 이제 폰이 어디까지 가든 따라잡아요."},
@@ -559,11 +555,62 @@ const XRAY={
     {fen:"1k1r4/pp1R4/8/2p3Qp/2Bq1P2/8/PPP3PP/7K b - - 0 27",goal:"line",line:["Qd1+","Rxd1","Rxd1+","Bf1","Rxf1#"],hit:[["d8","d1"]],end:"0–1",q:"3수 메이트하세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY];
+const ANASTASIA={
+  id:"anastasia",
+  ko:"아나스타시아 메이트",
+  pic:{fen:"8/4Nppk/8/7R/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["h5","h7"]]},
+  steps:[],
+  qz:[
+    {fen:"5r2/4Nppk/8/8/8/8/6P1/K2R4 w - - 0 1",pre:"Rh1#",ar:[["h1","h7"]],text:["나이트가 퇴로를 막고, 룩이 판 끝에서 메이트하는 수다.[1]"],tip:"소설 『아나스타시아와 체스』에서 온 이름이다."},
+    {fen:"4r3/5rpp/kp1N4/2pn4/8/6P1/5R1P/6K1 w - - 0 32",goal:"mate",hit:[["a2","a6"]],q:"메이트하세요."},
+    {fen:"6k1/p4r2/1pp3p1/3pN3/1P1P4/P1P3n1/6P1/R5K1 b - - 3 29",goal:"line",line:["Ne2+","Kh2","Rh7#"],hit:[["e2","g1"]],end:"0–1",q:"2수 메이트하세요."},
+    {fen:"5rk1/5pp1/p7/q2Np1p1/4P3/1P4Q1/2r3PP/3R3K w - - 0 26",goal:"line",line:["Ne7+","Kh7","Qh3#"],hit:[["e7","g8"]],end:"1–0",text:["룩 대신 퀸도 된다."],q:"2수 메이트하세요."},
+    {fen:"r4rk1/1b1n1ppp/ppN1p3/2pp4/8/2P3P1/PP2KPP1/R6R w - - 4 19",goal:"line",line:["Ne7+","Kh8","Rxh7+","Kxh7","Rh1#"],end:"1–0",text:["h줄이 막혀 있으면? 룩을 희생해서 연다."],q:"3수 메이트하세요."}
+  ]
+};
+const ARABIAN={
+  id:"arabian",
+  ko:"아라비안 메이트",
+  pic:{fen:"7k/7R/5N2/8/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["h7","h8"],["f6","h7"]]},
+  steps:[],
+  qz:[
+    {fen:"7k/6R1/5N2/8/8/8/8/6K1 w - - 0 1",pre:"Rh7#",ar:[["h7","h8"],["f6","h7"]],text:["구석에 몰린 킹을 룩과 나이트로 메이트하는 수다.","룩을 잡으면? 나이트가 지키고 있다."]},
+    {fen:"7k/4R3/5N1p/5p2/4b1P1/7r/8/5K2 w - - 0 51",goal:"mate",hit:[["h7","h8"],["f6","h7"]],q:"메이트하세요."},
+    {fen:"4brk1/4R3/1p5p/p1pN1p2/2B3p1/8/P4PP1/2q2NK1 w - - 2 32",goal:"line",line:["Nf6+","Kh8","Rh7#"],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"6r1/pppk4/7R/3pB1np/3P4/2P4P/PP5K/8 b - - 1 31",goal:"line",line:["Nf3+","Kh1","Rg1#"],end:"0–1",q:"2수 메이트하세요."},
+    {fen:"3r1r1k/p2b2qp/1p2pN2/2p1P1PQ/2P1Bn2/1PB4R/P7/6K1 w - - 0 37",goal:"line",line:["Qxh7+","Qxh7","Rxh7#"],end:"1–0",text:["퀸을 희생해도 룩과 나이트면 충분하다."],q:"2수 메이트하세요."}
+  ]
+};
+const BODEN={
+  id:"boden",
+  ko:"보덴 메이트",
+  pic:{fen:"2kr4/3p4/B1p5/5B2/8/8/8/4K3 b - - 0 1",at:"a8",ar:[["a6","c8"]]},
+  steps:[],
+  qz:[
+    {fen:"2kr4/p2p4/2p5/8/5B2/8/4B3/6K1 w - - 0 1",pre:"Ba6#",ar:[["a6","c8"],["f4","b8"]],text:["비숍 두 개의 대각선이 엇갈리면서 메이트하는 수다.[1]"],tip:"1853년 런던에서 보덴이 둔 판에서 온 이름이다."},
+    {fen:"2kr3r/3b2pp/2p2p2/p1b1B3/Pp2P3/7P/1P2BPP1/R4RK1 w - - 0 24",goal:"mate",hit:[["a6","c8"],["e5","b8"]],q:"메이트하세요."},
+    {fen:"2kr1bnr/pp1n3p/2p1bpq1/8/3P1B2/5Q2/PPP1BPPP/R4RK1 w - - 6 13",goal:"line",line:["Qxc6+","bxc6","Ba6#"],hit:[["c6","c8"]],end:"1–0",text:["폰이 막고 있으면? 퀸을 희생해서 연다."],q:"2수 메이트하세요."},
+    {fen:"r4k1r/pp3ppp/2Bb4/2qQ1b2/8/2N5/PP1N1PPP/2KRR3 b - - 0 17",goal:"line",line:["Qxc3+","bxc3","Ba3#"],hit:[["c3","c1"]],end:"0–1",q:"2수 메이트하세요."},
+    {fen:"r4rk1/2qnbpp1/p5b1/1p1pp1NP/3P4/2P1B3/PP1N1P2/2KQ2RR b - - 0 20",goal:"line",line:["Qxc3+","bxc3","Ba3#"],hit:[["c3","c1"]],end:"0–1",q:"2수 메이트하세요."}
+  ]
+};
+const DAMIANO={
+  id:"damiano",
+  ko:"다미아노 메이트",
+  pic:{fen:"5rk1/6pQ/6P1/8/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["h7","g8"],["g6","h7"]]},
+  steps:[],
+  qz:[
+    {fen:"5rk1/6p1/6P1/7Q/8/8/5PP1/6K1 w - - 0 1",pre:"Qh7#",ar:[["h7","g8"],["g6","h7"]],text:["폰이 지키는 칸에 퀸이 들어가서 메이트하는 수다."]},
+    {fen:"1kr5/2p5/1P6/8/8/8/8/QK6 w - - 0 1",goal:"mate",hit:[["a7","b8"],["b6","a7"]],q:"메이트하세요."},
+    {fen:"5rk1/1p4p1/p3p1P1/3p4/8/8/Pr3PK1/3Q3R w - - 0 1",goal:"line",line:["Rh8+","Kxh8","Qh1+|Qh5+","Kg8","Qh7#"],end:"1–0",text:["룩이 자리를 막고 있으면? 희생하고 퀸을 부른다."],q:"3수 메이트하세요."},
+    {fen:"5rk1/1p4p1/p3p1P1/2np4/8/8/Pr3PK1/3QR2R w - - 0 1",goal:"line",line:["Rh8+","Kxh8","Rh1+","Kg8","Rh8+","Kxh8","Qh1+|Qh5+","Kg8","Qh7#"],end:"1–0",text:["룩이 두 개면? 두 번 희생한다."],q:"5수 메이트하세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY];
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
-    Object.entries(GRP).map(([g,t])=>`<h2 class="gsec">${t}</h2><div class="gcards">${CON.filter(c=>c.grp===g).map(c=>{const s=c.steps[0];
+    Object.entries(GRP).filter(([g])=>CON.some(c=>c.grp===g)).map(([g,t])=>`<h2 class="gsec">${t}</h2><div class="gcards">${CON.filter(c=>c.grp===g).map(c=>{const s=c.steps[0];
       return `<a class="gcard" href="learn.html?c=${c.id}">${miniBoard(s.fen,c.o||s.fen.split(" ")[1],null)}<span><b>${esc(c.ko)}</b>${P[c.id]?"<small>배움</small>":""}</span></a>`}).join("")}</div>`).join("")}};
 
 const CID=new URL(location.href).searchParams.get("c"),course=COURSES.find(c=>c.id===CID),C=course||CON.find(c=>c.id===CID);

@@ -38,7 +38,7 @@
 | `js/analysis.js` | 분석 화면 (전적·분석·대국에서 공용) |
 | `play.html`, `js/play.js` | 엔진 대국 |
 | `opening.html`, `js/opening.js` | 오프닝 페이지 |
-| `js/board-marks.js` | 보드 화살표, 스테일메이트 표시, 레슨 그림. 한 장씩 넘기는 레슨의 내용은 `js/eg-learn.js`의 `STALEMATE`, `EN_PASSANT`, `CASTLING`, `FORK`, `PIN`, `SKEWER`, `DISCOVERED`, `DISCOVERED_CHECK`, `DOUBLE_CHECK`, `WINDMILL`, `DEFENDER`, `DEFLECTION`, `ATTRACTION`, `OVERLOAD`, `INTERFERENCE`, `CLEARANCE`, `XRAY`, `ZWISCHENZUG`, `TRAPPING`, `BACK_RANK`, `SMOTHERED`, `GREEK_GIFT`, `ZUGZWANG`, `UNDERPROMOTION`, `PERPETUAL` |
+| `js/board-marks.js` | 보드 화살표, 스테일메이트 표시, 레슨 그림. 한 장씩 넘기는 레슨의 내용은 `js/eg-learn.js`의 `STALEMATE`, `EN_PASSANT`, `CASTLING`, `FORK`, `PIN`, `SKEWER`, `DISCOVERED`, `DISCOVERED_CHECK`, `DOUBLE_CHECK`, `WINDMILL`, `DEFENDER`, `DEFLECTION`, `ATTRACTION`, `OVERLOAD`, `INTERFERENCE`, `CLEARANCE`, `XRAY`, `ZWISCHENZUG`, `TRAPPING`, `BACK_RANK`, `SMOTHERED`, `ANASTASIA`, `ARABIAN`, `BODEN`, `DAMIANO`, `GREEK_GIFT`, `ZUGZWANG`, `UNDERPROMOTION`, `PERPETUAL` |
 | `js/openings.js`, `data/openings.json` | 오프닝 이름·정석 판별 |
 | `js/theme.js`, `manifest.json`, `sw.js` | 보드 색, 홈 화면 앱 |
 | `css/site.css`, `pieces.css` | 공통 스타일, 기물 그림 |
