@@ -172,6 +172,48 @@ const ACTIVITY_4={
     {fen:"2r2rk1/1bpR1p2/1pq1pQp1/p3P2p/P1PR3P/5N2/2P2PPK/8 w - - 2 32",goal:"line",line:["Kg3","Rce8","Kf4","Bc8","Kg5"],end:"1–0",text:["h6까지 가면 g7에서 메이트다."],q:"킹을 보내세요."}
   ]
 };
+const ACTIVITY_5={
+  id:"activity-5",
+  ko:"기물 활동성 (5) 바꿀 기물 고르기",
+  pic:{fen:"8/8/2p5/3n4/8/5B2/8/8 w - - 0 1",at:"c6",ar:[["f3","d5"]]},
+  steps:[],
+  qz:[
+    {fen:"r4rk1/pp1b1ppp/4p3/3pP3/3P4/5N2/PP3PPP/R4RK1 w - - 0 1",no:["c6","e6"],ar:[["f3","g5"],["f3","d2"]],text:["**기물을 바꿀 때는 점수보다 남는 기물을 본다.**","둘 다 3점이다. 그런데 흑 비숍은 자기 폰 d5와 e6에 막혔고, 백 나이트는 어두운 칸으로 다닌다. 백은 이 비숍을 바꿔주지 않는다."]},
+    {fen:"3r2k1/1p2qpbn/p1pNp1p1/2Pn2P1/1P1P4/P4B2/3Q1PK1/3R3R w - - 3 32",goal:"line",line:["Bxd5"],end:"+−",text:["흑에서 잘 놓인 기물은 하나뿐이다. **상대의 제일 좋은 기물을 바꾼다.**[1]"],tip:"1992년 쇼트 대 애덤스.",q:"바꿀 기물을 고르세요."},
+    {fen:"r2qr1k1/p1n2pbp/bp1p1np1/2pP4/P3P3/2N2P2/1P1NB1PP/R1BQ1R1K w - - 2 14",goal:"line",line:["Bxa6","Nxa6","Nc4"],hit:[["c4","d6"]],end:"",text:["d2 나이트가 가고 싶은 칸은 c4다. 거기서는 d6 폰을 공격한다. 그런데 c4를 a6 비숍이 보고 있다.[1]"],tip:"1979년 페트로시안의 게임.",q:"c4를 얻으세요."},
+    {fen:"r2q1rk1/pp2bpp1/2n2n1p/3p1P2/5p1B/2N5/PPPQ2PP/1K1R1B1R w - - 0 14",pre:["Bxf6","Bxf6"],goal:"line",line:["Nxd5"],end:"",text:["백은 d5 폰을 지키던 나이트를 바꿨다. **약점을 지키는 기물도 좋은 교환 상대다.**[1]"],tip:"1989년 벨랴프스키 대 코르치노이.",q:"d5 폰을 잡으세요."},
+    {fen:"1r3rk1/pbp1q1bp/1nBp2p1/4p3/2P5/BPN3P1/P2Q1P1P/R4RK1 w - - 3 18",goal:"line",line:["Bxb7"],end:"+−",text:["b7 비숍이 없어지면 흑은 밝은 칸을 지킬 비숍이 없다. f폰도 없어서 백 나이트가 e4에 앉으면 쫓아내기 어렵다.[1]"],tip:"1992년 캄스키 대 이반추크.",q:"바꿀 기물을 고르세요."},
+    {fen:"3b1k2/1b6/1p1pB1p1/p2Pp3/P1P3KP/1P2B3/8/8 w - - 9 59",goal:"line",line:["Bh6+","Ke8","Bg5"],hit:[["g5","d8"]],end:"+−",text:["백 킹이 g5로 들어가고 싶은데 d8 비숍이 막고 있다. b7 비숍은 d5 폰에 막혀서 아무 일도 못 한다.[1]","바꿔야 할 비숍은 d8에 있다."],tip:"1992년 이반추크 대 포르티쉬.",q:"비숍을 바꾸세요."}
+  ]
+};
+const COLOR_WEAK={
+  id:"color-weakness",
+  ko:"색 약점",
+  pic:{fen:"6k1/5p1p/5Qp1/8/8/8/8/8 w - - 0 1",at:"e8",ar:[["f6","g7"]]},
+  steps:[],
+  qz:[
+    {fen:"r4rk1/pb1q1p1p/1p2p1p1/3pP3/3P4/1P6/P2Q1PPP/R1B2RK1 w - - 0 1",cage:["f6","g7","h6"],text:["**비숍 하나가 없어지면 그 비숍이 다니던 색 칸이 한꺼번에 약해진다.**","흑은 g7에 있던 비숍이 없다. 폰은 g6에 가 있어서 f6과 h6을 못 지킨다. 남은 비숍은 밝은 칸만 다닌다."]},
+    {fen:"r4rk1/pb1q1p1p/1p2pQp1/3pP3/3P4/1P6/P4PPP/R1B2RK1 w - - 0 1",goal:"line",line:["Bh6"],hit:[["f6","g7"],["h6","g7"]],end:"1–0",text:["백에는 어두운 비숍이 남아 있다."],q:"g7에서 메이트를 준비하세요."},
+    {fen:"r4rk1/pbq2p1p/1p2p1pQ/3pP3/3P2N1/1P6/P4PPP/R4RK1 w - - 0 1",goal:"line",line:["Nf6+","Kh8","Qxh7#"],end:"1–0",text:["비숍이 없으면 나이트로도 된다."],q:"두 수 만에 메이트하세요."},
+    {fen:"r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 9",pre:["Bh6","Bxh6","Qxh6"],text:["그래서 킹을 공격할 때는 g7 비숍부터 바꾼다. d2 퀸과 비숍을 한 대각선에 세우고 h6으로 간다.","반대로 흑은 이 비숍을 쉽게 바꿔주면 안 된다."]},
+    {fen:"5k2/1b3p1p/1P4p1/3pB3/2n3P1/3B1P2/7P/6K1 w - - 3 50",pre:"Bd4",ar:[["d4","b6"]],text:["엔드게임에서도 똑같다. 흑 비숍은 밝은 칸만 다녀서 d4 비숍을 공격할 수 없다. b6 폰도 이 비숍이 지킨다.[1]"],tip:"1985년 류보예비치 대 포르티쉬."},
+    {fen:"r4rk1/pp3ppp/3pb3/4p3/4P3/3B4/PPP2PPP/R4RK1 b - - 0 1",ar:[["d6","c5"],["d6","e5"]],text:["비숍이 하나 없어졌으면 폰을 그 색 칸에 놓는다.","흑은 밝은 비숍만 남았고, 폰은 d6과 e5에 있다. **비숍은 밝은 칸을, 폰은 어두운 칸을 지킨다.** 비숍 길도 안 막힌다."]}
+  ]
+};
+const EXCHANGE={
+  id:"exchange-sacrifice",
+  ko:"교환 희생",
+  pic:{fen:"8/8/5n2/8/8/5R2/8/8 w - - 0 1",at:"d6",ar:[["f3","f6"]]},
+  steps:[],
+  qz:[
+    {fen:"1r6/5pk1/1p1p2p1/p1pNp1P1/P1P1P2P/1P3P2/6K1/8 w - - 0 1",ar:[["d5","b6"],["b8","b6"]],text:["**룩을 주고 나이트나 비숍 하나를 받는 희생이다.** 5점을 주고 3점을 받는다.","점수로는 손해다. 그래도 하는 이유는 룩이 언제나 5점만큼 일하지는 않기 때문이다. 여기서 흑 룩은 b6 폰에 묶여 있다. 점수로는 흑이 앞서는데도 비긴 포지션이다."]},
+    {fen:"1rb2rk1/4qpb1/3p1n2/2pP2p1/2p5/2N1P1BP/1PB3P1/R2Q1RK1 w - - 0 21",goal:"line",line:["Rxf6","Qxf6","Ne4"],hit:[["e4","f6"],["e4","d6"],["e4","g5"]],end:"",text:["백 나이트가 e4로 가고 싶다. 막고 있는 기물은 f6 나이트다.[1]"],tip:"1990년 체르닌 대 발스.",q:"e4를 얻으세요."},
+    {fen:"3q1rk1/pp1bppbp/3p1npB/8/2rNP1P1/2N2P2/PPPQ4/2KR3R b - - 1 16",pre:["Nxe4","Qe3","Rxc3","bxc3","Nf6"],text:["시실리안 드래곤에서 제일 유명한 희생이다. c3 나이트를 룩으로 잡는다.","c3 나이트는 가운데도 지키고 킹도 지킨다. 룩을 주고 나이트와 폰을 받았고, 백 킹 앞 폰은 a2, c2, c3으로 부서졌다."]},
+    {fen:"6kr/p4p1p/2bP2p1/5p2/nqPQ4/1N6/Pr1R1PPP/K4B1R b - - 12 28",goal:"line",line:["Rxb3"],end:"",text:["킹 앞을 지키는 기물이 하나 남았으면 룩으로 잡아서 없앤다.[1]"],tip:"1991년 휘브너 대 엘베스트.",q:"공격하세요."},
+    {fen:"2rb1rnk/3b3n/p1Pp2q1/4p3/NB2P3/3N1Bp1/P5K1/2RQ3R b - - 2 30",pre:["Rxf3","Qxf3","Bg4"],ar:[["g4","f3"]],text:["f3에 있던 비숍은 킹도 지키고 e4 폰도 지키고 있었다. 룩으로 잡아서 없애고 바로 비숍이 g4로 나온다.[1]"],tip:"1990년 겔판트 대 카스파로프."},
+    {fen:"4q2k/5Rb1/3p2p1/1PnN3p/3pP3/3B3P/1PK2QP1/r7 w - - 3 43",goal:"line",line:["Rxg7","Kxg7","Qxd4+"],end:"",text:["d4 폰을 지키는 기물은 g7 비숍뿐이다. 그 비숍이 없어지면 d4도 떨어지고 킹도 드러난다.[1]"],tip:"1990년 세계선수권, 카르포프 대 카스파로프.",q:"d4 폰을 얻으세요."}
+  ]
+};
 /* ── 통과폰, 열린 줄 ── */
 const PASSED={
   id:"passed-pawn",
@@ -243,8 +285,8 @@ const OPEN_FILE_2={
   ]
 };
 window.STRATEGY=[
-  {t:"약점",list:[WEAK_SQUARE,OUTPOST,OUTPOST_2,ISOLATED,ISOLATED_2,BACKWARD,DOUBLED,TARGET]},
-  {t:"기물 활동성",list:[ACTIVITY,ACTIVITY_2,ACTIVITY_3,ACTIVITY_4]},
+  {t:"약점",list:[WEAK_SQUARE,OUTPOST,OUTPOST_2,ISOLATED,ISOLATED_2,BACKWARD,DOUBLED,COLOR_WEAK,TARGET]},
+  {t:"기물 활동성",list:[ACTIVITY,ACTIVITY_2,ACTIVITY_3,ACTIVITY_4,ACTIVITY_5,EXCHANGE]},
   {t:"통과폰과 열린 줄",list:[PASSED,PASSED_2,PASSED_3,OPEN_FILE,OPEN_FILE_2]}
 ];
 }
