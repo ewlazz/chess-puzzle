@@ -16,11 +16,9 @@
 .st .back{font-size:14px}
 .ex{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px clamp(20px,4vw,44px);align-items:center;margin:0 0 40px}
 .ex p{font-size:19px;line-height:1.6;margin:0 0 8px}
-.ex .key{list-style:none;margin:18px 0 0;padding:0;font-size:15px;color:var(--muted)}
-.ex .key li{display:flex;align-items:center;gap:10px;margin:8px 0}
-.ex .key svg{width:26px;height:26px;flex:none}
-.ex .ab8{touch-action:auto}
-@media(max-width:760px){.ex{grid-template-columns:minmax(0,560px)}}
+.more-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.st .ab8{touch-action:auto}
+@media(max-width:760px){.ex,.more-ex{grid-template-columns:minmax(0,560px)}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#EFF0F6">
@@ -51,6 +49,6 @@
     <p>기물 cburnett (CC BY-SA 3.0)</p>
   </div>
 </footer>
-<script src="js/stalemate.js?v=1"></script>
+<script src="js/stalemate.js?v=2"></script>
 </body>
 </html>
