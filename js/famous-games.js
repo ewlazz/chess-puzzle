@@ -41,8 +41,8 @@ const GAME_EVERGREEN={
   pic:{fen:"1r3kr1/pbpBBp1p/1b3P2/8/8/8/8/8 b - - 0 1",at:"d8",ar:[["e7","f8"]]},
   steps:[],
   qz:[
-    {fen:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",pre:["e4","e5","Nf3","Nc6","Bc4","Bc5","b4"],text:["1852년, 안데르센 대 뒤프렌.[1]","b폰을 주고 시작하는 에번스 갬빗이다."],tip:"슈타이니츠가 안데르센의 월계관에 있는 상록수라고 불러서 상록수 게임이 됐다."},
-    {fen:"r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq - 0 4",pre:["Bxb4","c3","Ba5","d4","exd4","O-O","d3"],text:["비숍을 쫓으면서 c3와 d4를 뒀다. 폰은 모자라지만 킹은 벌써 숨었다."]},
+    {fen:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",pre:["e4","e5","Nf3","Nc6","Bc4","Bc5","b4"],text:["1852년, 안데르센 대 뒤프렌.[1]","b폰을 주고 시작하는 에반스 갬빗이다."],tip:"슈타이니츠가 안데르센의 월계관에 있는 상록수라고 불러서 상록수 게임이 됐다."},
+    {fen:"r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq - 0 4",pre:["Bxb4","c3","Ba5","d4","exd4","O-O","d3"],text:["비숍을 쫓으면서 c3과 d4를 뒀다. 폰은 모자라지만 킹은 벌써 숨었다."]},
     {fen:"r1bqk1nr/pppp1ppp/2n5/b7/2B1P3/2Pp1N2/P4PPP/RNBQ1RK1 w kq - 0 8",pre:["Qb3","Qf6","e5","Qg6","Re1","Nge7","Ba3"],ar:[["a3","f8"],["e1","e8"]],text:["비숍과 룩이 흑 킹 쪽을 본다. 흑이 여기서 캐슬링했으면 괜찮았다."]},
     {fen:"r1b1k2r/ppppnppp/2n3q1/b3P3/2B5/BQPp1N2/P4PPP/RN2R1K1 b kq - 4 11",pre:["b5","Qxb5","Rb8"],ar:[["b8","b5"]],goal:"line",line:["Qa4"],end:"",text:["흑은 캐슬링 대신 폰을 주고 룩을 꺼냈다."],q:"퀸을 피하세요."},
     {fen:"1rb1k2r/p1ppnppp/2n3q1/b3P3/Q1B5/B1Pp1N2/P4PPP/RN2R1K1 b k - 2 13",pre:["Bb6","Nbd2","Bb7","Ne4","Qf5","Bxd3","Qh5"],text:["흑 퀸은 벌써 네 번 움직였다. 킹은 아직 e8에 있다."]},
