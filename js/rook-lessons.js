@@ -260,7 +260,7 @@ const ROOK_LESSONS=[
 },
 {
   id:"rook-quiz-1",
-  ko:"룩 엔드게임 종합 문제 (1) 이기기",
+  ko:"룩 종합 문제 (1) 이기기",
   pic:{fen:"8/8/2k5/8/2P5/2K1R3/8/8 w - - 0 1",at:"b6"},
   steps:[],
   qz:[
@@ -279,7 +279,7 @@ const ROOK_LESSONS=[
 },
 {
   id:"rook-quiz-2",
-  ko:"룩 엔드게임 종합 문제 (2) 비기기",
+  ko:"룩 종합 문제 (2) 비기기",
   pic:{fen:"8/8/2k5/8/2P5/2K1r3/8/8 b - - 0 1",at:"b6"},
   view:"b",
   steps:[],
