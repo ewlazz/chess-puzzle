@@ -152,7 +152,7 @@ const QUEEN_MATE={
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순(내 수는 "|"로 여러 개), sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
    text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸, room: 상대 킹이 다닐 수 있는 칸 칠하기(퀸·룩·비숍),
-   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가,
+   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가, tag: 풀고 난 뒤에만 보여 줄 이름,
    guard: 메이트를 막는 문제. 틀리면 메이트를 화살표로 보여 준다 */
 const STALEMATE={
   id:"stalemate",
@@ -1288,7 +1288,7 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list)];
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list),...MIXED_LESSONS];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -1308,8 +1308,8 @@ if(!C){
   const rooks=[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
   const defense=[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS];
   const plans=STRATEGY.flatMap(g=>g.list);
-  const tactics=COURSES.filter(c=>![...mates,...basics,...pawns,...rooks,...defense,...ROOK_LESSONS,...plans].includes(c));
-  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],...STRATEGY.map(g=>[g.t,g.list]),["폰 엔드게임",pawns],["룩 엔드게임",rooks],["룩 엔드게임 심화",ROOK_LESSONS]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  const tactics=COURSES.filter(c=>![...mates,...basics,...pawns,...rooks,...defense,...ROOK_LESSONS,...plans,...MIXED_LESSONS].includes(c));
+  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["수비",defense],...STRATEGY.map(g=>[g.t,g.list]),["폰 엔드게임",pawns],["룩 엔드게임",rooks],["룩 엔드게임 심화",ROOK_LESSONS],["종합 문제",MIXED_LESSONS]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
@@ -1728,7 +1728,8 @@ function bookMoves(result=""){
 }
 function bookDone(result){
   S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);
-  msg(bookMoves(result),"good");$("#lNext").disabled=false;render();
+  const {tag}=C.qz[S.qi];
+  msg(bookMoves(result)+(tag?`<span class="btag">${esc(tag)}</span>`:""),"good");$("#lNext").disabled=false;render();
   bookCount(2);
 }
 /* 풀고 나면 다음 버튼이 2, 1을 세고 넘어간다. 세는 동안 누르면 멈추고, 다시 누르면 넘어간다 */
