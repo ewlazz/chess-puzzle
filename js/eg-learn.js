@@ -175,7 +175,7 @@ const QUEEN_MATE={
 };
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순(내 수는 "|"로 여러 개), sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
-   text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸,
+   text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸, room: 상대 킹이 다닐 수 있는 칸 칠하기(퀸·룩·비숍),
    hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가 */
 const STALEMATE={
   id:"stalemate",
@@ -585,6 +585,144 @@ const DAMIANO={
     {fen:"5rk1/1p4p1/p3p1P1/2np4/8/8/Pr3PK1/3QR2R w - - 0 1",goal:"line",line:["Rh8+","Kxh8","Rh1+","Kg8","Rh8+","Kxh8","Qh1+|Qh5+","Kg8","Qh7#"],end:"1–0",text:["룩이 두 개면 두 번 희생한다."],q:"5수 메이트하세요."}
   ]
 };
+/* 기본 메이트 */
+const TWO_ROOKS={
+  id:"two-rooks",
+  ko:"룩 두 개로 메이트하기",
+  pic:{fen:"1R2k3/2R5/8/8/8/8/8/6K1 b - - 0 1",at:"b8",ar:[["b8","e8"]]},
+  steps:[],
+  qz:[
+    {fen:"4k3/R7/8/8/8/8/8/1R4K1 w - - 0 1",pre:"Rb8#",ar:[["b8","e8"]],no:["d7","e7","f7"],text:["룩 하나는 7단을 막고, 다른 하나는 8단에서 체크한다.","룩이 두 개면 내 킹이 도와주지 않아도 메이트할 수 있다."]},
+    {fen:"8/8/8/4k3/8/8/8/R5KR w - - 0 1",goal:"line",line:["Ra4|Rh4"],room:true,end:"",text:["먼저 룩 하나로 줄을 막는다. 상대 킹은 이 줄을 못 넘어온다."],q:"4단을 막으세요."},
+    {fen:"8/8/8/4k3/R7/8/8/1R4K1 w - - 0 1",goal:"line",line:["Rb5+","Ke6","Ra6+","Ke7","Rb7+","Ke8","Ra8#"],end:"1–0",room:true,text:["나머지 룩으로 바로 윗줄에서 체크하면 킹은 한 줄 물러난다.","룩 두 개가 번갈아 올라가면 킹은 판 끝까지 밀린다."],q:"끝까지 밀어내세요."},
+    {fen:"8/2k5/R7/1R6/8/8/8/6K1 w - - 0 1",pre:["Rb7+","Kxb7"],text:["킹이 룩 가까이 있을 때 그대로 체크하면 룩이 잡힌다."]},
+    {fen:"8/2k5/R7/1R6/8/8/8/6K1 w - - 0 1",goal:"line",line:["Rh5|Rg5|Rf5"],room:true,end:"",text:["이때는 룩을 같은 줄 반대쪽 끝으로 보낸다. 막은 줄은 그대로다."],q:"체크할 룩을 킹에게서 멀리 보내세요."},
+    {fen:"8/1k6/R7/7R/8/8/8/6K1 w - - 0 1",goal:"line",line:["Rg6|Rf6","Kc7","Rh7+","Kd8","Rg8#|Rf8#"],end:"1–0",room:true,text:["킹이 다른 룩까지 쫓아오면 그 룩도 반대쪽으로 보낸다.","두 룩은 서로 다른 세로줄에 둔다. 같은 세로줄에 있으면 뒤에 있는 룩이 앞으로 못 지나간다."],q:"메이트하세요."},
+    {fen:"8/8/8/4k3/8/8/8/R5KR w - - 0 1",goal:"win",room:true,text:["처음부터 끝까지 둔다. 줄을 막고, 번갈아 체크하고, 킹이 다가오면 반대쪽으로 간다."],q:"메이트하세요."},
+    {fens:[
+      "3R4/8/5k2/K7/8/8/8/3R4 w - - 0 1",
+      "8/1R2K3/8/3k4/8/7R/8/8 w - - 0 1",
+      "2R5/8/4k3/R7/6K1/8/8/8 w - - 0 1",
+      "8/5K2/8/8/8/2k5/8/4R2R w - - 0 1",
+      "2R5/5K2/8/5k2/8/2R5/8/8 w - - 0 1",
+      "8/R2K4/8/8/8/2k5/6R1/8 w - - 0 1",
+      "8/8/8/3k4/8/8/8/R3K2R w - - 0 1"
+    ],goal:"win",text:["이건 실전이다."],q:"메이트하세요."}
+  ]
+};
+const ROOK_MATE={
+  id:"rook-mate",
+  ko:"룩 하나로 메이트하기",
+  pic:{fen:"1R2k3/8/4K3/8/8/8/8/8 b - - 0 1",at:"b8",ar:[["b8","e8"]]},
+  steps:[],
+  qz:[
+    {fen:"4k3/8/4K3/8/8/8/8/R7 w - - 0 1",pre:"Ra8#",ar:[["a8","e8"]],no:["d7","e7","f7"],text:["룩 메이트는 상대 킹이 판 끝에 있고 내 킹이 한 칸 띄우고 마주 섰을 때 나온다.","앞쪽 세 칸은 킹이 막고, 옆줄은 룩이 막는다."]},
+    {fen:"7k/8/6K1/8/8/8/8/R7 w - - 0 1",goal:"mate",hit:[["a8","h8"]],text:["구석에서는 정면이 아니라 나이트 위치에 서 있어도 된다."],q:"메이트하세요."},
+    {fen:"8/8/5k2/8/3K4/8/8/R7 w - - 0 1",goal:"line",line:["Re1|Ra5"],room:true,end:"",text:["이제 상대 킹을 판 끝으로 몰아야 한다.","룩은 가로든 세로든 줄 하나를 통째로 막는다. **그 줄로 상대 킹이 다닐 수 있는 네모를 만든다.**"],q:"룩으로 가장 작은 네모를 만드세요."},
+    {fen:"8/8/5k2/8/3KR3/8/8/8 w - - 0 1",goal:"line",line:["Re5"],room:true,end:"",text:["룩만으로는 네모를 계속 줄일 수 없다. 상대 킹이 룩을 공격하기 때문이다.","그래서 내 킹이 옆에서 룩을 지켜 준다."],q:"네모를 더 줄이세요."},
+    {fen:"8/8/8/5k2/3KR3/8/8/8 w - - 0 1",goal:"line",line:["Kd5|Kd3|Ke3"],room:true,end:"",text:["지금은 룩이 어디로 가도 네모가 커진다.","이럴 때는 룩을 그대로 두고 킹을 움직인다. 룩을 계속 지키는 칸이어야 한다."],q:"룩을 지키면서 킹을 움직이세요."},
+    {fen:"k7/8/2K5/8/8/8/8/1R6 w - - 0 1",pre:"Rb7",text:["네모를 줄이다가 한 칸만 남기면 스테일메이트가 나온다."]},
+    {fen:"k7/8/2K5/8/8/8/8/1R6 w - - 0 1",goal:"line",line:["Kc7","Ka7","Ra1#"],end:"1–0",text:["킹이 구석에 있으면 룩은 가만히 두고 내 킹을 붙인다."],q:"2수 메이트하세요."},
+    {fen:"6k1/R7/5K2/8/8/8/8/8 w - - 0 1",goal:"line",line:["Rb7|Rc7|Rd7","Kh8","Kg6","Kg8","Rb8#|Rc8#|Rd8#"],end:"1–0",text:["상대 킹은 판 끝까지 밀렸는데 두 킹이 마주 보고 있지 않다. 지금 체크하면 다시 빠져나간다.","**룩은 7단을 계속 막으면서 한 수 기다린다.** 그러면 상대 킹이 움직여야 한다."],q:"3수 메이트하세요."},
+    {fen:"8/8/5k2/8/3K4/8/8/R7 w - - 0 1",goal:"win",room:true,text:["처음부터 끝까지 둔다. 네모를 줄이고, 못 줄이면 킹을 붙이고, 끝에서 마주 보면 체크한다."],q:"메이트하세요."},
+    {fens:[
+      "8/8/5k2/K7/8/8/8/3R4 w - - 0 1",
+      "8/3R4/5k2/8/8/8/8/2K5 w - - 0 1",
+      "8/8/3R4/8/2k5/8/3K4/8 w - - 0 1",
+      "8/8/3R2K1/8/8/2k5/8/8 w - - 0 1",
+      "5K2/8/8/8/8/4k3/8/6R1 w - - 0 1",
+      "8/8/4k3/R7/6K1/8/8/8 w - - 0 1",
+      "8/8/2K5/8/2k5/R7/8/8 w - - 0 1",
+      "8/8/8/3k4/8/8/8/R3K3 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 50수 안에 끝내야 한다."],q:"메이트하세요."}
+  ]
+};
+const TWO_BISHOPS={
+  id:"two-bishops",
+  ko:"비숍 두 개로 메이트하기",
+  pic:{fen:"7k/8/4B1K1/4B3/8/8/8/8 b - - 0 1",at:"e8",ar:[["e5","h8"],["e6","g8"]]},
+  steps:[],
+  qz:[
+    {fen:"7k/8/4B1K1/2B5/8/8/8/8 w - - 0 1",pre:"Bd4#",ar:[["d4","h8"],["e6","g8"]],no:["g8","g7","h7"],text:["비숍 두 개 메이트는 구석에서 나온다. 네 구석 중 어디든 된다.","내 킹은 구석에서 나이트 위치에 서고, 비숍 하나는 옆 칸을 막고, 다른 하나가 체크한다."]},
+    {fen:"6k1/3B2B1/6K1/8/8/8/8/8 w - - 0 1",goal:"mate",hit:[["e6","g8"]],text:["구석 바로 옆 칸에서도 된다."],q:"메이트하세요."},
+    {fen:"8/8/4k3/8/3B4/3K4/8/7B w - - 0 1",goal:"line",line:["Be4"],room:true,end:"",text:["비숍 하나는 한 가지 색만 막아서 킹이 다른 색 칸으로 빠져나간다.","**비숍 두 개를 나란히 놓으면 빈틈없는 벽이 된다.**"],q:"비숍을 나란히 놓으세요."},
+    {fen:"8/5k2/8/8/2KBB3/8/8/8 w - - 0 1",goal:"line",line:["Be5","Ke7","Bf5"],room:true,end:"",text:["상대 킹이 물러나면 비숍을 한 칸씩 앞으로 옮긴다.","두 비숍이 다시 나란히 서면 여섯 칸만 남는다."],q:"비숍을 e5와 f5로 옮기세요."},
+    {fen:"5k2/8/5B2/5B2/2K5/8/8/8 w - - 0 1",goal:"line",line:["Be6|Bg6"],room:true,end:"",text:["비숍은 여기까지만 한다. 상대 킹에게 두 칸만 남기면 된다."],q:"두 칸만 남기세요."},
+    {fen:"5k2/8/4BB2/5K2/8/8/8/8 w - - 0 1",goal:"line",line:["Kg6"],room:true,end:"",text:["이제 비숍은 그대로 두고 킹을 데려온다.","킹이 갈 자리는 구석에서 나이트 위치인 g6이다."],q:"킹을 제자리에 놓으세요."},
+    {fen:"7k/3B4/6KB/8/8/8/8/8 w - - 0 1",pre:"Be6",text:["마지막에 순서를 틀리면 스테일메이트가 된다.","구석의 킹에게 갈 칸이 없을 때는 반드시 체크여야 한다."]},
+    {fen:"6k1/3B4/6K1/6B1/8/8/8/8 w - - 0 1",goal:"line",line:["Bh6","Kh8","Bg7+","Kg8","Be6#"],end:"1–0",text:["킹이 g8에 있을 때 f8을 막으면 구석으로 들어갈 수밖에 없다.","그다음은 체크 두 번이면 메이트다."],q:"3수 메이트하세요."},
+    {fen:"5k2/8/4B1K1/6B1/8/8/8/8 w - - 0 1",goal:"line",line:["Bd7","Kg8","Bh6","Kh8","Bg7+","Kg8","Be6#"],end:"1–0",text:["이번에는 킹이 아직 f8에 있다. e8은 막고 g8은 열어 줘야 구석 쪽으로 간다."],q:"4수 메이트하세요."},
+    {fen:"8/8/4k3/8/3BB3/3K4/8/8 w - - 0 1",goal:"win",room:true,text:["처음부터 끝까지 둔다. 벽을 세우고, 두 칸만 남기고, 킹을 데려와서 구석에서 메이트한다."],q:"메이트하세요."},
+    {fens:[
+      "8/8/8/2B5/5k2/8/K1B5/8 w - - 0 1",
+      "8/2B5/8/8/3k4/7B/8/4K3 w - - 0 1",
+      "4K3/8/8/B7/8/3k4/6B1/8 w - - 0 1",
+      "8/8/4k3/8/8/8/1B2B3/4K3 w - - 0 1",
+      "8/8/8/2k4K/8/5B2/1B6/8 w - - 0 1",
+      "5B2/1K6/8/8/5k2/8/4B3/8 w - - 0 1",
+      "8/8/2k4B/8/8/3B4/3K4/8 w - - 0 1",
+      "8/8/8/3k4/8/8/8/2B1KB2 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 50수 안에 끝내야 한다."],q:"메이트하세요."}
+  ]
+};
+/* 메이트 패턴 */
+const OPERA={
+  id:"opera",
+  ko:"오페라 메이트",
+  pic:{fen:"3Rk3/3p1p2/8/6B1/8/8/8/4K3 b - - 0 1",at:"d8",ar:[["d8","e8"],["g5","d8"]]},
+  steps:[],
+  qz:[
+    {fen:"1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17",pre:"Rd8#",ar:[["d8","e8"],["g5","d8"]],text:["뒷줄에 있는 킹 바로 옆에 룩이 붙어서 메이트하는 수다.[1]","룩은 비숍이 지키고 있어서 잡을 수 없다."],tip:"1858년 파리의 오페라 극장에서 모피가 둔 판에서 온 이름이다."},
+    {fen:"rn2k2r/1ppR1ppp/p3p3/6B1/6n1/2N5/PPP2PPP/5RK1 w kq - 0 15",goal:"mate",hit:[["d8","e8"],["g5","d8"]],q:"메이트하세요."},
+    {fen:"7r/pp1k4/1q4p1/3pP1B1/4b3/6Q1/PP3R2/3R2K1 b - - 3 27",goal:"mate",hit:[["h1","g1"],["e4","h1"]],q:"메이트하세요."},
+    {fen:"r3kb1r/1pB1ppp1/p4n1p/1q6/8/2N2n2/PPPQ1P1P/2KR3R w kq - 0 15",goal:"line",line:["Qd8+","Rxd8","Rxd8#"],end:"1–0",text:["상대 룩이 뒷줄을 지키고 있으면 퀸을 희생해서 끌어낸다."],q:"2수 메이트하세요."},
+    {fen:"3rr1k1/ppp1qpp1/7P/8/2BB3P/5Qb1/PPP3P1/R4K1R b - - 0 21",goal:"line",line:["Qe1+","Rxe1","Rxe1#"],end:"0–1",q:"2수 메이트하세요."},
+    {fen:"3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",pre:["Rxd7","Rxd7","Rd1","Qe6","Bxd7+","Nxd7"],goal:"line",line:["Qb8+","Nxb8","Rd8#"],end:"1–0",text:["이름이 나온 바로 그 판이다. 백은 모피다."],q:"2수 메이트하세요."}
+  ]
+};
+const LEGAL={
+  id:"legal",
+  ko:"레갈 메이트",
+  pic:{fen:"3q1b2/4kB2/3p4/3NN3/8/8/8/4K3 b - - 0 1",at:"d8",ar:[["d5","e7"]]},
+  steps:[],
+  qz:[
+    {fen:"rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",pre:["Nxe5","Bxd1","Bxf7+","Ke7","Nd5#"],text:["퀸을 내주고 나이트 두 개와 비숍으로 메이트하는 수다.[1]"],tip:"18세기 프랑스 선수 레갈의 이름에서 왔다."},
+    {fen:"rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",goal:"line",line:["Nxe5","Bxd1","Bxf7+","Ke7","Nd5#"],end:"1–0",text:["f3 나이트는 핀에 걸려 있다. 그런데 뒤에 있는 게 킹이 아니라 퀸이라서 움직일 수 있다."],q:"핀을 무시하고 메이트하세요."},
+    {fen:"rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",goal:"line",line:["Nxe5","dxe5","Qxg4"],end:"",text:["상대가 퀸 대신 나이트를 잡으면 퀸으로 비숍을 잡는다. 메이트는 아니지만 폰 하나를 벌었다."],q:"폰을 버세요."},
+    {fen:"r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",pre:["Nxe5","Nxe5"],ar:[["e5","g4"],["e5","c4"]],text:["**상대 나이트가 c6에 있으면 안 된다.**","c6 나이트가 e5를 잡으면서 g4 비숍까지 지킨다. 백은 나이트만 잃었다."]},
+    {fen:"r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6",goal:"line",line:["Nxe5","Nxe5","Qxh5","Nxc4","Qb5+","c6","Qxc4"],end:"",text:["h3으로 쫓아서 비숍이 h5로 갔으면 이야기가 다르다. 이번에는 c6 나이트가 h5를 못 지킨다.","c4 비숍이 잡혀도 b5 체크로 나이트를 다시 잡는다."],q:"폰을 버세요."},
+    {fen:"r2qkbnr/ppp2ppp/2np4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6",goal:"line",line:["Nxe5","Bxd1","Bxf7+","Ke7","Nd5#"],end:"1–0",text:["같은 자리에서 상대가 퀸을 잡으면 그대로 메이트다."],q:"퀸을 내주고 메이트하세요."},
+    {fen:"r1bqk2r/pppp1ppp/2n2n2/2b1p1B1/4P3/P2P3P/1PP2PP1/RN1QKBNR b KQkq - 0 5",goal:"line",line:["Nxe4","Bxd8","Bxf2+","Ke2","Nd4#"],end:"0–1",text:["흑도 할 수 있다."],q:"퀸을 내주고 메이트하세요."}
+  ]
+};
+const EPAULETTE={
+  id:"epaulette",
+  ko:"에폴렛 메이트",
+  pic:{fen:"3rkr2/8/4Q3/8/8/8/8/4K3 b - - 0 1",at:"c8",ar:[["e6","e8"]]},
+  steps:[],
+  qz:[
+    {fen:"3rkr2/8/7Q/8/8/8/5PPP/6K1 w - - 0 1",pre:"Qe6#",ar:[["e6","e8"]],no:["d7","e7","f7"],text:["킹의 양옆이 자기 기물로 막혀 있을 때 퀸으로 메이트하는 수다.[1]","앞쪽 세 칸은 퀸 혼자 다 막는다."],tip:"에폴렛은 군복 어깨에 다는 장식이다. 킹 양옆의 룩이 어깨 장식처럼 보여서 붙은 이름이다."},
+    {fen:"5rkr/8/p2Q2q1/1p1P4/8/8/PP4P1/K3R2n w - - 2 36",goal:"mate",hit:[["g6","g8"]],q:"메이트하세요."},
+    {fen:"r1b4r/pppp3k/6pp/8/4q3/1Q2n3/PPP2PPP/RN3RK1 w - - 0 17",goal:"mate",hit:[["f7","h7"]],text:["옆줄에서도 된다. 이때는 킹의 위아래가 막혀 있다."],q:"메이트하세요."},
+    {fen:"6k1/1p3rp1/p2pQ3/8/4Pq1P/7K/PP3P1R/8 b - - 4 35",goal:"mate",hit:[["f3","h3"]],q:"메이트하세요."},
+    {fen:"r3B1k1/pbp2r1p/1p2Q1p1/3P3q/8/2N1P2P/PP4K1/R6R b - - 0 28",goal:"line",line:["Qf3+","Kh2","Qf2#"],end:"0–1",text:["체크로 킹을 자기 룩과 폰 사이에 밀어 넣는다."],q:"2수 메이트하세요."},
+    {fen:"3rr3/7p/6pk/1R6/1P4P1/P4P2/3p2KP/Q2q4 w - - 0 38",goal:"line",line:["Rh5+","gxh5","Qf6#"],end:"1–0",text:["옆이 비어 있으면 룩을 희생해서 채운다."],q:"2수 메이트하세요."}
+  ]
+};
+const HOOK={
+  id:"hook",
+  ko:"후크 메이트",
+  pic:{fen:"8/5R2/4pk2/4Np2/5P2/8/6K1/8 b - - 0 1",at:"d7",ar:[["f4","e5"],["e5","f7"],["f7","f6"]]},
+  steps:[],
+  qz:[
+    {fen:"8/2R5/4pk2/4Np2/5P2/8/6K1/8 w - - 0 1",pre:"Rf7#",ar:[["f4","e5"],["e5","f7"],["f7","f6"]],text:["룩이 킹 바로 옆에 붙어서 메이트하는 수다.","룩은 나이트가 지키고, 나이트는 폰이 지킨다. 남은 길은 상대의 폰이 막고 있다."]},
+    {fen:"8/2R3p1/1p2pk1p/1b1pN3/r2P1P2/5P2/6PP/6K1 w - - 2 33",goal:"mate",hit:[["e5","f7"],["f7","f6"]],q:"메이트하세요."},
+    {fen:"8/3RBk2/p4p2/1p4p1/2p2nP1/5PK1/PP2r3/3R4 b - - 0 40",goal:"mate",hit:[["g5","f4"],["f4","g2"],["g2","g3"]],q:"메이트하세요."},
+    {fen:"1k6/1p1R1p2/1Np3n1/2P1q1Pp/1P3bnP/P6K/5r2/7R w - - 2 34",goal:"line",line:["Rd8+","Ka7","Ra8#"],end:"1–0",text:["먼저 체크해서 킹을 나이트 옆으로 부른다."],q:"2수 메이트하세요."},
+    {fen:"8/1p3p1R/1k6/1p1pnp2/1P1N4/K1P5/6rP/4R3 b - - 0 33",goal:"line",line:["Nc4+","Kb3","Rb2#"],end:"0–1",text:["나이트가 아직 자리에 없으면 체크하면서 들어간다."],q:"2수 메이트하세요."},
+    {fen:"r2q1r1k/ppp2pb1/2n2Npp/4P3/3p1P2/6N1/PPP2PbQ/R3K2R w KQ - 0 18",goal:"line",line:["Qxh6+","Bxh6","Rxh6+","Kg7","Rh7#"],end:"1–0",text:["h줄이 막혀 있으면 퀸을 희생해서 연다."],q:"3수 메이트하세요."}
+  ]
+};
 /* 룩 엔드게임 */
 const LUCENA={
   id:"lucena",
@@ -876,7 +1014,7 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,MATE_SAFETY,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -891,7 +1029,7 @@ if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
+  const mates=[QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,OPERA,LEGAL,EPAULETTE,HOOK],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
   const rooks=[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
   const tactics=COURSES.filter(c=>![...mates,...basics,...rooks].includes(c));
   $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
@@ -1003,14 +1141,15 @@ const isKnight=(a,b)=>Math.abs(fi(a)-fi(b))*Math.abs(a[1]-b[1])===2;
 const pieceSq=(g,type,color)=>order().find(s=>{const p=g.get(s);return p?.type===type&&p.color===color});
 /* 흑 킹이 돌아다닐 수 있는 칸 전부 (백이 가만히 있을 때) */
 function kingRoom(g){
-  const k=pieceSq(g,"k","b"),K=pieceSq(g,"k","w"),q=pieceSq(g,"q","w");
-  const hit=t=>{
-    const df=fi(t)-fi(q),dr=t[1]-q[1];
-    if(t===q||df&&dr&&Math.abs(df)!==Math.abs(dr))return false;
-    for(let f=fi(q)+Math.sign(df),r=+q[1]+Math.sign(dr);F[f]+r!==t;f+=Math.sign(df),r+=Math.sign(dr))if(F[f]+r===K)return false;
+  const k=pieceSq(g,"k","b"),K=pieceSq(g,"k","w");
+  const men=order().filter(s=>g.get(s)?.color==="w"&&s!==K);
+  const hits=(p,t)=>{
+    const df=fi(t)-fi(p),dr=t[1]-p[1],straight=!df||!dr;
+    if(!straight&&Math.abs(df)!==Math.abs(dr)||g.get(p).type===(straight?"b":"r"))return false;
+    for(let f=fi(p)+Math.sign(df),r=+p[1]+Math.sign(dr);F[f]+r!==t;f+=Math.sign(df),r+=Math.sign(dr))if(F[f]+r===K||men.includes(F[f]+r))return false;
     return true;
   };
-  const open=order().filter(s=>kingDistance(s,K)>1&&!hit(s)),room=[k];
+  const open=order().filter(s=>!men.includes(s)&&kingDistance(s,K)>1&&!men.some(p=>hits(p,s))),room=[k];
   for(const s of room)for(const t of open)if(!room.includes(t)&&kingDistance(s,t)===1)room.push(t);
   return room;
 }
