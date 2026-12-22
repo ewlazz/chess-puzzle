@@ -518,7 +518,48 @@ const PERPETUAL={
     {fen:"5rk1/5pp1/8/8/7Q/6R1/qr6/7K w - - 0 1",goal:"line",line:["Rxg7+","Kxg7","Qg5+","Kh7","Qh5+|Qh4+|Qf5+","Kg7","Qg5+|Qg4+"],end:"½–½",text:["룩을 버려서라도 비긴다."],q:"비기세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY];
+const INTERFERENCE={
+  id:"interference",
+  ko:"간섭",
+  pic:{fen:"4r3/4N3/8/4n3/8/8/8/4K3 b - - 0 1",at:"c8",ar:[["c6","e7"]]},
+  steps:[],
+  qz:[
+    {fen:"4r1k1/5ppp/8/3N4/4n3/B7/5PPP/4R1K1 w - - 0 1",pre:"Ne7+",ar:[["e7","g8"]],text:["상대 기물 사이에 끼어들어서 길을 끊는 수다."]},
+    {fen:"4r1k1/4Nppp/8/8/4n3/B7/5PPP/4R1K1 b - - 1 1",pre:"Kh8",ar:[["e1","e4"]],goal:"line",line:["Rxe4"],text:["나이트를 지키는 건 룩이었다.","길이 끊기면? 나이트가 잡힌다."],q:"나이트를 잡으세요."},
+    {fen:"2r3k1/1b2q1pp/p2p2r1/4p3/1Np1np2/P1P2B1P/1P3PP1/R2Q1RK1 w - - 4 21",goal:"line",line:["Nd5","Qe6","Bxe4"],hit:[["d5","e7"],["f3","e4"]],q:"간섭하세요."},
+    {fen:"r2qkb1r/1bBn1pp1/pp2p2p/8/3P4/4P3/PP2NPPP/2RQKB1R b Kkq - 0 12",goal:"line",line:["Bb4+","Nc3","Qxc7"],hit:[["b4","e1"]],end:"−+",text:["상대가 스스로 끼어들게 만들 수도 있다."],q:"비숍을 잡으세요."},
+    {fen:"2rq1r1k/1p2bp1p/p3p2Q/3p4/3P4/P2P3P/1P1N1PP1/R4RK1 b - - 0 18",goal:"line",line:["Bg5","Qh5","Bxd2"],hit:[["g5","h6"],["g5","d2"]],end:"−+",q:"간섭하세요."}
+  ]
+};
+const CLEARANCE={
+  id:"clearance",
+  ko:"클리어런스",
+  pic:{fen:"6k1/5ppp/5N2/4R3/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["e5","e8"]]},
+  steps:[],
+  qz:[
+    {fen:"6k1/5p1p/p7/1p5N/3bN3/Pb3P2/2r3PP/4RK2 w - - 0 31",pre:"Nef6+",ar:[["e1","e8"]],text:["내 길을 막는 내 기물을 비키는 수다."]},
+    {fen:"6k1/5p1p/p4N2/1p5N/3b4/Pb3P2/2r3PP/4RK2 b - - 1 31",pre:"Bxf6",goal:"line",line:["Re8#"],hit:[["e8","g8"]],end:"1–0",text:["비키면서 체크하면? 상대는 길을 막을 틈이 없다."],q:"메이트하세요."},
+    {fen:"2r1kb2/5pp1/p1N1bp2/3N2p1/4R3/8/PPP2Pr1/2KR4 w - - 2 19",goal:"line",line:["Nc7+","Rxc7","Rd8#"],hit:[["d1","d8"]],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"r1bk1b1r/pp1n1Bp1/2p4p/3NN2K/3PQp2/8/PPP2q1P/R7 w - - 0 21",goal:"line",line:["Nxc6+","bxc6","Qe8#"],hit:[["e4","e8"]],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"4r1k1/1R6/R7/4n3/8/7P/PP1r2P1/6K1 b - - 0 32",goal:"line",line:["Nf3+","gxf3","Re1#"],hit:[["e8","e1"]],end:"0–1",q:"2수 메이트하세요."},
+    {fen:"b7/4bN1k/6pp/2p5/2Qpq3/1B5P/1PP3P1/6K1 w - - 4 34",goal:"line",line:["Ng5+","hxg5","Qg8+","Kh6","Qh8#"],hit:[["c4","g8"]],end:"1–0",q:"3수 메이트하세요."}
+  ]
+};
+const XRAY={
+  id:"xray",
+  ko:"엑스레이",
+  pic:{fen:"r7/8/r7/R7/8/8/8/4K3 w - - 0 1",at:"a8",ar:[["a5","a8"]]},
+  steps:[],
+  qz:[
+    {fen:"2r4k/6pp/p2pQ3/4p3/2r5/8/P2q1PPP/2RR2K1 w - - 0 28",ar:[["c1","c8"]],text:["상대 기물 너머까지 공격하거나 지키는 것이다."]},
+    {fen:"2r4k/6pp/p2pQ3/4p3/2r5/8/P2q1PPP/2RR2K1 w - - 0 28",goal:"line",line:["Qxc8+","Rxc8","Rxc8#"],hit:[["c1","c8"]],end:"1–0",text:["룩이 퀸을 잡으면? 길이 열린다."],q:"2수 메이트하세요."},
+    {fen:"6k1/5pp1/p3pn1p/1p2N3/3Pb3/PQ4P1/1qrR1PP1/6K1 w - - 0 32",goal:"line",line:["Qxb2","Rxb2","Rxb2"],hit:[["d2","b2"]],q:"엑스레이를 이용하세요."},
+    {fen:"8/2p1Q2p/p5pk/1p4q1/2nP3b/P7/1PP5/1K5R w - - 7 37",goal:"line",line:["Rxh4+","Qxh4","Qxh4+"],hit:[["e7","h4"]],q:"엑스레이를 이용하세요."},
+    {fen:"R4r1k/4q2p/3p2p1/1p1Qprn1/3p4/1B1P2PP/1PP4K/4R3 w - - 4 27",goal:"line",line:["Qg8+","Rxg8","Rxg8#"],hit:[["a8","g8"]],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"1k1r4/pp1R4/8/2p3Qp/2Bq1P2/8/PPP3PP/7K b - - 0 27",goal:"line",line:["Qd1+","Rxd1","Rxd1+","Bf1","Rxf1#"],hit:[["d8","d1"]],end:"0–1",q:"3수 메이트하세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY];
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
