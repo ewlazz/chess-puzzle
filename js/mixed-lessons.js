@@ -150,7 +150,7 @@ const MIXED_LESSONS=[
   pic:{fen:"r2r2k1/p4p2/1p2pNp1/3q4/P2p1P2/2Q1P3/1P1K1P2/R6R b - - 1 26",at:"c5"},
   steps:[],
   qz:[
-    {fen:"6B1/8/2p5/1p2pkpp/1N2b2P/6P1/Pb3K2/8 w - - 0 36",goal:"line",line:["Bh7+","Kg4","Bxe4"],end:"=",tag:"스큐어",q:"버티는 수를 두세요."},
+    {fen:"6B1/8/2p5/1p2pkpp/1N2b2P/6P1/Pb3K2/8 w - - 0 36",goal:"line",line:["Bh7+","Kg4","Bxe4"],end:"",tag:"스큐어",q:"버티는 수를 두세요."},
     {fen:"8/8/8/7R/5N1p/1k2p2P/3r1P2/5K2 b - - 1 50",goal:"line",line:["Rxf2+","Ke1","Rxf4"],end:"=",tag:"포크",q:"버티는 수를 두세요."},
     {fen:"r4rk1/1q2ppbp/1pn1b1p1/pB1N4/8/1Q2B2P/PP3PP1/4K1NR w K - 2 19",goal:"line",line:["Bxc6","Qxc6","Nxe7+","Kh8","Nxc6","Bxb3","axb3"],end:"=",tag:"어트랙션",q:"버티는 수를 두세요."},
     {fen:"8/5p1k/Q5pp/8/1P3P2/P5P1/q2r2BP/6RK b - - 0 38",goal:"line",line:["Rxg2","Rxg2","Qb1+","Rg1","Qe4+"],end:"½–½",tag:"퍼페추얼 체크",q:"버티는 수를 두세요."},

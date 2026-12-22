@@ -15,7 +15,7 @@ const GAME_OPERA={
     {fen:"rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",goal:"line",line:["Nxb5","cxb5","Bxb5+"],hit:[["b5","e8"]],end:"",text:["비숍이 물러나면 흑도 숨을 돌린다."],q:"나이트를 희생하세요."},
     {fen:"rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 11",pre:"Nbd7",goal:"line",line:["O-O-O"],end:"",text:["d7 나이트는 묶였다. 한 번 더 공격한다."],q:"한 수로 킹을 숨기고 룩을 꺼내세요."},
     {fen:"r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R b kq - 2 12",pre:"Rd8",goal:"line",line:["Rxd7","Rxd7","Rd1"],hit:[["d1","d7"]],end:"",text:["룩 하나를 희생하면 남은 룩이 그 자리로 온다. 흑은 h8 룩을 데려올 수가 없다."],q:"d7을 계속 공격하세요."},
-    {fen:"4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 1 14",pre:"Qe6",goal:"line",line:["Bxd7+","Nxd7","Qb8+","Nxb8","Rd8#"],end:"1–0",text:["흑 킹은 아직 한 번도 못 움직였다. f8 비숍과 h8 룩도 그대로다."],q:"3수 메이트하세요."}
+    {fen:"4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 1 14",pre:"Qe6",goal:"line",line:["Bxd7+","Nxd7","Qb8+","Nxb8","Rd8#"],end:"1–0",text:["흑 킹은 아직 한 번도 못 움직였다. f8 비숍과 h8 룩도 그대로다."],q:"메이트까지 두세요."}
   ]
 };
 const GAME_IMMORTAL={
@@ -47,7 +47,7 @@ const GAME_EVERGREEN={
     {fen:"r1b1k2r/ppppnppp/2n3q1/b3P3/2B5/BQPp1N2/P4PPP/RN2R1K1 b kq - 4 11",pre:["b5","Qxb5","Rb8"],ar:[["b8","b5"]],goal:"line",line:["Qa4"],end:"",text:["흑은 캐슬링 대신 폰을 주고 룩을 꺼냈다."],q:"퀸을 피하세요."},
     {fen:"1rb1k2r/p1ppnppp/2n3q1/b3P3/Q1B5/B1Pp1N2/P4PPP/RN2R1K1 b k - 2 13",pre:["Bb6","Nbd2","Bb7","Ne4","Qf5","Bxd3","Qh5"],text:["흑 퀸은 벌써 네 번 움직였다. 킹은 아직 e8에 있다."]},
     {fen:"1r2k2r/pbppnppp/1bn5/4P2q/Q3N3/B1PB1N2/P4PPP/R3R1K1 w k - 1 17",pre:["Nf6+","gxf6"],goal:"line",line:["exf6"],hit:[["e1","e7"]],end:"",text:["나이트를 희생해서 e줄을 연다.[1]"],tip:"엔진은 나이트를 희생하지 않고 Rad1을 두는 편이 더 낫다고 본다.",q:"e줄을 여세요."},
-    {fen:"1r2k2r/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/R3R1K1 b k - 0 18",pre:["Rg8","Rad1","Qxf3"],ar:[["f3","g2"],["g8","g2"]],text:["f3 나이트가 공격받는데 룩을 d1에 뒀다.[1]","흑은 나이트를 잡고 g2 메이트를 노린다."],tip:"엔진으로 보면 최선은 아니다. 흑이 여기서 Rxg2+를 뒀으면 버틸 수 있었다."},
+    {fen:"1r2k2r/pbppnp1p/1bn2P2/7q/Q7/B1PB1N2/P4PPP/R3R1K1 b k - 0 18",pre:["Rg8","Rad1","Qxf3"],ar:[["f3","g2"],["g8","g2"]],text:["f3 나이트가 공격받는데 룩을 d1에 뒀다.[1]","흑은 나이트를 잡고 g2 메이트를 노린다."],tip:"엔진으로 보면 최선은 아니다. 흑이 여기서 Bd4나 Qh3을 뒀으면 비길 수 있었다."},
     {fen:"1r2k1r1/pbppnp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3RR1K1 w - - 0 20",ar:[["f3","g2"]],goal:"line",line:["Rxe7+"],hit:[["e7","e8"]],end:"",text:["백이 한 수라도 쉬면 진다."],q:"공격을 시작하세요."},
     {fen:"1r2k1r1/pbppRp1p/1bn2P2/8/Q7/B1PB1q2/P4PPP/3R2K1 b - - 0 20",pre:"Nxe7",goal:"line",line:["Qxd7+","Kxd7","Bf5+","Ke8","Bd7+","Kf8","Bxe7#"],end:"1–0",text:["Kd8로 피했으면 더 버틸 수 있었다. 나이트로 잡으면 메이트다.","더블 체크를 받으면 킹이 움직여야 한다."],q:"4수 메이트하세요."}
   ]
@@ -70,7 +70,7 @@ const GAME_CAPABLANCA={
     {fen:"r7/3bbk2/4p2p/1p1pPp2/2pP1Pr1/P1B2K2/1P4NP/1RR5 w - - 3 31",pre:["Rg1","Rag8","Be1","b4","axb4","Ba4","Ra1"],goal:"line",line:["Bc2"],hit:[["c2","e4"]],end:"",text:["d7에 묻혀 있던 비숍이 폰을 하나 주고 나왔다. 갈 곳은 e4다."],q:"비숍을 보내세요."},
     {fen:"6r1/4bk2/4p2p/3pPp2/1PpP1Pr1/5K2/1Pb3NP/R3B1R1 w - - 3 35",pre:["Bg3","Be4+","Kf2","h5","Ra7"],ar:[["a7","e7"]],goal:"line",line:["Bxg2"],hit:[["g4","g2"]],end:"",text:["e4 비숍은 아주 좋은 자리에 있다. 그래도 필요하면 바꾼다. g줄을 막고 있는 건 g2 나이트다."],q:"g줄에서 막는 기물을 없애세요."},
     {fen:"6r1/R3bk2/4p3/3pPp1p/1PpP1Pr1/6B1/1P3KbP/6R1 w - - 0 38",pre:"Rxg2",goal:"line",line:["h4","Bxh4","Rxg2+"],hit:[["h4","g3"]],end:"",text:["백 룩을 지키는 건 킹뿐이고, g3 비숍이 그 앞을 막고 있다."],q:"비숍을 쫓아내세요."},
-    {fen:"6r1/R3bk2/4p3/3pPp2/1PpP1P1B/8/1P3KrP/8 w - - 0 40",pre:"Kf3",goal:"line",line:["Rxh2"],end:"",text:["백은 킹으로 룩을 잡을 수 없다. g8 룩이 지키고 있다."],q:"폰을 잡으세요."},
+    {fen:"6r1/R3bk2/4p3/3pPp2/1PpP1P1B/8/1P3KrP/8 w - - 0 40",pre:"Kf3",goal:"line",line:["Rxh2"],end:"",text:["백은 킹으로 룩을 잡을 수 없다. g8 룩이 지키고 있다."],q:"h2 폰을 잡으세요."},
     {fen:"6r1/R3bk2/4p3/3pPp2/1PpP1P1B/5K2/1P5r/8 w - - 0 41",pre:["Bxe7","Rh3+","Kf2","Rb3","Bg5+","Kg6","Re7","Rxb2+"],text:["백은 비숍과 룩, 흑은 룩 두 개다. 백 폰도 하나씩 떨어진다."]},
     {fen:"6r1/4R3/4p1k1/3pPpB1/1PpP1P2/8/1r3K2/8 w - - 0 45",pre:"Kf3",goal:"line",line:["Ra8"],hit:[["a8","a3"]],end:"0–1",text:["g8 룩이 처음 눌렀던 a줄로 돌아가면 끝난다. 백은 한 수 더 두고 기권했다."],q:"룩을 a줄로 옮기세요."}
   ]

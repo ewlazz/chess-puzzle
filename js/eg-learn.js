@@ -444,7 +444,7 @@ const DAMIANO={
     {fen:"5rk1/6p1/6P1/7Q/8/8/5PP1/6K1 w - - 0 1",pre:"Qh7#",ar:[["h7","g8"],["g6","h7"]],text:["폰이 지키는 칸에 퀸이 들어가서 메이트하는 수다."]},
     {fen:"1kr5/2p5/1P6/8/8/8/8/QK6 w - - 0 1",goal:"mate",hit:[["a7","b8"],["b6","a7"]],q:"메이트하세요."},
     {fen:"5rk1/1p4p1/p3p1P1/3p4/8/8/Pr3PK1/3Q3R w - - 0 1",goal:"line",line:["Rh8+","Kxh8","Qh1+|Qh5+","Kg8","Qh7#"],end:"1–0",text:["룩이 자리를 막고 있으면 룩을 희생하고 퀸이 들어간다."],q:"3수 메이트하세요."},
-    {fen:"5rk1/1p4p1/p3p1P1/2np4/8/8/Pr3PK1/3QR2R w - - 0 1",goal:"line",line:["Rh8+","Kxh8","Rh1+","Kg8","Rh8+","Kxh8","Qh1+|Qh5+","Kg8","Qh7#"],end:"1–0",text:["룩이 두 개면 두 번 희생한다."],q:"5수 메이트하세요."}
+    {fen:"5rk1/1p4p1/p3p1P1/2np4/8/8/Pr2NPK1/3QR2R w - - 0 1",goal:"line",line:["Rh8+","Kxh8","Rh1+","Kg8","Rh8+","Kxh8","Qh1+","Kg8","Qh7#"],end:"1–0",text:["룩이 두 개면 두 번 희생한다."],q:"5수 메이트하세요."}
   ]
 };
 /* 기본 메이트 */
