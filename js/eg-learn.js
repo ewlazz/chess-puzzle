@@ -9,14 +9,6 @@ const CON=[
   {fen:"4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",q:"폰을 밀지 말고 이기는 수를 찾아요.",why:"Kd2나 Kf2로 킹이 먼저 나가요. e4를 먼저 밀면 흑 킹이 앞을 막아 비겨요."},
   {fen:"3k4/8/8/8/8/8/3P4/3K4 w - - 0 1",q:"이기는 수는?",why:"Kc2나 Ke2로 킹을 앞으로 보내요."},
   {fen:"3k4/8/8/8/8/8/2P5/2K5 w - - 0 1",q:"이기는 수는?",why:"Kb2나 Kd2로 킹부터 움직여요."}]},
- {id:"dist",grp:"pawn",ko:"원거리 오포지션",prac:"opp",steps:[
-  {fen:"4k3/8/8/1p5p/1P5P/8/8/4K3 w - - 0 1",hl:["e1","e8"],ar:[["e1","e2"]],t:"킹 사이가 세 칸, 다섯 칸처럼 홀수 칸 떨어져 마주 봐도 오포지션이에요. 멀리서 잡아 두면 가까워질 때 그대로 이어져요."},
-  {m:"Ke2 Ke7",hl:["e2","e7"],t:"Ke2. 다섯 칸 띄우고 마주 봤어요."},
-  {m:"Ke3 Ke6",hl:["e3","e6"],t:"흑이 따라오면 백도 같이 올라가요. 계속 홀수 칸이에요."},
-  {m:"Ke4",hl:["e4","e6"],t:"한 칸 사이 오포지션이 됐고 흑 차례예요. 흑 킹이 비키면 백 킹이 폰을 잡으러 가요."}],
- qz:[
-  {fen:"4k3/8/8/1p5p/1P5P/8/8/4K3 w - - 0 1",q:"이기는 유일한 수는?",why:"Ke2로 e8 킹과 다섯 칸 띄우고 마주 봐요."},
-  {fen:"8/8/8/5kp1/8/8/8/6K1 w - - 0 1",q:"비기는 유일한 수는?",why:"Kf1로 f5 킹과 세 칸 띄우고 마주 봐요. 원거리 오포지션을 잡아야 g폰을 막아요."}]},
  {id:"diag",grp:"pawn",ko:"대각 오포지션",prac:"opp",o:"w",steps:[
   {fen:"8/8/8/2k5/8/4K3/3P4/8 b - - 0 1",hl:["e3","c5"],t:"킹이 대각선으로 한 칸 띄우고 마주 봐도 오포지션이에요. 흑 차례라 흑이 비켜야 해요."},
   {m:"Kd5 Kd3",hl:["d3","d5"],t:"흑이 d5로 오면 백은 Kd3로 바로 마주 봐요."},
@@ -29,12 +21,6 @@ const CON=[
   {fen:"8/8/8/8/pk6/8/3K4/8 w - - 0 1",hl:["a1","b1","c1"],ar:[["d2","c1"]],t:"a줄, h줄 폰은 상대 킹이 구석에 들어가면 이길 수 없어요. 폰 하나 적어도 구석만 차지하면 비겨요."}],
  qz:[
   {fen:"8/8/8/8/pk6/8/3K4/8 w - - 0 1",q:"비기는 수는?",why:"Kc1, Kd1, Kc2처럼 a1 구석 쪽으로 킹을 보내요."}]},
- {id:"zug",grp:"pawn",ko:"추크츠방",prac:"opp",o:"w",steps:[
-  {fen:"8/8/4k3/8/4K3/4P3/8/8 b - - 0 1",hl:["e4","e6"],t:"둘 차례인 쪽이 손해인 자리를 추크츠방이라고 해요. 체스엔 패스가 없어서 흑은 비켜야 하고, 그게 지는 원인이에요."},
-  {fen:"8/8/3k4/1p1p4/1P6/2P1K3/8/8 w - - 0 1",ar:[["e3","d4"]],t:"Kd4로 들어가면 흑 킹은 d5 폰을 지키느라 자리를 못 비워요. 흑은 둘 수 있는 수가 다 손해예요."}],
- qz:[
-  {fen:"8/8/3k4/1p1p4/1P6/2P1K3/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Kd4. 흑 킹이 d5를 지키는 동안 흑 차례가 계속 돌아와요."},
-  {fen:"8/8/4k3/8/2PK4/8/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Kc5로 앞으로 나가요. 흑 킹이 비키면 백 킹이 b6나 d6로 들어가요."}]},
  {id:"shoulder",grp:"pawn",ko:"어깨치기",prac:"kpk",steps:[
   {fen:"8/8/8/8/2k5/8/5P2/3K4 w - - 0 1",hl:["d3","e3"],ar:[["d1","e2"]],t:"킹으로 상대 킹이 오는 길을 몸으로 막는 걸 어깨치기라고 해요. 흑 킹은 d3, e3를 지나 f폰을 노려요."},
   {m:"Ke2 Kd4 Kf3",t:"Ke2로 길을 막고 Kf3로 폰 옆에 붙었어요. 흑 킹은 돌아가느라 늦어요."}],
@@ -49,14 +35,6 @@ const CON=[
  qz:[
   {fen:"7K/8/k1P5/7p/8/8/8/8 w - - 0 1",q:"비기는 유일한 수는?",why:"Kg7로 대각선을 타요. h폰을 쫓으면서 c폰 쪽으로도 가요."},
   {fen:"K7/8/5P1k/p7/8/8/8/8 w - - 0 1",q:"좌우만 바뀌었어요. 비기는 유일한 수는?",why:"Kb7로 대각선을 타요."}]},
- {id:"rvp",grp:"rook",ko:"룩 대 폰",steps:[
-  {fen:"6K1/6R1/2k5/1p6/8/8/8/8 w - - 0 1",hl:["a5","b5","c5","d5","e5","f5","g5","h5"],ar:[["g7","g5"]],t:"룩으로 상대 킹을 한 줄 밖으로 막으면 폰이 혼자 남아요. Rg5로 5단을 막아요."},
-  {m:"Rg5 b4 Kf7",t:"흑 킹이 폰을 못 도우니 백 킹이 천천히 다가와요."},
-  {m:"b3 Rg3 Kc5 Rxb3",t:"룩이 폰을 잡았어요."}],
- qz:[
-  {fen:"6K1/6R1/2k5/1p6/8/8/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Rg5로 5단을 막아 흑 킹이 폰 옆으로 못 오게 해요."},
-  {fen:"8/8/8/3K4/8/p7/7R/1k6 w - - 0 1",q:"이기는 유일한 수는?",why:"Kc4로 다가가요. a2 Kb3 a1=Q 다음 Rh1이 메이트예요."},
-  {fen:"8/1R6/8/8/8/p2K4/1k6/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Kc1. 킹이 폰 옆을 떠나지 않으면 백이 폰을 못 잡아요."}]},
  {id:"stale",grp:"pawn",ko:"스테일메이트 함정",prac:"kq",steps:[
   {fen:"7k/4K3/6P1/8/8/8/8/8 w - - 0 1",hl:["f7"],ar:[["e7","f6"]],t:"Kf7은 자연스러워 보이지만 흑이 둘 곳이 없는 스테일메이트예요. 이기던 판이 비겨요. Kf6로 g7을 비워 둬요."},
   {m:"Kf6 Kg8 g7 Kh7 Kf7",t:"킹이 f7에 오면 g8 승진을 막을 수 없어요."},
@@ -65,30 +43,6 @@ const CON=[
   {fen:"7k/4K3/6P1/8/8/8/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Kf6. Kf7은 스테일메이트예요."},
   {fen:"k7/8/1K1Q4/8/8/8/8/8 w - - 0 1",q:"한 수에 메이트하세요.",mate:1,why:"Qd8이나 Qf8. Qc7은 스테일메이트예요."},
   {fen:"7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",q:"한 수에 메이트하세요.",mate:1,why:"Qf8. Qf7은 스테일메이트예요."}]},
- {id:"behind",grp:"rook",ko:"룩은 통과폰 뒤에",prac:"rup",steps:[
-  {fen:"r5k1/8/8/P7/8/8/5PK1/1R6 w - - 0 1",ar:[["b1","a1"]],t:"룩은 통과폰 뒤에 둬요. 폰이 나갈수록 내 룩이 다닐 길은 길어지고, 폰 앞의 상대 룩은 갇혀요."},
-  {m:"Ra1",t:"Ra1. 흑 룩은 a8에 묶이고 백 킹은 자유롭게 움직여요."},
-  {fen:"8/7k/P7/8/8/6K1/4r3/1R6 b - - 0 1",ar:[["e2","a2"]],t:"막는 쪽도 같아요. 흑 룩이 폰 뒤로 가면 폰을 계속 노려서 백 룩이 지키기만 해야 해요."}],
- qz:[
-  {fen:"r5k1/8/8/P7/8/8/5PK1/1R6 w - - 0 1",q:"이기는 수는?",why:"Ra1로 폰 뒤에 붙거나 Rb5로 폰을 옆에서 지켜요."},
-  {fen:"8/7k/P7/8/8/6K1/4r3/1R6 b - - 0 1",q:"흑이에요. 비기는 수는?",why:"Ra2로 폰 뒤에 붙어요."},
-  {fen:"4k3/R7/3K4/4P3/8/8/8/7r b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Re1. 룩을 폰 뒤로 보내야 e6 전진을 막을 수 있어요."}]},
- {id:"cutoff",grp:"rook",ko:"킹 차단",prac:"lucena",steps:[
-  {fen:"4k3/8/6r1/2P5/2K5/8/5R2/8 w - - 0 1",hl:["d1","d2","d3","d4","d5","d6","d7","d8"],ar:[["f2","d2"]],t:"룩 대 룩 엔드게임에서 제일 먼저 할 일은 룩으로 상대 킹을 폰에서 떼어 놓는 거예요. Rd2로 d줄을 막으면 흑 킹은 c폰 쪽으로 못 와요."},
-  {m:"Rd2 Rg4+",t:"흑 룩이 체크하면"},
-  {m:"Kb5 Rg5 Kb6",t:"킹은 폰 옆으로 피하면서 앞으로 가요. 흑 킹이 안 오니 폰이 계속 나가요."},
-  {m:"Rg1 c6",t:"이렇게 가면 결국 루세나 자리가 돼요."}],
- qz:[
-  {fen:"4k3/8/6r1/2P5/2K5/8/5R2/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Rd2로 d줄을 막아요. 흑 킹이 c폰에 닿지 못해요."},
-  {fen:"4k3/8/8/2P5/2K3r1/8/3R4/8 w - - 0 1",q:"체크를 받았어요. 이기는 유일한 수는?",why:"Kb5. 폰 옆에 붙어서 앞으로 나가요. d줄 쪽으로 가면 룩의 차단이 풀려요."},
-  {fen:"4r3/8/3k4/1P6/K7/8/R7/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Rc2로 c줄을 막아요. 흑 킹이 b폰 쪽으로 못 와요."}]},
- {id:"umbrella",grp:"rook",ko:"우산",prac:"rup",steps:[
-  {fen:"5k2/1R6/5P2/6p1/r5K1/8/8/8 w - - 0 1",ar:[["g4","f5"]],t:"내 킹이 체크를 피할 곳은 상대 폰 뒤일 때도 있어요. 상대 폰이 우산처럼 아래쪽 체크를 막아 줘요."},
-  {m:"Kf5 Ra8 Kg6",hl:["g5","g6"],t:"Kg6. g5 폰 때문에 흑 룩은 g줄 아래에서 체크할 수 없어요."},
-  {m:"Rd8 Rh7",t:"이제 Rh8 메이트를 노려요."},
-  {m:"Ke8 Rh8+ Kd7 Rxd8+ Kxd8 Kxg5",t:"룩을 바꾼 폰 엔드게임은 백이 이겨요."}],
- qz:[
-  {fen:"5k2/1R6/5P2/6p1/r5K1/8/8/8 w - - 0 1",q:"이기는 수는?",why:"Kf5나 Kh5로 킹을 g6 쪽으로 보내요. g5 폰 뒤가 체크를 피할 자리예요."}]},
  {id:"rookpawnr",grp:"rook",ko:"룩 a폰",o:"w",steps:[
   {fen:"K7/P4k2/8/8/8/8/4R3/1r6 w - - 0 1",ar:[["e2","c2"]],t:"a폰 앞에 내 킹이 갇혀 있어요. 흑 룩이 b줄을 막는 동안은 못 나와요. 룩을 c8로 보내서 b8 쪽 길을 막아 주면 킹이 나올 수 있어요."},
   {m:"Rc2 Ke6 Rc8",t:"Rc8."},
@@ -135,7 +89,7 @@ const QUEEN_MATE={
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순(내 수는 "|"로 여러 개), sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
    text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸, room: 상대 킹이 다닐 수 있는 칸 칠하기(퀸·룩·비숍),
-   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가, after: 풀고 난 뒤에만 보여 줄 글,
+   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가, after: 풀고 난 뒤에만 보여 줄 글, tag: 풀고 난 뒤에만 보여 줄 이름,
    guard: 메이트를 막는 문제. 틀리면 메이트를 화살표로 보여 준다 */
 const STALEMATE={
   id:"stalemate",
@@ -1362,7 +1316,8 @@ const HOME=[
   ["폰 엔드게임",[SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,OUTSIDE_PASSER,PROTECTED_PASSER,SPARE_TEMPO,PAWN_QUIZ]],
   ["룩 엔드게임",[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA]],
   ["룩 엔드게임 심화",ROOK_LESSONS],
-  ["다른 엔드게임",OTHER_LESSONS]
+  ["다른 엔드게임",OTHER_LESSONS],
+  ["종합 문제",MIXED_LESSONS]
 ];
 const COURSES=HOME.flatMap(([,list])=>list);
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
@@ -1374,7 +1329,9 @@ window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=
     Object.entries(GRP).filter(([g])=>CON.some(c=>c.grp===g)).map(([g,t])=>`<h2 class="gsec">${t}</h2><div class="gcards">${CON.filter(c=>c.grp===g).map(c=>{const s=c.steps[0];
       return `<a class="gcard${P[c.id]?" read":""}" href="learn.html?c=${c.id}">${miniBoard(s.fen,c.o||s.fen.split(" ")[1],null)}<span><b>${esc(c.ko)}</b></span>${P[c.id]?READ:""}</a>`}).join("")}</div>`).join("")}};
 
-const CID=new URL(location.href).searchParams.get("c"),course=COURSES.find(c=>c.id===CID),C=course||CON.find(c=>c.id===CID);
+/* 새 레슨으로 바뀐 예전 개념의 주소 */
+const MOVED={dist:"opp-2",zug:"zugzwang",behind:"behind-1",cutoff:"cutoff-1",umbrella:"rook-many-2",rvp:"rook-pawn-1"};
+const QC=new URL(location.href).searchParams.get("c"),CID=MOVED[QC]||QC,course=COURSES.find(c=>c.id===CID),C=course||CON.find(c=>c.id===CID);
 if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
@@ -1798,8 +1755,8 @@ function bookMoves(result=""){
 }
 function bookDone(result){
   S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);
-  const after=C.qz[S.qi].after;
-  msg(bookMoves(result)+(after?`<p class="bafter">${esc(after)}</p>`:""),"good");$("#lNext").disabled=false;render();
+  const {after,tag}=C.qz[S.qi];
+  msg(bookMoves(result)+(tag?`<span class="btag">${esc(tag)}</span>`:"")+(after?`<p class="bafter">${esc(after)}</p>`:""),"good");$("#lNext").disabled=false;render();
   bookCount(after?5:2);
 }
 /* 풀고 나면 다음 버튼이 2, 1을 세고 넘어간다. 세는 동안 누르면 멈추고, 다시 누르면 넘어간다 */

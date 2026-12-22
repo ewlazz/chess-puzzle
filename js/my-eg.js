@@ -3,7 +3,7 @@
 (()=>{
 const box=document.getElementById("myEg");if(!box||new URL(location.href).searchParams.get("l"))return;
 const TB="https://tablebase.lichess.ovh/standard?fen=",CK="hansu-myeg",F="abcdefgh";
-const CON={opp:"오포지션",act:"킹 앞세우기",key:"핵심 칸",square:"스퀘어 규칙",rookp:"룩 폰",stale:"스테일메이트 함정",lucena:"루세나",philidor:"필리도어",cutoff:"킹 차단",vancura:"바쿠라",rookpawnr:"룩 a폰",rvp:"룩 대 폰",qvp:"퀸 대 폰",wrongb:"맨 끝 줄 폰과 비숍",longside:"옆선 수비"};
+const CON={opp:"오포지션",act:"킹 앞세우기",key:"핵심 칸",square:"스퀘어 규칙",rookp:"룩 폰",stale:"스테일메이트 함정",lucena:"루세나",philidor:"필리도어","cutoff-1":"킹 차단",vancura:"바쿠라",rookpawnr:"룩 a폰","rook-pawn-1":"룩 대 폰",qvp:"퀸 대 폰",wrongb:"맨 끝 줄 폰과 비숍",longside:"옆선 수비"};
 const PRAC={kq:"퀸 메이트",kr:"룩 메이트",kbn:"비숍+나이트 메이트",kbb:"비숍 두 개 메이트"};
 const load=()=>{try{return JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){return {}}};
 const save=o=>{try{localStorage.setItem(CK,JSON.stringify(o))}catch(e){}};
@@ -27,10 +27,10 @@ function concept(fen,me,san,stale){if(stale)return {c:"stale"};
     if(!b.includes("p")){const rp=A.filter(p=>p.t==="p").every(p=>p.sq[0]==="a"||p.sq[0]==="h");return {c:rp?"rookp":"key"}}
     if(passed(B,A,op))return {c:"square"};
     return {c:"act"}}
-  if(a==="pr"&&b==="r"){const p=A.find(x=>x.t==="p"),rk=me==="w"?+p.sq[1]:9-+p.sq[1];if(p.sq[0]==="a"||p.sq[0]==="h")return {c:"rookpawnr"};return {c:rk>=6?"lucena":"cutoff"}}
+  if(a==="pr"&&b==="r"){const p=A.find(x=>x.t==="p"),rk=me==="w"?+p.sq[1]:9-+p.sq[1];if(p.sq[0]==="a"||p.sq[0]==="h")return {c:"rookpawnr"};return {c:rk>=6?"lucena":"cutoff-1"}}
   if(a==="r"&&b==="pr"){const p=B.find(x=>x.t==="p");if(p.sq[0]==="a"||p.sq[0]==="h")return {c:"vancura"};const rk=op==="w"?+p.sq[1]:9-+p.sq[1];return {c:rk>=6?"longside":"philidor"}}
-  if(/^r$/.test(a)&&/^p+$/.test(b))return {c:"rvp"};
-  if(/^p+$/.test(a)&&b==="r")return {c:"rvp"};
+  if(/^r$/.test(a)&&/^p+$/.test(b))return {c:"rook-pawn-1"};
+  if(/^p+$/.test(a)&&b==="r")return {c:"rook-pawn-1"};
   if(a==="q"&&/^p$/.test(b))return {c:"qvp"};
   if(a==="bp"&&!b)return {c:"wrongb"};
   if(a==="q"&&!b)return {p:"kq"};if(a==="r"&&!b)return {p:"kr"};if(a==="bn"&&!b)return {p:"kbn"};if(a==="bb"&&!b)return {p:"kbb"};
