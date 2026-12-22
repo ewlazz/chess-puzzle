@@ -44,6 +44,7 @@
 | `js/opening-lessons.js` | 오프닝 원칙 레슨의 내용. `js/strategy.js`의 목록 앞에 붙는다 |
 | `js/pawn-structure.js` | 폰 구조 레슨의 내용. 오프닝 원칙 다음에 붙는다 |
 | `js/king-attack.js` | 킹 공격 레슨(중앙에 남은 킹, 폰 스톰, 룩 끌어올리기, 더블 비숍 희생)의 내용. `js/strategy.js` 다음에 불러와서 학습 홈 칸을 하나 더한다 |
+| `js/calculation.js` | 수 읽기 레슨(강제 수, 후보 수, 상대의 대답, 두기 전에 확인하기)의 내용. 학습 홈에서는 수비 다음에 놓인다 |
 | `js/mixed-lessons.js` | 종합 문제 레슨의 내용 |
 | `js/openings.js`, `data/openings.json` | 오프닝 이름·정석 판별 |
 | `js/theme.js`, `manifest.json`, `sw.js` | 보드 색, 홈 화면 앱 |
