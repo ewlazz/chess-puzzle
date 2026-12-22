@@ -57,7 +57,7 @@ const CANDIDATES={
   pic:{fen:"8/8/8/8/3Q4/8/8/8 w - - 0 1",at:"c6",ar:[["d4","d6"],["d4","f6"],["d4","f4"]]},
   steps:[],
   qz:[
-    {fen:"rn2kbnr/4qppp/3p4/p1p2Q2/Pp2b3/1B3N2/NPP2PPP/R1B1K2R w KQkq - 0 12",ar:[["f5","c8"],["f5","f7"],["b3","f7"]],text:["**둘 만한 수를 후보 수라고 한다. 하나를 끝까지 읽은 다음에 다른 수를 읽는다.**","여기서는 체크 세 개가 후보다. Qxf7+, Bxf7+, Qc8+."]},
+    {fen:"rn2kbnr/4qppp/3p4/p1p2Q2/Pp2b3/1B3N2/NPP2PPP/R1B1K2R w KQkq - 0 12",ar:[["f5","c8"],["f5","f7"],["b3","f7"]],text:["**둘 만한 수를 후보 수라고 한다. 하나를 끝까지 읽은 다음에 다른 수를 읽는다.**","체크는 네 개인데 Qd7+는 퀸만 잃는다. 후보는 Qxf7+, Bxf7+, Qc8+다."]},
     {fen:"rn2kbnr/4qppp/3p4/p1p2Q2/Pp2b3/1B3N2/NPP2PPP/R1B1K2R w KQkq - 0 12",pre:["Qxf7+","Qxf7","Bxf7+","Kxf7","Ng5+","Kg6","Nxe4"],text:["Qxf7+부터 읽는다. 끝까지 가면 퀸과 비숍이 서로 바뀌고 기물 수가 같다."]},
     {fen:"rn2kbnr/4qppp/3p4/p1p2Q2/Pp2b3/1B3N2/NPP2PPP/R1B1K2R w KQkq - 0 12",pre:["Bxf7+","Kd8"],ar:[["e4","f5"],["e7","f7"]],text:["Bxf7+는 킹이 피한다. 이제 퀸과 비숍이 둘 다 공격받는다."]},
     {fen:"rn2kbnr/4qppp/3p4/p1p2Q2/Pp2b3/1B3N2/NPP2PPP/R1B1K2R w KQkq - 0 12",goal:"line",line:["Qc8+","Qd8","Bxf7+","Kxf7","Qxd8"],hit:[["c8","e8"]],end:"+−",q:"남은 후보를 끝까지 두세요."},
@@ -94,7 +94,7 @@ const REPLY={
     {fen:"1k5r/1p3p2/p7/3prQ2/6p1/2qP4/P1P2PP1/2RKR3 w - - 0 27",pre:"Rxe5",goal:"line",line:["Rh1+","Ke2","Rxc1"],end:"−+",text:["**둘 수를 골랐으면 상대 자리에 앉아서 제일 좋은 대답을 찾는다.**","백이 e5 룩을 잡았다. 공짜로 보인다."],q:"흑으로 되받으세요."},
     {fen:"1k5r/1p3p2/p7/3prQ2/6p1/2qP4/P1P2PP1/2RKR3 w - - 0 27",goal:"line",bad:{"Rxe5":["Rh1+","Ke2","Rxc1"]},line:["Qxe5+","Qxe5","Rxe5"],end:"+−",q:"이제 백으로 두세요."},
     {fen:"6k1/1pp1qppp/2b1p3/8/1b1P4/1NQ1P3/5PPP/R5K1 w - - 1 27",pre:"Qxb4",goal:"line",line:["Qxb4","Ra8+","Qf8"],end:"−+",text:["백이 b4 비숍을 잡았다. 흑 퀸이 되잡으면 a8에서 메이트라고 생각했다."],q:"정말 메이트인지 흑으로 확인하세요."},
-    {fen:"6k1/1pp1qppp/2b1p3/8/1b1P4/1NQ1P3/5PPP/R5K1 w - - 1 27",goal:"line",bad:{"Qxb4":["Qxb4","Ra8+","Qf8"]},line:["Ra8+","Be8","Qxb4|Rxe8+"],end:"+−",text:["백은 순서를 바꾸면 된다."],q:"이제 백으로 두세요.",after:"비숍이 e8에 묶였다. 이제는 흑 퀸이 되잡아도 Rxe8+로 퀸을 다시 잡는다."},
+    {fen:"6k1/1pp1qppp/2b1p3/8/1b1P4/1NQ1P3/5PPP/R5K1 w - - 1 27",goal:"line",bad:{"Qxb4":["Qxb4","Ra8+","Qf8"]},line:["Ra8+","Be8","Qxb4|Rxe8+"],end:"+−",text:["백은 순서를 바꾸면 된다."],q:"이제 백으로 두세요.",after:"비숍이 e8에 묶였다. 이제 흑 퀸이 되잡으면 Rxe8+다. 퀸이 f8로 막아야 하고, 그 퀸이 잡힌다."},
     {fen:"2r1r1k1/1p3ppB/p6q/2bP4/8/3QR1Pb/PP3P1P/4R1K1 b - - 10 22",pre:"Qxh7",goal:"line",line:["Rxe8+","Bf8","Qxh7+","Kxh7","Rxc8"],end:"+−",text:["백이 h7에 체크하자 흑이 퀸으로 비숍을 잡았다."],q:"백으로 되받으세요."},
     {fen:"2r1r1k1/1p3ppB/p6q/2bP4/8/3QR1Pb/PP3P1P/4R1K1 b - - 10 22",goal:"line",bad:{"Qxh7":["Rxe8+","Bf8","Qxh7+"]},line:["Kf8"],end:"−+",text:["체크하는 기물을 꼭 잡아야 하는 건 아니다."],q:"이제 흑으로 두세요."},
     {fen:"rb1q1rk1/1p1N1ppp/p1n1pn2/1Np5/2P2P2/3Q4/PPB3PP/R1B2RK1 b - - 0 13",pre:"axb5",goal:"line",line:["Nxf6+","gxf6","Qxh7#"],end:"1–0",text:["백 나이트 두 개가 잡힐 자리다. 흑이 b5 나이트를 골랐다."],q:"백으로 되받으세요."},
@@ -111,9 +111,9 @@ const BEST={
     {fen:"rnb2rk1/pppp1Bpp/1b6/6Nq/3PQ3/2P5/PP5P/RNB4K b - - 0 15",pre:"Qxf7",goal:"mate",q:"퀸으로 잡으면?"},
     {fen:"rnb2rk1/pppp1Bpp/1b6/6Nq/3PQ3/2P5/PP5P/RNB4K b - - 0 15",pre:"Kh8",goal:"line",line:["Bxh5"],end:"+−",q:"킹이 피하면?"},
     {fen:"rnb2rk1/pppp1Bpp/1b6/6Nq/3PQ3/2P5/PP5P/RNB4K b - - 0 15",pre:"Rxf7",goal:"line",line:["Qe8+","Rf8","Qxh5"],end:"+−",q:"룩으로 잡으면?",after:"이게 제일 잘 버티는 수다. 그래도 퀸이 잡히니까 Bxf7+를 둬도 된다."},
-    {fen:"8/4Bp2/4p1p1/1p1pP2p/k4P1P/P2N2r1/4K3/8 w - - 3 38",goal:"line",line:["Nc5+","Ka5","Bd8#"],end:"1–0",text:["g3 룩이 나이트를 공격한다."],q:"체크하세요."},
+    {fen:"8/4Bp2/4p1p1/1p1pP2p/k4P1P/P2N2r1/4K3/8 w - - 3 38",goal:"line",line:["Nc5+","Ka5","Bd8#"],end:"1–0",q:"체크하세요."},
     {fen:"8/4Bp2/4p1p1/1pNpP2p/k4P1P/P5r1/4K3/8 b - - 4 38",pre:"Kxa3",goal:"line",line:["Ne4+","Ka4","Nxg3"],hit:[["e4","g3"]],end:"+−",text:["메이트는 흑이 a5로 가 줬을 때만 나온다. 이쪽이 더 잘 버틴다."],q:"이기는 수를 두세요."},
-    {fen:"3r1rk1/p1p2pp1/2p4p/8/3P3P/P2QBq2/1P3P1b/R4KR1 w - - 2 18",goal:"line",line:["Rxg7+","Kh8","Qh7#"],end:"1–0",text:["백 퀸이 공격받고 있다."],q:"이기는 수를 두세요."},
+    {fen:"3r1rk1/p1p2pp1/2p4p/8/3P3P/P2QBq2/1P3P1b/R4KR1 w - - 2 18",goal:"line",line:["Rxg7+","Kh8","Qh7#"],end:"1–0",q:"이기는 수를 두세요."},
     {fen:"3r1rk1/p1p2pR1/2p4p/8/3P3P/P2QBq2/1P3P1b/R4K2 b - - 0 18",pre:"Kxg7",goal:"line",line:["Bxh6+","Kxh6","Qxf3"],end:"+−",text:["룩을 잡으면 메이트가 없다."],q:"이기는 수를 두세요."},
     {fen:"5rk1/R2R1p2/2P2bp1/7r/1P1p4/P2B2P1/5PPp/7K b - - 2 30",goal:"line",line:["Re8","Be4","Rxe4"],hit:[["e8","e1"]],end:"−+",text:["e줄이 열려 있고, 백 킹은 구석에 갇혀 있다."],q:"이기는 수를 두세요."},
     {fen:"4r1k1/R2R1p2/2P2bp1/7r/1P1p4/P2B2P1/5PPp/7K w - - 3 31",pre:"Ra8",goal:"line",line:["Rxa8"],end:"−+",text:["Re1+로 시작하는 메이트를 막으려고 룩을 줬다. 이게 제일 잘 버티는 수다."],q:"이기는 수를 두세요."}
@@ -130,7 +130,7 @@ const FREE={
     {fen:"4rrk1/p1p3pp/1pn1Nq2/3p4/3P4/1Q2R3/PP3PPP/4R1K1 w - - 1 19",goal:"line",bad:{"Qxd5":["Qxf2+","Kh1","Qf1+","Rxf1","Rxf1#"]},line:["Nxf8"],end:"+−",text:["d5 폰과 f8 룩을 잡을 수 있다."],q:"잡아도 되는 쪽을 잡으세요."},
     {fen:"rnb2kn1/ppp3q1/3p2pB/8/4P2Q/5N2/PbP3PP/RN3K1R b - - 1 13",goal:"line",bad:{"Nxh6":["Qd8+","Kf7","Ng5#"]},line:["Qxh6"],end:"",text:["h6 비숍은 잡아도 된다. 무엇으로 잡을지가 문제다."],q:"비숍을 잡으세요."},
     {fen:"r1b2rk1/ppp3b1/3p1qp1/3Ppn1Q/2P5/P1NBB3/1P3PPP/R4RK1 b - - 4 18",goal:"line",bad:{"Nxe3":["Bxg6","Qxg6","Qxg6"]},line:["gxh5"],end:"−+",text:["상대가 퀸을 그냥 뒀다. 체크를 다 읽어도 아무것도 없으면 잡는다."],q:"이기는 수를 두세요."},
-    {fen:"6k1/2R2p2/2r1q1p1/3p2Pp/1p1B1Q2/1P2PPK1/P6P/5b2 w - - 7 42",goal:"line",bad:{"Rxc6":["Qh3+","Kf2","Qg2+","Ke1","Qe2#"]},line:["Kf2"],end:"+−",text:["c6 룩은 어디 안 간다. 킹 앞에 흑 비숍이 와 있다."],q:"킹부터 안전하게 하세요."},
+    {fen:"6k1/2R2p2/2r1q1p1/3p2Pp/1p1B1Q2/1P2PPK1/P6P/5b2 w - - 7 42",goal:"line",bad:{"Rxc6":["Qh3+","Kf2","Qg2+","Ke1","Qe2#"]},line:["Kf2"],end:"+−",text:["룩을 잡기 전에 상대의 체크부터 읽는다. 킹 앞에 흑 비숍이 와 있다."],q:"킹부터 안전하게 하세요."},
     {fen:"8/6p1/R2q2kp/3p1b2/3P4/3Q1P2/2P4P/1r4BK b - - 1 33",goal:"line",bad:{"Bxd3":["Rxd6+"]},line:["Rb6"],end:"",text:["d3 퀸도 공짜로 보인다."],q:"흑이 버티는 수를 두세요."}
   ]
 };
