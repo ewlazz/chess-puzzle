@@ -72,8 +72,76 @@ const SICILIAN={
     {fen:"r3k2r/1bqnbppp/p2ppn2/1p4B1/4PP2/1NNB3Q/PPP3PP/2KRR3 b kq - 3 13",goal:"line",line:["b4"],hit:[["b4","c3"]],end:"",text:["c3 나이트가 e4와 d5를 지킨다. 그래서 흑은 b5, b4로 쫓아낸다.[1]"],tip:"2006년 캄스키 대 토팔로프.",q:"나이트를 쫓으세요."}
   ]
 };
+const RUY={
+  id:"plan-ruy",
+  ko:"루이 로페즈",
+  pic:{fen:"8/8/2n5/1B2p3/4P3/8/8/8 w - - 0 1",at:"b6",ar:[["b5","c6"]]},
+  steps:[],
+  qz:[
+    {fen:"r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",pre:["a6","Ba4","Nf6","O-O","Be7","Re1","b5","Bb3","d6","c3"],ar:[["c3","d4"]],text:["**b5 비숍은 e5를 지키는 나이트를 공격한다.**","흑이 a6과 b5로 쫓아도 비숍은 b3에서 f7을 본다. 백은 c3을 두고 d4를 준비한다."]},
+    {fen:"r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",pre:["Na5"],goal:"line",line:["Bc2"],end:"",text:["**백은 이 비숍을 아낀다.** 흑은 Na5로 비숍을 나이트와 바꾸려고 한다.[1]"],tip:"1987년 탈 대 햐르타르손.",q:"비숍을 남겨두세요."},
+    {fen:"r1bq1rk1/4bppp/p2p1n2/npp1p3/4P3/2P2N1P/PPBP1PP1/RNBQR1K1 w - - 0 11",pre:["d4","Qc7","Nbd2","cxd4","cxd4","Nc6","Nb3"],ar:[["c7","c2"]],text:["흑은 Na5와 c5로 퀸사이드에서 자리를 얻는다. c줄이 열리면 퀸과 룩을 그 줄에 둔다.","백 중앙은 d4와 e4다. 흑이 여기를 계속 공격한다."]},
+    {fen:"r2qrbk1/1b3pp1/p2p1n1p/1pp5/Pn1PP3/5N1P/1P1N1PP1/RBBQR1K1 w - - 0 16",goal:"line",line:["d5"],hit:[["b7","d5"]],end:"",text:["**중앙을 언제 닫을지는 백이 고른다.** 흑 비숍은 b7에서 e4를 공격하고 있다.[1]"],tip:"1986년 세계선수권, 카스파로프 대 카르포프.",q:"비숍의 길을 막으세요."},
+    {fen:"r1b2rk1/2q1bppp/p2p1n2/PppPp3/2n1P3/2P2N1P/1PB2PP1/RNBQR1K1 w - - 1 15",goal:"line",line:["b4"],hit:[["b4","c5"]],end:"",text:["중앙이 닫혔으니 이제 퀸사이드에서 줄을 연다.[1]"],tip:"2024년 바시에라그라브 대 사라나.",q:"c5를 공격하세요."},
+    {fen:"r1bq1rk1/3nbppp/p1pp1n2/4p3/NpPPP3/1B3N1P/PP3PP1/R1BQR1K1 b - - 1 13",goal:"line",line:["c5"],hit:[["c5","d4"]],end:"",text:["이제 흑이 중앙을 흔들 차례다. a4 나이트가 b6과 c5를 보고 있다.[1]"],tip:"2011년 나카무라 대 칼슨. 브레이어 바리에이션.",q:"d4를 공격하세요."},
+    {fen:"r2qr1k1/1b1nbppp/p2p1n2/1p3N2/4P3/7P/PPB2PP1/R1BQRNK1 b - - 2 16",goal:"line",line:["Bf8"],hit:[["e8","e4"]],end:"",text:["**흑 비숍은 f8로 돌아가도 나쁘지 않다.** g7을 지키고 e8 룩의 길도 열어준다.[1]"],tip:"2010년 스메이츠 대 칼슨.",q:"e4를 공격하세요."},
+    {fen:"r2qrbk1/3n1bp1/p2p3p/1Pp2P2/1n2N3/R4N1P/1P3PP1/1BBQR1K1 b - - 0 20",goal:"line",line:["d5"],hit:[["d5","e4"]],end:"",text:["백이 폰 하나를 더 가졌고 a6도 공격한다. 대신 흑 기물이 e4와 중앙을 본다.[1]"],tip:"1990년 세계선수권, 카스파로프 대 카르포프.",q:"중앙에서 반격하세요."},
+    {fen:"r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",pre:["Bxc6","dxc6","O-O","f6","d4","exd4","Nxd4"],text:["백이 비숍으로 c6을 잡을 수도 있다.[1] 흑 c폰이 겹쳐서 폰만 남으면 백이 유리하다.","흑은 비숍 두 개를 얻었다. 그래서 백은 기물을 바꾸고 싶고, 흑은 비숍을 남기고 싶다."],tip:"익스체인지 바리에이션."}
+  ]
+};
+const FRENCH={
+  id:"plan-french",
+  ko:"프렌치 디펜스",
+  pic:{fen:"8/8/4p3/3pP3/3P4/8/8/8 w - - 0 1",at:"c7",ar:[["e6","d5"]]},
+  steps:[],
+  qz:[
+    {fen:"rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",pre:["d4","d5","e5","c5","c3","Nc6"],cage:["c8"],text:["**프렌치 디펜스의 고민은 c8 비숍이다.** 폰이 e6과 d5에 있어서 나갈 길이 없다.","백은 e5 폰 덕분에 킹사이드가 넓다. 흑은 d4와 퀸사이드를 공격한다."]},
+    {fen:"r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/P1P2N2/1P3PPP/RNBQKB1R b KQkq - 0 6",pre:["Nh6","b4","cxd4","cxd4"],goal:"line",line:["Nf5"],hit:[["f5","d4"],["c6","d4"],["b6","d4"]],end:"",text:["f6은 e5 폰이 막고 있다. 그래서 g8 나이트는 h6이나 e7을 거쳐 간다.[1]"],tip:"1989년 캄포라 대 도호얀.",q:"d4를 한 번 더 공격하세요."},
+    {fen:"1rb2rk1/p2n1ppp/4p3/q2pP3/1p1Q1P2/4B3/PPP3PP/1K1R1B1R b - - 0 16",goal:"line",line:["Ba6"],hit:[["a6","f1"]],end:"",text:["**나쁜 비숍은 바꾼다.** e6이 막혀 있으면 a6으로 나가서 f1 비숍과 바꾼다.[1]"],tip:"2010년 스비들러 대 즈뱌긴체프.",q:"비숍을 꺼내세요."},
+    {fen:"r1bq1b2/pp3kp1/4pnp1/3p4/3n3Q/3B4/PP1N1PPP/R1B1K2R b KQ - 2 14",goal:"line",line:["e5"],hit:[["e5","e4"],["c8","h3"]],end:"",text:["백 e5 폰이 없어졌다. 이제 흑이 e5를 밀 수 있다.[1]"],tip:"2009년 루블렙스키 대 볼코프.",q:"c8 비숍의 길을 여세요."},
+    {fen:"rnbqk2r/ppp1bppp/4pn2/3p2B1/3PP3/2N5/PPP2PPP/R2QKBNR w KQkq - 4 5",pre:["e5","Nfd7","h4","h6","Be3","c5"],goal:"line",line:["Qg4"],hit:[["g4","g7"]],end:"",text:["**백은 킹사이드를 공격한다.** f6 나이트가 쫓겨났고 g7을 지키는 기물이 없다.[1]"],tip:"2017년 시로프 대 포르센.",q:"g7을 공격하세요."},
+    {fen:"2r3k1/p1rb1ppp/1p2p1n1/3pP1B1/q1nP4/PR1Q1N2/2P1BPPP/2R3K1 w - - 16 20",goal:"line",line:["h4"],hit:[["h4","h5"]],end:"",text:["흑 기물은 거의 다 퀸사이드에 있다. 킹 앞에는 g6 나이트만 있다.[1]"],tip:"1986년 소콜로프 대 유수포프.",q:"나이트를 쫓을 준비를 하세요."},
+    {fen:"2r3k1/p2b1ppp/4p3/q2pP3/1pr2P2/5R2/PPPQN1PP/1K1R4 w - - 2 21",goal:"line",line:["Nd4"],end:"",text:["흑이 cxd4로 백 d폰을 없애면 d4가 빈다. 그 칸은 백 나이트 자리다.[1]","여기서 e6을 공격하고 d5 폰도 막는다."],tip:"1988년 베드베리 대 코르치노이.",q:"나이트를 옮기세요."},
+    {fen:"2rr2k1/1p1bqppp/p3p3/4P3/n1pN1PP1/2P1QN2/PP5P/1K1R3R b - - 0 19",goal:"line",line:["b5"],hit:[["b5","b4"]],end:"",text:["백 킹은 b1에 있다. 흑은 퀸사이드 폰을 민다.[1]"],tip:"1990년 아세예프 대 바레예프.",q:"공격을 시작하세요."},
+    {fen:"2rr2k1/3bqppp/p3p3/1p2P3/n1pN1PP1/2P1QN2/PP5P/1K1R3R w - - 0 20",goal:"line",line:["f5"],hit:[["f5","e6"],["f5","f6"]],end:"",text:["다음 수를 백으로 둔다. 흑은 b4를 밀려고 한다. 백은 킹사이드에서 맞선다."],q:"공격을 시작하세요."}
+  ]
+};
+const KID={
+  id:"plan-kid",
+  ko:"킹스 인디언",
+  pic:{fen:"8/8/8/3Pp3/2P1Pp2/8/8/8 w - - 0 1",at:"c6",ar:[["c4","c5"]]},
+  steps:[],
+  qz:[
+    {fen:"rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",pre:["Nc3","Bg7","e4","d6","Nf3","O-O","Be2","e5"],ar:[["e5","d4"]],text:["**흑은 중앙을 먼저 내주고 나중에 공격한다.** 백 폰이 c4, d4, e4에 다 온 다음 e5를 민다.","백이 d5로 닫으면 백은 퀸사이드를, 흑은 킹사이드를 공격한다."]},
+    {fen:"r1bq1rk1/ppp1npbp/3p1np1/3Pp3/P1P1P3/2N2N2/1P2BPPP/R1BQ1RK1 b - - 0 9",goal:"line",line:["a5"],hit:[["a5","b4"]],end:"",text:["백은 b4와 c5를 밀고 싶다. 흑은 먼저 늦춰놓는다.[1]"],tip:"1989년 코르치노이 대 카스파로프.",q:"b4를 막으세요."},
+    {fen:"r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",pre:["Ne1","Nd7","Nd3","f5","Bd2","Nf6","f3","f4"],ar:[["g6","g5"]],text:["f6 나이트가 비켜야 f5를 밀 수 있다. f4까지 가면 다음은 g5와 g4다.","f3 폰이 막고 있으니 g4로 그 폰을 공격한다."]},
+    {fen:"r1bq1rnk/2pn2bp/1p1p2p1/pP1PpP2/P1P5/R1N2N2/1BB2PPP/3QR1K1 b - - 0 17",goal:"line",line:["gxf5"],hit:[["f5","f4"],["f5","e4"]],end:"",text:["**f5에서는 g폰으로 잡는다.** e5와 f5에 폰이 나란히 서고 g줄도 열린다.[1]"],tip:"2021년 칼슨 대 아디반.",q:"다시 잡으세요."},
+    {fen:"rnbq1rk1/1p3pbp/p2p2p1/3Pp2n/4P1P1/2NBBP2/PP1Q3P/R3K1NR b KQ - 0 11",goal:"line",line:["Nf4"],hit:[["f4","d3"],["f4","g2"]],end:"",text:["백이 g4를 밀어서 h5 나이트를 쫓았다. 그러면 f4로 들어간다.[1]"],tip:"1992년 캄스키 대 카스파로프.",q:"나이트를 옮기세요."},
+    {fen:"r1bq2k1/pp3rb1/3p1nn1/PN1Pp2p/1P2Ppp1/5P2/4BBPP/2RQNRK1 b - - 1 19",goal:"line",line:["g3"],hit:[["g3","h2"],["g3","f2"]],end:"",text:["g4까지 왔으면 g3으로 킹 앞을 연다. 폰 하나를 희생해도 된다.[1]"],tip:"2010년 슈타르케 대 빙켈만.",q:"킹 앞을 여세요."},
+    {fen:"r1bq1rk1/1ppnn1bp/3p2p1/p2Ppp2/2P1P3/P1N5/1P1NBPPP/1RBQ1RK1 w - - 0 12",pre:["b4","b6","f3","f4","Na4","axb4","axb4","g5","c5"],ar:[["c5","d6"]],text:["**백의 목표는 c5다.** b4로 받치고 나이트를 a4에 둔 다음 민다.[1]","그다음 d6을 공격하고 c줄도 연다."],tip:"1988년 카스파로프 대 스미린."},
+    {fen:"r1bq1rk1/pp2n1bp/3p1n2/3Pp3/PPN1Ppp1/B1N5/4BPPP/R2Q1RK1 w - - 0 16",goal:"line",line:["b5"],hit:[["a3","d6"],["c4","d6"]],end:"",text:["a3 비숍의 길을 백 b4 폰이 막고 있다.[1]"],tip:"2010년 크람니크 대 나카무라.",q:"d6을 공격하세요."},
+    {fen:"r1bq1rk1/pp2n1b1/2pp1npp/3PppN1/1PP1P3/2N3P1/P4PBP/R1BQ1RK1 w - - 0 14",goal:"line",line:["Ne6"],hit:[["e6","d8"],["e6","f8"]],end:"",text:["f폰이 전진하면 e6을 지키는 폰이 없다.[1]"],tip:"2012년 크람니크 대 그리슈크.",q:"공격당한 나이트를 옮기세요."}
+  ]
+};
+const LONDON={
+  id:"plan-london",
+  ko:"런던 시스템",
+  pic:{fen:"8/8/8/8/3P1B2/2P1P3/8/8 w - - 0 1",at:"c6",ar:[]},
+  steps:[],
+  qz:[
+    {fen:"rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",pre:["Bf4","Nf6","e3","c5","c3","Nc6","Nd2","e6","Ngf3"],cage:["e5"],text:["**비숍을 f4로 먼저 꺼내고 e3을 둔다.** 순서가 바뀌면 비숍이 갇힌다.","c3, d4, e3 폰은 잘 안 무너진다. 그 위에서 e5를 노린다."]},
+    {fen:"r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R b KQkq - 1 6",pre:["Bd6","Bg3","O-O","Bd3"],ar:[["d3","h7"]],text:["흑이 d6에서 비숍을 바꾸자고 하면 g3으로 물러난다. 흑이 g3에서 잡으면 hxg3으로 h줄이 열린다.","d3 비숍은 h7을 본다."]},
+    {fen:"3rbr1k/ppq3p1/3bpp1p/3pN2n/P2P3P/2P2P1Q/1PB3PB/1R3RK1 w - - 0 21",goal:"line",line:["f4"],hit:[["f4","e5"]],end:"",text:["**e5 나이트는 f4로 받친다.** 흑이 f6으로 나이트를 공격했다.[1]"],tip:"2024년 압두사토로프 대 마그수들루.",q:"나이트를 받쳐주세요."},
+    {fen:"r2q1rk1/pb3pp1/1pn1pn1p/2pp4/3P4/2PBPNP1/PP1NQPP1/3RK2R w K - 0 12",pre:["Ne5","Nxe5","dxe5","Nd7"],goal:"line",line:["f4"],hit:[["f4","e5"]],end:"+−",text:["흑이 e5 나이트를 잡으면 d폰으로 다시 잡는다. f6 나이트가 쫓겨나서 킹 앞이 빈다.[1]"],tip:"2019년 가예프스키 대 코로보프.",q:"e5 폰을 지키세요."},
+    {fen:"r2q1rk1/pbp1bppp/1p2p3/2npP3/5B1P/3BPQ2/PPPN1PP1/2KR3R w - - 3 12",goal:"line",line:["Bxh7+","Kxh7","Qh5+"],end:"",text:["d3 비숍, f3 퀸, h4 폰이 모두 킹을 향한다. f6에는 나이트가 없다.[1]"],tip:"1990년 코바체비치 대 오도넬.",q:"공격하세요."},
+    {fen:"r3bn1r/pp2kppp/4p3/2qpN3/8/2P1PNP1/PPQ2PP1/2KR3R w - - 0 16",goal:"line",line:["e4"],hit:[["e4","d5"]],end:"+−",text:["흑 킹이 중앙에 남았다. 이럴 때는 기다리지 않고 e4를 민다.[1]"],tip:"1981년 크네제비치 대 랑에베흐.",q:"중앙을 여세요."},
+    {fen:"rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4",pre:["c3","Nc6","Nf3","Qb6","Qb3","c4","Qc2"],ar:[["b6","b2"]],text:["**흑은 c5와 Qb6으로 b2를 공격한다.** f4로 나간 비숍은 b2를 지킬 수 없다.","퀸을 바꾸거나 c4로 쫓으면서 퀸사이드에서 자리를 얻는다."]},
+    {fen:"r3kb1r/pp2pppp/2n2n2/2Pp1b2/5B2/1PP1P3/1P1N1PPP/R3KBNR b KQkq - 0 8",goal:"line",line:["e5"],hit:[["e5","f4"],["f8","c5"]],end:"",text:["백이 c5를 잡으면서 d4 폰이 없어졌다.[1]"],tip:"1984년 콘디 대 크라우치.",q:"템포를 벌면서 중앙을 차지하세요."},
+    {fen:"r1q1k2r/pp2bppp/4p1b1/3pB3/3P3P/1QP2P2/PP2B1P1/R3K2R b KQkq - 0 14",goal:"line",line:["f6"],hit:[["f6","e5"]],end:"",text:["백 기물이 e5에 자리 잡으면 f6으로 쫓는다.[1]"],tip:"2009년 함두시 대 란다.",q:"e5 비숍을 쫓으세요."}
+  ]
+};
 {
 const at=window.STRATEGY.findIndex(g=>g.t==="오프닝 원칙");
-window.STRATEGY.splice(at+1,0,{t:"오프닝 다음 계획",list:[ITALIAN,QUEENS,CARO,SICILIAN]});
+window.STRATEGY.splice(at+1,0,{t:"오프닝 다음 계획",list:[ITALIAN,RUY,SICILIAN,FRENCH,CARO,QUEENS,KID,LONDON]});
 }
 }
