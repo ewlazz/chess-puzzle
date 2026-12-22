@@ -1336,7 +1336,7 @@ if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  $("#courseList").innerHTML=HOME.map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  $("#courseList").innerHTML=`<nav class="course-jump" aria-label="레슨 묶음">${HOME.map(([t,list],i)=>`<a href="#g${i+1}">${t}<small>${list.length}</small></a>`).join("")}</nav>`+HOME.map(([t,list],i)=>`<h2 id="g${i+1}">${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
