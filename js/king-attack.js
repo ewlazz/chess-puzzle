@@ -40,7 +40,7 @@ const CENTER_KING_3={
   qz:[
     {fen:"r3k2r/pppqn1pp/5p2/8/3P4/5N2/PP2QPPP/2R1R1K1 b kq - 3 16",pre:"c6",ar:[["e2","e7"]],text:["1895년 헤이스팅스에서 슈타이니츠가 폰 바르델레벤에게 이긴 판이다.","흑은 캐슬링을 못 한다. 킹이 떠나면 e7 나이트가 잡힌다. 그래서 Kf7로 걸어 나가려고 한다."]},
     {fen:"r3k2r/pp1qn1pp/2p2p2/8/3P4/5N2/PP2QPPP/2R1R1K1 w kq - 0 17",goal:"line",line:["d5"],end:"",text:["킹이 나가기 전에 열어야 한다.","폰을 희생하면 나이트가 갈 d4가 비고, c줄도 열린다."],q:"폰을 희생하세요."},
-    {fen:"r3k2r/pp1qn1pp/2p2p2/3P4/8/5N2/PP2QPPP/2R1R1K1 b kq - 0 17",pre:"cxd5",goal:"line",line:["Nd4","Kf7","Ne6"],hit:[["d4","e6"]],end:"",text:["나이트가 갈 곳은 e6다. 쫓아낼 폰이 없다."],q:"나이트를 e6로 보내세요."},
+    {fen:"r3k2r/pp1qn1pp/2p2p2/3P4/8/5N2/PP2QPPP/2R1R1K1 b kq - 0 17",pre:"cxd5",goal:"line",line:["Nd4","Kf7","Ne6"],hit:[["d4","e6"]],end:"",text:["나이트가 갈 곳은 e6이다. 쫓아낼 폰이 없다."],q:"나이트를 e6으로 보내세요."},
     {fen:"r6r/pp1qnkpp/4Np2/3p4/8/8/PP2QPPP/2R1R1K1 b - - 3 19",pre:"Rhc8",goal:"line",line:["Qg4"],hit:[["g4","g7"]],end:"",text:["이제 g7과 d7을 한꺼번에 노린다."],q:"퀸을 옮기세요."},
     {fen:"r1r5/pp1qnkpp/4Np2/3p4/6Q1/8/PP3PPP/2R1R1K1 b - - 5 20",pre:"g6",goal:"line",line:["Ng5+","Ke8","Rxe7+"],hit:[["g5","f7"],["g4","d7"]],end:"",text:["나이트가 비키면서 체크하면 퀸끼리 마주 본다. 흑은 d7 퀸을 지키러 킹을 e8로 돌려보낼 수밖에 없다."],q:"공격을 이어 가세요."},
     {fen:"r1r1k3/pp1qR2p/5pp1/3p2N1/6Q1/8/PP3PPP/2R3K1 b - - 0 22",pre:["Kxe7","Re1+","Kd6","Qb4+"],text:["킹으로 룩을 잡으면 e줄에서 쫓긴다."]},
@@ -86,11 +86,11 @@ const PAWN_STORM_3={
   steps:[],
   qz:[
     {fen:"3q1rk1/pp1bppbp/3p1np1/8/2rNP2P/2N1BP2/PPPQ2P1/2KR3R w - - 0 14",pre:["h5","Nxh5","g4","Nf6"],ar:[["h1","h7"]],text:["1974년 후보자 결승 2국, 카르포프가 코르치노이에게 이긴 판이다.","h폰을 그냥 희생했다. 폰 하나보다 h줄이 더 비싸다."]},
-    {fen:"3q1rk1/pp1bppbp/3p1np1/8/2rNP1P1/2N1BP2/PPPQ4/2KR3R w - - 1 16",pre:["Nde2","Qa5"],ar:[["c4","c3"],["e2","c3"]],text:["흑은 c3에 룩을 희생해서 백 킹 앞을 깨려고 한다.","그래서 공격하기 전에 나이트로 c3를 한 번 더 지켰다."]},
+    {fen:"3q1rk1/pp1bppbp/3p1np1/8/2rNP1P1/2N1BP2/PPPQ4/2KR3R w - - 1 16",pre:["Nde2","Qa5"],ar:[["c4","c3"],["e2","c3"]],text:["흑은 c3에 룩을 희생해서 백 킹 앞을 깨려고 한다.","그래서 공격하기 전에 나이트로 c3을 한 번 더 지켰다."]},
     {fen:"5rk1/pp1bppbp/3p1np1/q7/2r1P1P1/2N1BP2/PPPQN3/2KR3R w - - 3 17",goal:"line",line:["Bh6","Bxh6","Qxh6"],hit:[["h6","g7"]],end:"",text:["g7 비숍은 흑 킹을 지키는 제일 중요한 기물이다."],q:"비숍을 바꾸세요."},
-    {fen:"5rk1/pp1bpp1p/3p1npQ/q7/2r1P1P1/2N2P2/PPP1N3/2KR3R b - - 0 18",pre:["Rfc8","Rd3","R4c5"],ar:[["d3","c3"]],text:["이제 킹 말고 h7을 지키는 건 f6 나이트뿐이다.","d3 룩이 c3를 지키면 e2 나이트가 공격하러 갈 수 있다."]},
+    {fen:"5rk1/pp1bpp1p/3p1npQ/q7/2r1P1P1/2N2P2/PPP1N3/2KR3R b - - 0 18",pre:["Rfc8","Rd3","R4c5"],ar:[["d3","c3"]],text:["이제 킹 말고 h7을 지키는 건 f6 나이트뿐이다.","d3 룩이 c3을 지키면 e2 나이트가 공격하러 갈 수 있다."]},
     {fen:"2r3k1/pp1bpp1p/3p1npQ/q1r5/4P1P1/2NR1P2/PPP1N3/2K4R w - - 4 20",goal:"line",line:["g5"],hit:[["g5","f6"]],end:"",text:["h7을 지키는 나이트를 쫓는다. 폰을 또 희생해도 된다."],q:"나이트를 공격하세요."},
-    {fen:"2r3k1/pp1bpp1p/3p1npQ/q1r3P1/4P3/2NR1P2/PPP1N3/2K4R b - - 0 20",pre:"Rxg5",goal:"line",line:["Rd5","Rxd5","Nxd5"],hit:[["d5","g5"],["d5","a5"]],end:"",text:["흑 룩과 퀸은 5단에서 킹을 지킨다. 그 길을 룩으로 끊는다.","바꾸면 나이트가 d5에 서서 f6를 노린다."],q:"5단을 막으세요."},
+    {fen:"2r3k1/pp1bpp1p/3p1npQ/q1r3P1/4P3/2NR1P2/PPP1N3/2K4R b - - 0 20",pre:"Rxg5",goal:"line",line:["Rd5","Rxd5","Nxd5"],hit:[["d5","g5"],["d5","a5"]],end:"",text:["흑 룩과 퀸은 5단에서 킹을 지킨다. 그 길을 룩으로 끊는다.","바꾸면 나이트가 d5에 서서 f6을 노린다."],q:"5단을 막으세요."},
     {fen:"2r3k1/pp1bpp1p/3p1npQ/q2N4/4P3/5P2/PPP1N3/2K4R b - - 0 22",pre:"Re8",goal:"line",line:["Nef4"],hit:[["f4","d5"]],end:"",text:["여기서 Nxf6+를 서두르면 e7 폰이 나이트를 잡는다. e7이 비어서 킹이 도망간다.","먼저 다른 나이트를 데려온다."],q:"나이트를 데려오세요."},
     {fen:"4r1k1/pp1bpp1p/3p1npQ/q2N4/4PN2/5P2/PPP5/2K4R b - - 2 23",pre:"Bc6",goal:"line",line:["e5"],hit:[["e5","f6"]],end:"",text:["Nxf6+ 다음 Nh5를 두면 흑이 Qg5+로 퀸을 바꾼다.","그 길을 폰으로 막는다. 또 5단이다."],q:"5단을 막으세요."},
     {fen:"4r1k1/pp2pp1p/2bp1npQ/q2NP3/5N2/5P2/PPP5/2K4R b - - 0 24",pre:"Bxd5",goal:"line",line:["exf6","exf6","Qxh7+","Kf8","Qh8+","Ke7","Nxd5+","Qxd5","Re1+","Kd7","Qxe8+"],end:"1–0",text:["나이트를 잡으면 h7이 빈다. h줄을 연 폰 하나가 여기까지 왔다."],q:"끝까지 공격하세요."}
@@ -138,7 +138,7 @@ const DOUBLE_BISHOP={
     {fen:"r1q2r2/pb2bp1k/1p2p3/2pp4/5PQ1/1P2PR2/P1P3PP/R5K1 b - - 0 5",pre:["Bh4","Qxh4+","Kg6","Qg4+","Kh6"],goal:"mate",text:["비숍으로 h줄을 막아도 룩이 갈 자리는 그대로다."],q:"메이트하세요."},
     {fen:"r1q2r2/pb2bp1k/1p2p3/2pp4/5PQ1/1P2PR2/P1P3PP/R5K1 b - - 0 5",pre:"Qd8",goal:"line",line:["Rh3+","Bh4","Rxh4+","Qxh4","Qxh4+"],end:"+−",text:["제일 오래 버티는 수는 퀸을 내주는 것이다. 그래도 백이 많이 앞선다."],q:"퀸을 잡으세요."},
     {fen:"r1q2rk1/pb2bpB1/1p2p3/2pp3Q/5P2/1P2P3/P1P3PP/R4RK1 b - - 0 3",pre:"f5",goal:"line",line:["Be5"],end:"",text:["흑이 두 번째 비숍을 안 잡고 f5로 킹의 길을 연다.","비숍이 그냥 물러나면 된다. 흑 킹 앞에는 폰이 없다."],q:"비숍을 피하세요."},
-    {fen:"r1q2rk1/pb2bpB1/1p2p3/2pp3Q/5P2/1P2P3/P1P3PP/R4RK1 b - - 0 3",pre:"f6",goal:"line",line:["Rf3"],hit:[["f3","g3"]],end:"",text:["f6로 비숍을 가두면 비숍을 내버려 두고 룩이 온다."],q:"룩을 올리세요."}
+    {fen:"r1q2rk1/pb2bpB1/1p2p3/2pp3Q/5P2/1P2P3/P1P3PP/R4RK1 b - - 0 3",pre:"f6",goal:"line",line:["Rf3"],hit:[["f3","g3"]],end:"",text:["f6으로 비숍을 가두면 비숍을 내버려 두고 룩이 온다."],q:"룩을 올리세요."}
   ]
 };
 const DOUBLE_BISHOP_2={
@@ -163,8 +163,8 @@ const DOUBLE_BISHOP_3={
   qz:[
     {fen:"r2q1rk1/pb2bppp/1p2p3/2pp4/5P2/1P1BP3/PBP1Q1PP/R4RK1 w - - 0 1",pre:["Bxh7+","Kxh7","Qh5+","Kg8","Bxg7","Kxg7","Qg4+","Bg5"],ar:[["d8","g5"]],text:["(1)과 똑같은 자리인데 흑 퀸이 c8이 아니라 d8에 있다.","퀸이 지켜주니까 비숍이 g5를 막는다. 폰으로 비숍을 잡아도 공격은 끝났고, 백은 기물이 모자란다."]},
     {fen:"r2q1r2/pb2bpk1/1p2p3/2pp4/5PQ1/1P2P3/P1P3PP/R4RK1 b - - 1 4",goal:"line",line:["Bg5"],end:"",text:["당하는 쪽이면 이 수를 찾아야 한다. 킹이 피하면 룩이 올라와서 진다."],q:"체크를 막으세요."},
-    {fen:"r1q2rk1/pb2bppp/1p2p3/2pp4/5P2/1P1BP3/PBP1Q1PP/3R2K1 w - - 0 1",pre:["Bxh7+","Kxh7","Qh5+","Kg8","Bxg7","Kxg7","Qg4+","Kh7"],ar:[["d1","d3"]],text:["흑 퀸이 c8에 있어도 룩이 f1에 없으면 안 된다. d3로 올라와도 e3 폰에 막힌다. 백은 체크만 반복하다 비긴다.","**희생하기 전에 두 가지를 센다. 흑이 g5를 막을 수 있는지, 내 룩이 h줄까지 몇 수인지.**"]},
-    {fen:"5rk1/pbprq1pp/1p1bp3/5p2/2PP4/3BP3/PBQ2PPP/2R2RK1 b - - 0 16",pre:["Bxh2+","Kxh2","Qh4+","Kg1","Bxg2","f3"],ar:[["c2","g2"]],text:["1884년 리버풀, 번과 오언의 판이다. 라스커보다 5년 빨랐지만 희생한 오언이 졌다.","f3로 2단이 열리면서 c2 퀸이 킹을 지키러 온다."]},
+    {fen:"r1q2rk1/pb2bppp/1p2p3/2pp4/5P2/1P1BP3/PBP1Q1PP/3R2K1 w - - 0 1",pre:["Bxh7+","Kxh7","Qh5+","Kg8","Bxg7","Kxg7","Qg4+","Kh7"],ar:[["d1","d3"]],text:["흑 퀸이 c8에 있어도 룩이 f1에 없으면 안 된다. d3으로 올라와도 e3 폰에 막힌다. 백은 체크만 반복하다 비긴다.","**희생하기 전에 두 가지를 센다. 흑이 g5를 막을 수 있는지, 내 룩이 h줄까지 몇 수인지.**"]},
+    {fen:"5rk1/pbprq1pp/1p1bp3/5p2/2PP4/3BP3/PBQ2PPP/2R2RK1 b - - 0 16",pre:["Bxh2+","Kxh2","Qh4+","Kg1","Bxg2","f3"],ar:[["c2","g2"]],text:["1884년 리버풀, 에이머스 번과 존 오언의 판이다. 라스커보다 5년 빨랐지만 희생한 오언이 졌다.","f3으로 2단이 열리면서 c2 퀸이 킹을 지키러 온다."]},
     {fen:"5rk1/pbpr2pp/1p2p3/5p2/2PP3q/3BP3/PBQ2PP1/2R2RK1 b - - 2 18",goal:"line",line:["Bf3"],hit:[["f3","d1"]],end:"−+",text:["비숍을 g2에 희생하지 않으면 이기는 자리였다.","f3에 서면 f폰이 못 움직여서 2단이 안 열린다."],q:"비숍이 갈 칸을 찾으세요."}
   ]
 };
@@ -178,7 +178,7 @@ const DOUBLE_BISHOP_4={
     {fen:"3r1rk1/p3qp1p/2bb2p1/2p5/3p4/1P2P3/PBQN1PPP/2R2RK1 w - - 0 19",pre:["exd4","Bxh2+","Kxh2","Qh4+"],text:["1914년 상트페테르부르크, 님조비치와 타라시의 판이다. 흑도 h2와 g2에 똑같이 희생할 수 있다."]},
     {fen:"3r1rk1/p4p1p/2b3p1/2p5/3P3q/1P6/PBQN1PPK/2R2R2 w - - 1 21",pre:"Kg1",goal:"line",line:["Bxg2"],hit:[["g2","g1"]],end:"",q:"두 번째 비숍을 희생하세요."},
     {fen:"3r1rk1/p4p1p/6p1/2p5/3P3q/1P6/PBQN1Pb1/2R2RK1 w - - 0 22",pre:"Kxg2",goal:"line",line:["Qg4+","Kh1","Rd5"],hit:[["g4","g2"]],end:"−+",text:["킹이 비숍을 잡으면 (1)과 같다. 이번에는 룩이 d5로 올라와서 h5로 간다."],q:"체크하고 룩을 올리세요."},
-    {fen:"3r1rk1/p4p1p/6p1/2p5/3P3q/1P6/PBQN1Pb1/2R2RK1 w - - 0 22",pre:"f3",goal:"line",line:["Rfe8"],hit:[["e8","e2"]],end:"",text:["님조비치는 안 잡고 f3를 뒀다. 번이 버틴 수와 같다.","이번에는 e줄이 열려 있다. 룩이 들어오면 킹이 도망갈 길이 없다."],q:"룩을 e줄로 옮기세요."},
+    {fen:"3r1rk1/p4p1p/6p1/2p5/3P3q/1P6/PBQN1Pb1/2R2RK1 w - - 0 22",pre:"f3",goal:"line",line:["Rfe8"],hit:[["e8","e2"]],end:"",text:["님조비치는 안 잡고 f3을 뒀다. (3)에서 에이머스 번이 버틴 수와 같다.","이번에는 e줄이 열려 있다. 룩이 들어오면 킹이 도망갈 길이 없다."],q:"룩을 e줄로 옮기세요."},
     {fen:"3rr1k1/p4p1p/6p1/2p5/3P3q/1P3P2/PBQN2b1/2R2RK1 w - - 1 23",pre:"Ne4",goal:"line",line:["Qh1+","Kf2","Bxf1"],hit:[["h1","g1"]],end:"",text:["비숍은 아직 살아 있다. 퀸 체크 다음에 룩을 잡는다."],q:"룩을 잡으세요."},
     {fen:"3rr1k1/p4p1p/6p1/2p5/3PN3/1P3P2/PBQ2K2/2R2b1q w - - 0 25",pre:["d5","f5","Qc3"],ar:[["c3","g7"]],text:["백도 메이트를 노린다. Qg7이나 Qh8이 오면 흑이 진다. 이제 흑은 체크로만 가야 한다."]},
     {fen:"3rr1k1/p6p/6p1/2pP1p2/4N3/1PQ2P2/PB3K2/2R2b1q b - - 1 26",goal:"line",line:["Qg2+"],hit:[["g2","f2"]],end:"",text:["체크를 잘못 고르면 비긴다."],q:"이기는 체크를 고르세요."},

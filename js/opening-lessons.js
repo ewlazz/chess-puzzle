@@ -43,7 +43,7 @@ const EARLY_QUEEN={
   pic:{fen:"8/8/8/3q4/8/2N5/8/8 w - - 0 1",at:"b6",ar:[["c3","d5"]]},
   steps:[],
   qz:[
-    {fen:"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",pre:["d5","exd5","Qxd5","Nc3"],ar:[["c3","d5"]],text:["**퀸은 무엇에게 공격당해도 피해야 한다.** 지켜주는 기물이 있어도 소용없다.","백은 나이트를 꺼냈고 흑은 또 퀸을 움직여야 한다. 백이 한 템포를 벌었다."]},
+    {fen:"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",pre:["d5","exd5","Qxd5","Nc3"],ar:[["c3","d5"]],text:["**퀸은 퀸이 아닌 기물에게 공격당하면 피해야 한다.** 지켜주는 기물이 있어도 소용없다.","백은 나이트를 꺼냈고 흑은 또 퀸을 움직여야 한다. 백이 한 템포를 벌었다."]},
     {fen:"rnbqkbnr/pp3ppp/4p3/3P4/3p4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",pre:"Qxd4",goal:"line",line:["Nc6"],hit:[["c6","d4"]],end:"",text:["d5 폰이 나이트를 잡으면 d8 퀸이 d4 퀸을 잡는다."],q:"퀸을 공격하면서 전개하세요."},
     {fen:"rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",pre:["Nc3","Qc6"],goal:"line",line:["Bb5"],hit:[["b5","c6"],["c6","e8"]],end:"+−",text:["퀸이 갈 칸은 많아 보이지만 킹과 같은 대각선에 섰다."],q:"퀸을 잡으세요."},
     {fen:"rnbqkbnr/pp2pppp/8/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",pre:["Qb6","Nc3","Qxb2"],goal:"line",line:["Nxd5"],hit:[["d5","c7"]],end:"+−",text:["퀸 혼자 b2 폰을 먹으러 갔다. 그러면 d8에서 지키던 d5와 c7이 빈다."],q:"퀸이 떠난 자리를 공격하세요."},
