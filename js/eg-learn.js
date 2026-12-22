@@ -108,21 +108,6 @@ const CON=[
  qz:[
   {fen:"K7/8/8/8/8/8/3pk3/7Q w - - 0 1",q:"이기려면 어떤 수부터?",why:"체크예요. Qe4+, Qh2+처럼 체크를 이어서 흑 킹을 d1으로 몰아요. 체크가 아니면 바로 승진해요."},
   {fen:"8/8/3K4/6Q1/8/8/2pk4/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Kd1. 폰 옆을 지켜야 해요. 멀어지면 퀸이 폰을 잡아요."}]},
- {id:"longside",grp:"rook",ko:"긴 쪽 방어",o:"w",steps:[
-  {fen:"r7/3RK1k1/4P3/8/8/8/8/8 b - - 0 1",ar:[["a8","a1"]],t:"흑 킹은 폰의 짧은 쪽(f~h줄)으로, 룩은 긴 쪽(a줄)으로 가요. 룩이 멀리 있어야 옆에서 체크할 때 백 킹이 룩에 다가가지 못해요."},
-  {m:"Ra1 Rd2 Ra7+",t:"멀리서 옆으로 체크해요."},
-  {m:"Kd6 Ra6+ Kc5 Rxe6",t:"백 킹이 체크를 피해 내려오면 폰이 떨어져요."}],
- qz:[
-  {fen:"r7/3RK1k1/4P3/8/8/8/8/8 b - - 0 1",q:"흑이에요. 비기는 수는?",why:"Ra1처럼 룩을 a줄에 둔 채로 멀리 내려요. 다음에 옆에서 체크해요."},
-  {fen:"8/4K1k1/4P3/8/8/8/3R4/r7 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Ra7+. 멀리서 옆으로 체크하면 백 킹이 숨을 곳이 없어요."}]},
- {id:"frontal",grp:"rook",ko:"정면 방어",o:"w",steps:[
-  {fen:"2r5/8/4k3/8/1P6/1K1R4/8/8 b - - 0 1",ar:[["c8","b8"]],t:"흑 킹이 폰에서 멀 때는 룩으로 폰 앞을 막아요. 정면 방어예요."},
-  {m:"Rb8 Ka4 Ra8+",t:"폰 앞을 막고, 백 킹이 옆으로 나오면 체크해요."},
-  {m:"Kb5 Rb8+ Kc5 Rc8+ Kb6 Rb8+",t:"백 킹은 체크를 피할 곳이 없고 폰도 못 나가요."},
-  {fen:"2r5/8/5k2/8/2P5/2K5/8/4R3 w - - 0 1",t:"흑 킹이 너무 멀리 밀려 있으면 정면 방어가 안 통해요. 백 룩이 흑 킹을 막는 동안 백 킹과 폰이 같이 나가요."}],
- qz:[
-  {fen:"2r5/8/4k3/8/1P6/1K1R4/8/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Rb8로 폰 앞을 막아요."},
-  {fen:"2r5/8/5k2/8/2P5/2K5/8/4R3 w - - 0 1",q:"이기는 수는?",why:"Kb4, Kd4처럼 킹이 폰을 데리고 나가거나 Re2처럼 흑 킹을 계속 막아요."}]},
  {id:"behind",grp:"rook",ko:"룩은 통과폰 뒤에",prac:"rup",steps:[
   {fen:"r5k1/8/8/P7/8/8/5PK1/1R6 w - - 0 1",ar:[["b1","a1"]],t:"룩은 통과폰 뒤에 둬요. 폰이 나갈수록 내 룩이 다닐 길은 길어지고, 폰 앞의 상대 룩은 갇혀요."},
   {m:"Ra1",t:"Ra1. 흑 룩은 a8에 묶이고 백 킹은 자유롭게 움직여요."},
@@ -147,15 +132,6 @@ const CON=[
   {m:"Ke8 Rh8+ Kd7 Rxd8+ Kxd8 Kxg5",t:"룩을 바꾼 폰 엔드게임은 백이 이겨요."}],
  qz:[
   {fen:"5k2/1R6/5P2/6p1/r5K1/8/8/8 w - - 0 1",q:"이기는 수는?",why:"Kf5나 Kh5로 킹을 g6 쪽으로 보내요. g5 폰 뒤가 체크를 피할 자리예요."}]},
- {id:"vancura",grp:"rook",ko:"바쿠라",o:"w",steps:[
-  {fen:"R7/6k1/P4r2/3K4/8/8/8/8 b - - 0 1",hl:["a6","f6"],t:"백 룩이 a폰 앞에, 흑 킹은 g7. 흑 룩을 f6처럼 옆에 두고 a폰을 옆에서 노리면 비겨요. 백 룩은 폰을 지키느라 a8을 떠나지 못해요."},
-  {m:"Rf5+ Kc6 Rf6+ Kb7 Rf7+",t:"백 킹이 폰을 지키러 오면 옆에서 계속 체크해요."},
-  {m:"Kb6 Rf6+ Kc5 Rf5+ Kd4 Rf6",t:"체크가 끝나면 다시 f6로 돌아가 폰을 노려요."},
-  {m:"a7 Ra6",t:"폰이 a7까지 오면 룩을 뒤로 붙여요. a8에 막힌 백 룩은 움직일 수 없어요."}],
- qz:[
-  {fen:"R7/6k1/P4r2/3K4/8/8/8/8 b - - 0 1",q:"흑이에요. 비기는 수는?",why:"Rf5+ 체크, Rb6처럼 6단에서 a폰 노리기, Kh7로 기다리기 모두 비겨요. 룩이 옆에서 폰을 노리는 게 핵심이에요."},
-  {fen:"R7/6k1/P1K5/5r2/8/8/8/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Rf6+. 체크로 다시 6단에 돌아와 a폰을 노려요."},
-  {fen:"R7/1K4k1/P4r2/8/8/8/8/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Rf7+. 옆에서 계속 체크해요."}]},
  {id:"rookpawnr",grp:"rook",ko:"룩 a폰",o:"w",steps:[
   {fen:"K7/P4k2/8/8/8/8/4R3/1r6 w - - 0 1",ar:[["e2","c2"]],t:"a폰 앞에 내 킹이 갇혀 있어요. 흑 룩이 b줄을 막는 동안은 못 나와요. 룩을 c8로 보내서 b8 쪽 길을 막아 주면 킹이 나올 수 있어요."},
   {m:"Rc2 Ke6 Rc8",t:"Rc8."},
@@ -714,7 +690,122 @@ const PHILIDOR_3={
     ],goal:"hold",hold:14,text:["이건 실전이다. 자리마다 조심할 게 다르다."],q:"14수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3];
+const LONGSIDE={
+  id:"longside",
+  ko:"옆선 수비",
+  pic:{fen:"8/1r2K1k1/4P3/8/8/8/8/8 w - - 0 1",at:"b8",ar:[["b7","e7"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"3R4/4K1k1/4P3/8/8/8/8/r7 b - - 0 1",pre:"Ra7+",ar:[["a7","e7"]],text:["**멀리 떨어진 옆에서 체크해서 비기는 수비다.**[1]","백 킹이 6단까지 올라와서 필리도어를 못 만들 때 쓴다."],tip:"폰이 e6, 킹이 g7, 룩이 a1이고 흑 차례라고 하자. 체크에 걸린 자리만 빼고 백 킹과 룩을 아무 데나 놓으면 1862가지가 나오는데, 흑이 지는 건 10가지뿐이다."},
+    {fen:"4k3/1R6/4K3/4P3/8/8/8/5r2 b - - 0 1",cage:["f","g","h"].flatMap(f=>[..."12345678"].map(r=>f+r)),text:["폰을 기준으로 보드를 나누면 짧은 쪽과 긴 쪽이 생긴다. e폰이면 짧은 쪽은 f~h줄, 긴 쪽은 a~d줄이다.","**킹은 짧은 쪽, 룩은 긴 쪽.** 이것만 외우면 된다."]},
+    {fen:"4k3/1R6/4K3/4P3/8/8/8/5r2 b - - 0 1",goal:"line",line:["Kf8","Rb8+","Kg7"],end:"",text:["백이 b8 메이트를 노린다. 킹이 비켜야 한다."],q:"킹을 짧은 쪽으로 보내세요."},
+    {fen:"4k3/1R6/4K3/4P3/8/8/8/5r2 b - - 0 1",pre:["Kd8","Rb8+","Kc7","Rb2","Re1","Rd2"],cage:["d1","d2","d3","d4","d5","d6","d7","d8"],text:["긴 쪽으로 가면 진다. 킹이 쫓겨난 뒤에 백 룩이 d줄을 막으면 돌아올 수 없다.","킹이 룩의 길까지 막고 있어서 옆에서 체크할 수도 없다."]},
+    {fen:"4R3/6k1/4K3/4P3/8/8/8/5r2 b - - 0 1",goal:"line",line:["Ra1"],end:"",text:["킹이 자리를 잡았으면 다음은 룩이다. 긴 쪽 맨 끝, a줄로 간다."],q:"룩을 a줄로 보내세요."},
+    {fen:"3R4/4K1k1/4P3/8/8/8/8/r7 b - - 0 1",goal:"line",line:["Ra7+","Kd6","Ra6+","Kd7","Ra7+"],end:"½–½",text:["폰이 6단까지 와도 괜찮다. 이제 옆에서 체크한다.","킹이 폰을 지키는 동안에는 체크를 피할 칸이 없다."],q:"옆에서 계속 체크하세요."},
+    {fen:"3R4/4K1k1/4P3/8/8/8/8/2r5 b - - 0 1",pre:["Rc7+","Kd6","Rb7","e7"],text:["룩이 c줄에 있으면 진다. 킹이 룩을 공격하면서 체크를 피하고, 폰이 7단으로 간다.","그래서 멀어야 한다. **룩과 폰 사이에 세 줄은 비어 있어야 한다.** e폰이면 a줄이다."]},
+    {fen:"8/1R2K1k1/4P3/8/8/8/8/2r5 b - - 0 1",goal:"line",line:["Ra1"],end:"",text:["비기는 수는 하나뿐이다."],q:"비기세요."},
+    {fen:"3R4/r3K1k1/4P3/8/8/8/8/8 w - - 0 1",pre:"Rd7",goal:"line",line:["Ra8|Ra1|Ra2|Ra3|Ra4|Ra5","Rd8","Ra7+"],end:"½–½",text:["백이 룩으로 체크를 막았다. 여기서 룩을 바꾸면 폰이 승진한다.","a줄에서 피하면 백은 할 게 없다. 막은 룩이 움직이면 다시 체크한다."],q:"a줄에서 피하고, 다시 체크하세요."},
+    {fen:"3RK3/r5k1/4P3/8/8/8/8/8 b - - 0 1",goal:"line",line:["Kf6","e7","Rxe7+|Ke6"],end:"½–½",text:["백 킹이 체크를 피해 e8에 숨으면 폰 옆이 빈다. 이때는 체크 말고 킹이 간다."],q:"폰을 잡으러 가세요."},
+    {fen:"3k4/6R1/3K4/3P4/8/8/8/2r5 b - - 0 1",goal:"hold",hold:8,text:["폰이 d줄이면 반대다. 짧은 쪽이 a~c줄, 긴 쪽이 e~h줄이다.","킹은 b7로, 룩은 h줄로 간다."],q:"8수 버티세요."},
+    {fens:[
+      "4k3/1R6/4K3/4P3/8/8/8/5r2 b - - 0 1",
+      "3k4/8/3K4/3P4/8/2r5/R7/8 b - - 0 1",
+      "4K3/6k1/4P3/8/8/1r6/7R/8 b - - 0 1",
+      "8/3K2k1/4P3/2r5/1R6/8/8/8 b - - 0 1",
+      "3K4/6k1/4P3/7R/8/8/8/2r5 b - - 0 1",
+      "8/1k1KR3/3P4/8/6r1/8/8/8 b - - 0 1",
+      "8/1k2K3/3P4/2R5/8/5r2/8/8 b - - 0 1",
+      "8/3K2k1/3RP3/8/8/8/8/r7 b - - 0 1"
+    ],goal:"hold",hold:12,text:["이건 실전이다. 짧은 쪽이 어디인지부터 본다."],q:"12수 버티세요."}
+  ]
+};
+const CHECKS_BEHIND={
+  id:"checks-behind",
+  ko:"뒤에서 체크하기",
+  pic:{fen:"4k3/8/3KP3/3r4/8/8/8/8 w - - 0 1",at:"c8",ar:[["d5","d6"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"4k3/R7/3KP3/8/8/8/8/5r2 b - - 0 1",pre:["Rd1+","Ke5","Re1+","Kf6","Rf1+"],ar:[["f1","f6"]],text:["**룩이 폰 뒤쪽으로 내려가서 백 킹을 계속 체크하는 수비다.**","필리도어도 마지막에는 이걸로 비긴다."]},
+    {fen:"4k3/R7/8/3KP3/8/8/8/3r4 w - - 0 1",pre:"Ke6",text:["아무 때나 되는 건 아니다. 폰이 5단이면 킹이 폰 앞에 숨는다.","뒤에서 체크하려고 해도 폰이 룩을 막아준다."]},
+    {fen:"4k3/R7/3KP3/8/8/8/8/5r2 b - - 0 1",ar:[["e8","e7"]],text:["폰이 6단이면 폰 앞은 e7이다. 그런데 거기는 흑 킹이 지키고 있다.","그래서 백 킹은 숨을 곳이 없다. **킹은 폰 앞, 룩은 폰 뒤.**"]},
+    {fen:"4k3/R7/3KP3/8/8/8/8/5r2 b - - 0 1",goal:"line",line:["Rd1+","Ke5","Re1+","Kf6","Rf1+"],end:"½–½",text:["백은 a8 메이트를 노리고 있다. 쉬면 진다.","킹이 있는 줄로 룩을 옮기면서 체크한다."],q:"계속 체크하세요."},
+    {fen:"4k3/R7/2K1P3/8/8/8/8/3r4 b - - 0 1",goal:"line",line:["Re1","Kd6","Rd1+"],end:"½–½",text:["킹이 폰에서 떨어지면 체크를 멈추고 폰 뒤로 간다.","폰을 잡겠다고 하면 킹은 돌아와야 하고, 돌아오면 다시 체크한다."],q:"폰을 공격하세요."},
+    {fen:"R7/6k1/3KP3/8/8/8/8/5r2 b - - 0 1",pre:["Rd1+","Ke7"],text:["흑 킹이 폰 앞에 없으면 백 킹이 거기 숨는다. 뒤에서 하는 체크는 이걸로 끝이고, 흑이 진다."]},
+    {fen:"R7/P5k1/8/1K6/8/8/8/r7 w - - 0 1",ar:[["a1","a7"]],text:["a폰이 7단까지 왔고, 백 룩이 그 앞을 막고 있다.","룩이 비켜야 폰이 승진하는데, 비키면 폰이 잡힌다. 그래서 백은 킹으로 폰을 지키러 간다."]},
+    {fen:"R7/P5k1/1K6/8/8/8/8/r7 b - - 0 1",goal:"line",line:["Rb1+","Kc7","Ra1|Rc1+","Kb7","Rb1+"],end:"½–½",text:["킹이 폰 옆에 오면 뒤에서 체크해서 쫓아낸다. 멀어지면 다시 폰 뒤로 간다."],q:"킹을 쫓아내세요."},
+    {fen:"R7/P5k1/8/2K5/8/8/8/r7 b - - 0 1",pre:["Kf7","Rh8","Rxa7","Rh7+","Ke6","Rxa7"],text:["이때 흑 킹은 g7과 h7만 왔다 갔다 한다.","f7로 나가면 백 룩이 h8로 빠진다. 폰을 잡으면 h7에서 체크당하고 룩이 잡힌다."]},
+    {fen:"R7/P5k1/8/2K5/8/8/8/r7 b - - 0 1",goal:"hold",hold:8,q:"8수 버티세요."},
+    {fen:"R7/6k1/P7/1K6/8/8/8/r7 b - - 0 1",pre:["Rb1+","Kc6","Rc1+","Kb7","Rb1+","Ka7"],text:["폰이 a7이 아니라 a6에 있으면 이 방법으로는 진다. 킹이 숨을 a7이 비어 있기 때문이다.","이때 쓰는 수비가 바쿠라다."]},
+    {fens:[
+      "4k3/8/4PK2/8/7R/8/8/1r6 b - - 0 1",
+      "3k4/8/2KP4/8/1R6/8/8/7r b - - 0 1",
+      "2k5/8/2PK4/R7/8/8/4r3/8 b - - 0 1",
+      "5k2/8/4KP2/2R5/8/8/5r2/8 b - - 0 1",
+      "2k5/8/1KP5/8/8/8/R7/5r2 b - - 0 1",
+      "R7/P5k1/8/3K4/1r6/8/8/8 b - - 0 1",
+      "R7/PK4k1/8/8/8/8/8/7r b - - 0 1",
+      "R7/P6k/8/2K5/8/8/8/3r4 b - - 0 1"
+    ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
+  ]
+};
+const FRONTAL={
+  id:"frontal",
+  ko:"정면 수비",
+  pic:{fen:"2r5/8/8/2K5/3P4/8/8/8 w - - 0 1",at:"b8",ar:[["c8","c5"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"3r4/8/5k2/8/2KP4/8/8/4R3 b - - 0 1",cage:["e1","e2","e3","e4","e5","e6","e7","e8"],text:["**킹이 폰 앞으로 못 갈 때, 룩 혼자 앞에서 막는 수비다.**","백 룩이 e줄을 막아서 흑 킹은 건너가지 못한다. 필리도어도 옆선 수비도 안 된다."]},
+    {fen:"3r4/8/5k2/8/2KP4/8/8/4R3 b - - 0 1",ar:[["d8","d4"]],text:["백은 킹과 폰을 같이 올리고 싶다. 흑이 할 일은 두 가지다.","**킹이 나오면 앞에서 체크하고, 킹이 비키면 폰을 공격한다.**"]},
+    {fen:"3r4/8/5k2/8/2KP4/8/8/4R3 b - - 0 1",goal:"line",line:["Rc8+","Kb5","Rd8","Kc5","Rc8+","Kb6","Rd8"],end:"½–½",text:["수마다 비기는 수가 하나씩밖에 없다. 순서대로 체크, 공격, 체크, 공격이다."],q:"체크와 공격을 반복하세요."},
+    {fen:"3r4/8/1K3k2/8/3P4/8/8/4R3 w - - 0 1",pre:"Re4",goal:"line",line:["Kf5","Re1","Rxd4"],end:"½–½",text:["백 룩이 폰을 지키러 왔다. 이때는 킹이 나선다."],q:"룩을 쫓아내세요."},
+    {fen:"3r4/5k2/8/8/2KP4/8/8/4R3 b - - 0 1",pre:["Rc8+","Kb5","Rd8","Kc5","Rc8+","Kb6","Rd8","Re4","Kf6","Kc7"],text:["그래서 킹 자리가 중요하다. f7에서 시작하면 똑같이 둬도 진다.","백 룩이 e4에 왔을 때 킹이 한 칸 멀어서 쫓아내지 못한다. **폰이 d4면 킹은 f5나 f6에 있어야 한다.**"]},
+    {fen:"3r4/5k2/8/8/3P4/2K5/8/4R3 b - - 0 1",goal:"line",line:["Kf6","Kc4","Rc8+"],end:"",text:["백 킹이 아직 3단이다. 지금은 체크보다 킹 자리가 먼저다."],q:"킹을 제자리에 두세요."},
+    {fen:"3r4/8/5k2/8/2KP4/8/8/3R4 b - - 0 1",goal:"line",line:["Ke7|Ke6"],end:"",text:["백 룩이 폰 뒤로 가서 지키면 e줄이 열린다.","이제 정면 수비가 끝나고, 킹이 폰 앞을 막으러 갈 수 있다."],q:"킹을 e줄로 보내세요."},
+    {fen:"3r4/8/5k2/2KP4/8/8/8/4R3 b - - 0 1",pre:["Rc8+","Kb6","Rd8","Kc6","Rc8+","Kb7"],text:["폰이 5단이면 진다. 룩과 폰 사이가 두 칸뿐이라 킹이 금방 룩에 닿는다.","**룩과 폰 사이에 세 칸은 있어야 한다.** 폰이 4단까지일 때 쓰는 수비다."]},
+    {fen:"8/2r5/4k3/8/1K6/2P5/8/3R4 b - - 0 1",goal:"hold",hold:8,text:["폰이 3단이면 훨씬 쉽다. 그래도 룩은 8단에 있는 게 좋다. 멀수록 체크하기 편하다."],q:"8수 버티세요."},
+    {fens:[
+      "3r4/8/8/5k2/2KP4/8/4R3/8 b - - 0 1",
+      "2r5/8/4k3/8/1KP5/8/8/3R4 b - - 0 1",
+      "3r4/8/8/2K2k2/3P4/8/8/4R3 b - - 0 1",
+      "8/3r4/5k2/8/3P4/2K5/8/4R3 b - - 0 1",
+      "2r5/8/8/4k3/2P5/1K1R4/8/8 b - - 0 1",
+      "8/3r4/5k2/8/2K5/3P4/8/4R3 b - - 0 1",
+      "8/2r5/8/4k3/1K6/2P5/8/3R4 b - - 0 1",
+      "r7/8/8/1K1k4/8/1PR5/8/8 b - - 0 1"
+    ],goal:"hold",hold:12,text:["이건 실전이다. 체크할 때인지, 폰을 공격할 때인지, 킹을 옮길 때인지 본다."],q:"12수 버티세요."}
+  ]
+};
+const VANCURA={
+  id:"vancura",
+  ko:"바쿠라",
+  pic:{fen:"R7/8/P2r4/8/8/8/8/8 w - - 0 1",at:"a8",ar:[["d6","a6"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"R7/6k1/P4r2/8/3K4/8/8/8 w - - 0 1",ar:[["f6","a6"]],text:["**a폰이나 h폰이 6단에 있을 때 비기는 자리다.**[1]","킹은 g7이나 h7, 룩은 6단에서 폰을 옆으로 공격한다."],tip:"체코의 스터디 작가 요세프 바쿠라(Vančura)의 이름이다. 스물세 살에 세상을 떠났고, 이 자리는 3년 뒤인 1924년 프라하의 신문에 실렸다."},
+    {fen:"R7/6k1/P4r2/8/3K4/8/8/8 w - - 0 1",pre:["Rb8","Rxa6"],text:["백 룩은 a줄을 못 떠난다. 떠나면 폰이 잡힌다.","폰이 자기 룩을 가두고 있으니, 백이 이기려면 킹이 와서 룩 대신 폰을 지켜야 한다."]},
+    {fen:"R7/6k1/P4r2/2K5/8/8/8/8 w - - 0 1",pre:"Kb5",goal:"line",line:["Rf5+","Kb6","Rf6+","Kb7","Rf7+"],end:"½–½",text:["킹이 폰을 지키러 왔다. 바로 그때 옆에서 체크한다.","룩이 f줄에 있어서 멀리서 계속 체크할 수 있다. 킹은 숨을 곳이 없다."],q:"옆에서 계속 체크하세요."},
+    {fen:"R7/6k1/P7/1K3r2/8/8/8/8 w - - 0 1",pre:"Kb4",goal:"line",line:["Rf6"],end:"",text:["킹이 폰에서 멀어지면 체크를 멈추고 6단으로 돌아간다. 다시 폰을 공격하면 백 룩이 또 묶인다."],q:"제자리로 돌아가세요."},
+    {fen:"R7/6k1/P4r2/3K4/8/8/8/8 w - - 0 1",pre:"a7",goal:"line",line:["Ra6","Kc5","Ra1|Ra2|Ra3","Kb6","Rb1+|Rb2+|Rb3+"],end:"½–½",text:["폰이 7단으로 가면 룩은 폰 뒤로 간다.","이제부터는 뒤에서 체크하기와 똑같다. 킹이 폰 옆에 오면 체크한다."],q:"폰 뒤로 가세요."},
+    {fen:"R7/5k2/P4r2/2K5/8/8/8/8 w - - 0 1",pre:["a7","Ra6","Rh8","Rxa7","Rh7+","Ke6","Rxa7"],text:["킹이 f7에 있으면 진다. 백 룩이 h8로 빠지고, 폰을 잡으면 h7 체크에 룩이 잡힌다.","g7이나 h7에 있으면 이 수가 안 통한다."]},
+    {fen:"R7/6k1/P7/8/8/5K2/8/r7 b - - 0 1",goal:"line",line:["Rf1+","Ke4","Rf6"],end:"",text:["룩은 보통 폰 뒤에 있다가 이 자리로 온다.","폰이 6단에 오면 백 킹이 멀리 있을 때 바로 옮긴다. 체크하면서 옮기면 한 수를 번다."],q:"체크하고 6단으로 가세요."},
+    {fen:"R7/6k1/P7/8/4K3/8/8/r7 b - - 0 1",pre:["Rf1","Ke5","Rb1","Rd8","Rb6","Rd6"],text:["백 킹이 여기까지 왔으면 이미 늦었다. 6단으로 가는 길을 킹이 막는다."]},
+    {fen:"7R/1k6/2r4P/8/4K3/8/8/8 b - - 0 1",goal:"hold",hold:8,text:["h폰도 똑같다. 킹은 b7이나 a7에 둔다."],q:"8수 버티세요."},
+    {fens:[
+      "R7/7k/P7/3K4/8/8/5r2/8 b - - 0 1",
+      "R7/6k1/P7/8/8/1K6/8/7r b - - 0 1",
+      "R7/7k/P7/4r3/3K4/8/8/8 b - - 0 1",
+      "R7/6k1/P7/1K6/4r3/8/8/8 b - - 0 1",
+      "R7/6k1/P7/4K3/8/8/6r1/8 b - - 0 1",
+      "R7/7k/P7/8/8/3K4/8/5r2 b - - 0 1",
+      "R7/6k1/P7/8/8/3r4/2K5/8 b - - 0 1"
+    ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -730,7 +821,7 @@ if(!C){
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
   const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
-  const rooks=[LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3];
+  const rooks=[LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
   const tactics=COURSES.filter(c=>![...mates,...basics,...rooks].includes(c));
   $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
