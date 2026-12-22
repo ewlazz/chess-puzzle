@@ -123,13 +123,15 @@ const MATE_SAFETY={
   id:"mate-safety",
   pic:{fen:"6k1/8/8/8/8/8/5PPP/3r2K1 w - - 0 1",at:"d4",ar:[["d1","g1"]]},
   ko:"한 수 메이트를 막는 법",
-  recap:"실전에서는 기물을 놓기 전에 한 번 더 물어보세요. ‘이 수를 두면 상대가 어디서 체크메이트하지?’",
   steps:[],
   qz:[
-    {fen:"3r2k1/p4ppp/Q7/8/8/8/5PPP/6K1 w - - 0 1",title:"킹의 도망갈 칸을 보세요",prompt:"a7 폰이 공짜처럼 보여요. 하지만 백 킹은 폰에 막혀 있고, 흑 룩은 d1에서 메이트할 수 있어요.",q:"메이트를 막는 수를 두세요.",ar:[["d8","d1"]],hl:["d1"],why:"이 수를 두면 흑의 뒷줄 메이트를 피할 수 있어요.",feedback:{h3:"h2가 비어서 킹이 뒷줄을 벗어날 수 있어요.",Qc8:"퀸이 d8 룩을 흑 킹 앞에 묶어서 룩이 d1으로 갈 수 없어요."}},
-    {fen:"4k3/pp3ppp/8/2b5/7q/2N5/PPPPPPPP/3QKB1R w - - 0 1",title:"체크할 기물을 모두 보세요",prompt:"흑 퀸과 비숍이 같은 칸을 노려요. 내 수를 두고 두 기물 모두의 체크를 다시 확인해요.",q:"상대의 모든 한 수 메이트를 막으세요.",why:"퀸과 비숍, 어느 쪽으로 체크해도 메이트가 없어요.",feedback:{g3:"g3 폰이 퀸의 대각선을 막고 퀸을 공격해요.",Ne4:"나이트가 f2를 지켜 체크한 기물을 잡을 수 있어요."}},
-    {fen:"1r4k1/5ppp/7Q/8/8/8/1B3PPP/6K1 b - - 0 1",title:"체크하는 기물을 잡아도 돼요",prompt:"백 퀸과 비숍이 함께 노리는 칸을 보세요. 둘 중 하나를 잡으면 어떻게 될까요?",q:"메이트를 막는 수를 두세요.",why:"백이 다음 수에 퀸으로 체크메이트할 수 없어요.",feedback:{gxh6:"g7 폰으로 퀸을 잡으면 메이트 위협이 사라져요.",Rxb2:"비숍을 잡아 g7의 백 퀸을 지켜 줄 기물을 없앴어요."}},
-    {fen:"6k1/1b3ppp/8/8/8/7q/5PPP/3QR1K1 w - - 0 1",title:"내가 먼저 끝낼 수 있나요?",prompt:"흑은 g2를 노려요. 백이 지금 체크메이트할 수 있다면 상대에게 차례를 주지 않고 끝낼 수 있어요.",q:"내 킹을 지키거나 먼저 메이트하세요.",why:"흑의 g2 메이트를 막았어요. 이 자리에서는 Qd8#이나 Re8#도 가능해요."}
+    {fen:"3r2k1/p4ppp/Q7/8/8/8/5PPP/6K1 w - - 0 1",pre:["Qxa7","Rd1#"],ar:[["d1","g1"]],text:["공짜 폰을 잡았더니 메이트다.","두기 전에 한 번 더 본다. **이 수를 두면 상대가 어디서 메이트할까?**"]},
+    {fen:"3r2k1/p4ppp/Q7/8/8/8/5PPP/6K1 w - - 0 1",ar:[["d8","d1"]],goal:"line",guard:1,line:["h3|g3|g4|h4|f3|f4|Kf1|Qf1|Qe2|Qa4|Qa1"],text:["킹이 나갈 칸을 만들거나, 메이트당할 칸을 지키면 된다."],q:"메이트를 막으세요."},
+    {fen:"4k3/pp3ppp/8/2b5/7q/2N5/PPPPPPPP/3QKB1R w - - 0 1",ar:[["h4","f2"],["c5","f2"]],goal:"line",guard:1,line:["g3|e3|Ne4|d4|Qb1|Qc1|Qa1"],text:["길을 막아도 된다. 두 기물이 같이 노리면 하나만 막아도 메이트가 안 된다."],q:"메이트를 막으세요."},
+    {fen:"1r4k1/5ppp/7Q/8/8/8/1B3PPP/6K1 b - - 0 1",ar:[["h6","g7"],["b2","g7"]],goal:"line",guard:1,line:["gxh6"],end:"−+",text:["제일 간단한 방법은 노리는 기물을 잡는 것이다."],q:"메이트를 막으세요."},
+    {fen:"6k1/1b3ppp/8/8/8/7q/5PPP/3QR1K1 w - - 0 1",ar:[["h3","g2"],["b7","g2"]],goal:"mate",text:["막기 전에 내가 먼저 끝낼 수 있는지도 본다."],q:"먼저 메이트하세요."},
+    {fen:"r4rk1/5pp1/2pq1n1B/pp1pp3/8/PB4QP/1PP2PP1/R3R1K1 b - - 0 21",goal:"line",guard:1,line:["Nh5"],hit:[["h5","g3"],["d6","h6"]],end:"",text:["막으면서 상대 기물을 공격하면 더 좋다."],q:"메이트를 막으세요."},
+    {fen:"r3r2k/1p2b3/pP2R2p/n1PpP3/3P1P1P/B1N5/8/4K1R1 b - - 2 43",goal:"line",guard:1,line:["Bxh4+","Ke2","Rxe6"],hit:[["h4","e1"],["e8","e6"]],end:"",text:["체크부터 하면 상대는 메이트할 틈이 없다."],q:"메이트를 막으세요."}
   ]
 };
 const QUEEN_MATE={
@@ -150,7 +152,8 @@ const QUEEN_MATE={
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순(내 수는 "|"로 여러 개), sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
    text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸,
-   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가 */
+   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가,
+   guard: 메이트를 막는 문제. 틀리면 메이트를 화살표로 보여 준다 */
 const STALEMATE={
   id:"stalemate",
   ko:"스테일메이트",
@@ -572,7 +575,7 @@ const LUFT={
     {fen:"4r1k1/5ppp/3b4/N7/8/1R6/5PPP/6K1 w - - 0 1",pre:["h3","Re1#"],ar:[["d6","h2"]],text:["아무 폰이나 민다고 되는 건 아니다.","비숍이 h2를 보고 있으면 h3는 소용없다."]},
     {fen:"4r1k1/5ppp/3b4/N7/8/1R6/5PPP/6K1 w - - 0 1",goal:"line",line:["g3|g4"],end:"",text:["비숍이 못 보는 색 칸을 열어야 한다."],q:"숨구멍을 만드세요."},
     {fen:"r5k1/5pp1/2Q4p/3R4/3Pp1q1/8/1P3PPP/r1R3K1 w - - 1 27",goal:"line",line:["h3"],hit:[["h3","g4"]],end:"",text:["상대 기물을 공격하면서 만들면 한 수를 번다."],q:"퀸을 공격하면서 숨구멍을 만드세요."},
-    {fen:"5r1k/pp4pp/2p1Q3/8/1P3q2/P1N1R3/6PP/6K1 w - - 3 29",goal:"line",line:["h3|h4|Rf3"],q:"메이트를 막으세요."},
+    {fen:"5r1k/pp4pp/2p1Q3/8/1P3q2/P1N1R3/6PP/6K1 w - - 3 29",goal:"line",guard:1,line:["h3|h4|Rf3"],q:"메이트를 막으세요."},
     {fen:"1rr4k/6pp/5p2/q6P/4Q3/1pp5/3B1PP1/2R1R1K1 b - - 1 39",goal:"line",line:["h6"],end:"",text:["비숍이 공짜로 보이지만 잡으면 뒷줄이 뚫린다."],q:"숨구멍을 만드세요."},
     {fen:"1k1r4/1pp5/p1p5/5QR1/8/4r3/PPP1qP2/2K3R1 w - - 1 26",goal:"line",line:["b3"],end:"",text:["퀸사이드도 똑같다. 여기서는 룩을 잡으면 메이트당한다."],q:"숨구멍을 만드세요."}
   ]
@@ -590,9 +593,9 @@ const SCHOLAR={
     {fen:"r1bqkbnr/pppp1ppp/2n5/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR w KQkq - 2 3",pre:"Bc4",ar:[["h5","f7"],["c4","f7"]],goal:"line",line:["g6"],end:"",text:["Nf6도 퀸을 공격하지만 f7을 못 막는다."],q:"퀸을 쫓으면서 메이트를 막으세요."},
     {fen:"r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",pre:"Qf3",ar:[["f3","f7"],["c4","f7"]],goal:"line",line:["Nf6"],end:"",text:["퀸이 물러나면서 한 번 더 노린다."],q:"나이트로 길을 막으세요."},
     {fen:"r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",pre:"Qb3",goal:"line",line:["Nd4","Bxf7+","Ke7","Qc4","b5|c6"],hit:[["d4","b3"]],end:"−+",text:["또 f7이다. 이번에는 f7을 내주고 퀸을 공격한다.","퀸 혼자 너무 일찍 나오면 계속 쫓겨 다닌다."],q:"퀸을 공격하세요."},
-    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3",pre:"Qh5",ar:[["h5","e5"],["h5","f7"]],goal:"line",line:["Qe7|Qf6"],end:"",text:["나이트 대신 비숍을 먼저 꺼냈으면 g6를 둘 수 없다. e5 폰이 잡힌다."],q:"f7과 e5를 한꺼번에 지키세요."},
-    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/4P3/2NP4/PPP2PPP/R1BQKBNR b KQkq - 0 3",pre:"Qf6",ar:[["f6","f2"],["c5","f2"]],goal:"line",line:["Nf3|f4|Qf3|Be3|Qd2|Nh3|Qe2|f3|d4"],end:"",text:["백도 똑같이 당한다. 백은 f2가 약하다."],q:"메이트를 막으세요."},
-    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/4P3/2NP4/PPP2PPP/R1BQKBNR b KQkq - 0 3",pre:"Qh4",ar:[["h4","f2"],["c5","f2"]],goal:"line",line:["g3|Qd2|Qf3|Qe2|Nh3|Be3|d4"],end:"",text:["퀸이 h4에 있으면 Nf3로는 못 막는다."],q:"메이트를 막으세요."}
+    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3",pre:"Qh5",ar:[["h5","e5"],["h5","f7"]],goal:"line",guard:1,line:["Qe7|Qf6"],end:"",text:["나이트 대신 비숍을 먼저 꺼냈으면 g6를 둘 수 없다. e5 폰이 잡힌다."],q:"f7과 e5를 한꺼번에 지키세요."},
+    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/4P3/2NP4/PPP2PPP/R1BQKBNR b KQkq - 0 3",pre:"Qf6",ar:[["f6","f2"],["c5","f2"]],goal:"line",guard:1,line:["Nf3|f4|Qf3|Be3|Qd2|Nh3|Qe2|f3|d4"],end:"",text:["백도 똑같이 당한다. 백은 f2가 약하다."],q:"메이트를 막으세요."},
+    {fen:"rnbqk1nr/pppp1ppp/8/2b1p3/4P3/2NP4/PPP2PPP/R1BQKBNR b KQkq - 0 3",pre:"Qh4",ar:[["h4","f2"],["c5","f2"]],goal:"line",guard:1,line:["g3|Qd2|Qf3|Qe2|Nh3|Be3|d4"],end:"",text:["퀸이 h4에 있으면 Nf3로는 못 막는다."],q:"메이트를 막으세요."}
   ]
 };
 const FORTRESS={
@@ -1118,7 +1121,7 @@ if(!C){
 document.body.classList.add("m-learn");
 if(course)document.body.classList.add("m-course");
 const queenCourse=course===QUEEN_MATE;
-const bookCourse=!!course&&course!==MATE_SAFETY,bookSolved=new Set();
+const bookCourse=!!course,bookSolved=new Set();
 if(bookCourse)document.body.classList.add("m-book");
 /* 마지막 장이 매번 새 배치인 레슨 */
 const playCourse=bookCourse&&!C.qz.at(-1).fen;
@@ -1580,7 +1583,9 @@ function judgeBook(m,previous){
     $("#bookRetry").onclick=()=>bookPage(S.qi,bookFen);
     return;
   }
-  restore(m,previous,"");
+  /* 막기 문제: 메이트당하는 수면 그 메이트를 보여 준다 */
+  const mate=q.guard&&g.moves({verbose:true}).find(x=>x.san.endsWith("#"));
+  restore(m,previous,mate?`메이트당하는 수다. ${mate.san}`:q.guard?"지는 수다.":"",mate);
 }
 /* 상대 수: 스톡피시 */
 let engine=null;
