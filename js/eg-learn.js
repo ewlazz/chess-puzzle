@@ -246,7 +246,7 @@ const EN_PASSANT={
   ko:"앙파상",
   steps:[],
   qz:[
-    {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",text:["앙파상은 상대방의 폰이 첫 이동으로 2칸을 전진했는데 그 바로 옆 칸에 자신의 폰이 있을 경우에 사용할 수 있다.","바로 다음 수에만 가능하다."]},
+    {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",ar:[["e5","d6"]],text:["앙파상은 상대방의 폰이 첫 이동으로 2칸을 전진했는데 그 바로 옆 칸에 자신의 폰이 있을 경우에 사용할 수 있다.","바로 다음 수에만 가능하다."]},
     {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",ar:[["e5","d6"]],goal:"ep",text:["상대 폰을 잡을 수 있는데 이는 선택수[!]이며 폰을 잡은 대각선 방향으로 이동하고, 턴이 끝난다."],tip:"체스밈으로 앙파상은 강제라는 밈이 있다. 운영자도 동의한다!"},
     {fen:"rnbqkbnr/ppp1pppp/8/8/3p4/P4N2/1PPPPPPP/RNBQKB1R w KQkq - 0 3",pre:"e4",goal:"ep",q:"앙파상하세요."},
     {fen:"r1bq1r2/pp2n1p1/4N2k/3pPp1P/1b1n2Q1/2N5/PP3PP1/R1B1K2R b KQ - 0 14",pre:"g5",goal:"ep",q:"앙파상하세요."}
@@ -279,7 +279,11 @@ const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/stand
 const bEl=$("#lb8"),mk=$("#lmarks");
 let soundOn=true;try{soundOn=localStorage.getItem("hansu-sound")!=="off"}catch(e){}
 const audio={},play=k=>{if(!soundOn)return;try{const a=audio[k]||(audio[k]=new Audio("sounds/"+k+".mp3"));a.currentTime=0;a.play().catch(()=>{})}catch(e){}};
-const snd=(g,m)=>g.in_check()?"move-check":m.flags.includes("p")?"promote":m.captured?"capture":"move-self";
+const snd=(g,m)=>g.in_check()?"move-check":m.flags.includes("p")?"promote":/[kq]/.test(m.flags)?"castle":m.captured?"capture":m.color!==S.me?"move-opponent":"move-self";
+/* 오른쪽 버튼 화살표·칸 표시 색 (다른 보드와 같음) */
+const COLS={n:["#5C54D6","#6A80B4"],s:["#505A82","#505A82"],c:["#242942","#5C54D6"],a:["#6A80B4","#6A80B4"]};
+const modK=e=>e.shiftKey?"s":(e.ctrlKey||e.metaKey)?"c":e.altKey?"a":"n";
+const pinned=(g,from,to)=>{try{return g.moves({square:from,verbose:true,legal:false}).some(m=>m.to===to)}catch(e){return false}};
 const tbc=new Map();
 async function tb(fen){const k=fen.split(" ").slice(0,4).join(" ");if(tbc.has(k))return tbc.get(k);
   for(let t=0;t<3;t++){const r=await fetch(TB+encodeURIComponent(k+" 0 1")).catch(()=>null);
@@ -301,7 +305,7 @@ for(const s of C.steps){
   ST.push({fen,last,s,moves,color:lessonColor});
 }
 const S={ph:"see",i:0,qi:0,g:null,orient:"w",sel:null,last:null,ar:[],hl:[],busy:false,done:false,me:"w",lp:0,pm:null,bad:null,turn:0,timer:0};
-const marks=new Map(),circles=new Set();
+const marks=new Map(),circles=new Map();
 const courseMistakes=new Set();
 let courseReview=false;
 let drag=null,rdrag=null,floatEl=null,hov=null;
@@ -384,8 +388,15 @@ function sqAt(x,y){const b=bEl.getBoundingClientRect(),c=Math.floor((x-b.left)/b
 const live=()=>!S.busy&&!S.done&&S.g.turn()===S.me;
 const waiting=()=>S.busy==="reply";
 const targets=s=>waiting()?order().filter(to=>premoveShape(S.g.get(s),s,to)):S.g.moves({square:s,verbose:true}).map(m=>m.to);
-function arrowSvg(from,to,col){const d=s=>{const f=fi(s),r=+s[1];return S.orient==="w"?[f,8-r]:[7-f,r-1]};const [c1,r1]=d(from),[c2,r2]=d(to),x1=c1+.5,y1=r1+.5,x2=c2+.5,y2=r2+.5,l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l,bx=x2-ux*.46,by=y2-uy*.46,W=.3;
-  return `<g opacity=".85"><line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width=".2"/><polygon points="${x2},${y2} ${bx-uy*W},${by+ux*W} ${bx+uy*W},${by-ux*W}" fill="${col}"/></g>`}
+const boardXY=s=>S.orient==="w"?[fi(s)+.5,8.5-s[1]]:[7.5-fi(s),s[1]-.5];
+/* 다른 보드와 같은 화살표. gap: 칸 가운데에서 덜 가는 거리 */
+function arrowSvg(from,to,color,{op=.8,gap=0}={}){
+  const [x1,y1]=boardXY(from),[x2,y2]=boardXY(to),dc=Math.abs(x2-x1),dr=Math.abs(y2-y1),pts=[[x1,y1]];
+  if(dc===1&&dr===2)pts.push([x1,y2]);else if(dc===2&&dr===1)pts.push([x2,y1]);
+  const [px,py]=pts[pts.length-1],len=Math.hypot(x2-px,y2-py),ux=(x2-px)/len,uy=(y2-py)/len;
+  const H=.44,W=.29,tx=x2-ux*gap,ty=y2-uy*gap,bx=tx-ux*H,by=ty-uy*H,j=p=>p.map(v=>+v.toFixed(3)).join(",");
+  return `<g opacity="${op}"><polyline points="${pts.concat([[bx+ux*.02,by+uy*.02]]).map(j).join(" ")}" fill="none" stroke="${color}" stroke-width=".2"/><polygon points="${[[tx,ty],[bx-uy*W,by+ux*W],[bx+uy*W,by-ux*W]].map(j).join(" ")}" fill="${color}"/></g>`;
+}
 function render(an,back=false){const g=S.g,dots=S.sel&&(live()||waiting())?targets(S.sel):[];let chk=null;
   if(g.in_check())for(const s of order()){const p=g.get(s);if(p&&p.type==="k"&&p.color===g.turn())chk=s}
   bEl.innerHTML=order().map((s,n)=>{const p=premovePieceAt(g,S.pm,s),r=Math.floor(n/8),c=n%8,dark=(fi(s)+ +s[1])%2===1;
@@ -393,10 +404,10 @@ function render(an,back=false){const g=S.g,dots=S.sel&&(live()||waiting())?targe
     const cls=["s8",dark?"d":"l",S.last&&(S.last.from===s||S.last.to===s)?"lm":"",!queenCourse&&S.hl.includes(s)?"hl":"",S.pm&&(S.pm.from===s||S.pm.to===s)?"pre":"",S.bad===s?"lbad":"",S.sel===s?"sel":"",chk===s?"chk":"",p&&(live()||waiting())&&p.color===S.me?"own":""].join(" ");
     const co=(c===0?`<span class="co r">${s[1]}</span>`:"")+(r===7?`<span class="co f">${s[0]}</span>`:"");
     const dot=dots.includes(s)?(p?'<b class="cp8"></b>':'<b class="dt8"></b>'):"";
-    const mark=circles.has(s)?'<span class="mk" style="background:#6A80B4"></span>':"";
+    const mark=circles.has(s)?'<span class="mk" style="background:'+circles.get(s)+'"></span>':"";
     const guide=(cage?'<span class="qcage"></span>':"")+(from||to?`<span class="qhint ${from?"from":"to"}"></span>`:"");
     return `<div class="${cls}" data-sq="${s}">${mark}${guide}${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
-  mk.innerHTML=S.ar.map(([a,b])=>arrowSvg(a,b,"#5C54D6")).join("")+(bookCourse&&S.g.in_stalemate()?bookDraw():"")+(queenCourse&&queen.hint?`<g class="recommendation">${arrowSvg(queen.hint.from,queen.hint.to,"#00756D")}</g>`:"")+Array.from(marks.values(),([a,b])=>`<g class="user-arrow">${arrowSvg(a,b,"#242942")}</g>`).join("");
+  mk.innerHTML=S.ar.map(([a,b])=>arrowSvg(a,b,"#5C54D6")).join("")+(bookCourse&&S.g.in_stalemate()?bookDraw():"")+(queenCourse&&queen.hint?`<g class="recommendation">${arrowSvg(queen.hint.from,queen.hint.to,"#00756D")}</g>`:"")+Array.from(marks.values(),([a,b,color])=>`<g class="user-arrow">${arrowSvg(a,b,color)}</g>`).join("");
   if(queenCourse){
     const hint=$("#queenHint");
     hint.disabled=!live();
@@ -488,14 +499,13 @@ function restore(m,previous,text,hint,sound=true){
     render(m,true);
   },330);
 }
-const boardXY=s=>S.orient==="w"?[fi(s)+.5,8.5-s[1]]:[7.5-fi(s),s[1]-.5];
 /* 스테일메이트 자리: 퇴로 표시와 두 킹의 ½ */
 function bookDraw(){
   const half=order().filter(s=>S.g.get(s)?.type==="k").map(s=>{
     const [x,y]=boardXY(s),w=.46;
     return `<image class="half" href="icons/draw_${S.g.get(s).color==="w"?"white":"black"}.png" x="${x>7?x-.6:x+.2}" y="${Math.max(y-.62,0)}" width="${w}" height="${w}"/>`;
   }).join("");
-  return (C.qz[S.qi].plain?"":staleMarks(S.g,boardXY))+half;
+  return (C.qz[S.qi].plain?"":staleMarks(S.g,boardXY,arrowSvg))+half;
 }
 function bookPage(qi){
   resetBoard();counting=false;S.ph="quiz";S.qi=qi;
@@ -536,7 +546,6 @@ function bookEnd(){
   document.body.classList.add("book-end");
   const from=S.last?.to||"d4";
   order().forEach(s=>sqEl(s).style.setProperty("--d",Math.hypot(fi(s)-fi(from),s[1]-from[1]).toFixed(2)));
-  play("achievement");
   $("#lStep").hidden=$("#courseProgress").hidden=$("#lQ").hidden=true;
   $("#lText").hidden=false;$("#lText").textContent="개념을 모두 알아봤어요.";
   $("#lNext").disabled=true;
@@ -552,6 +561,7 @@ function bookMoves(result=""){
 }
 function bookDone(result){
   S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);
+  if(S.g.game_over())play("game-end");
   msg(bookMoves(result),"good");$("#lNext").disabled=false;render();
   bookCount(3);
 }
@@ -750,7 +760,7 @@ function tryMove(from,to,an,beep=true){
   const legal=S.g.moves({square:from,verbose:true}).filter(m=>m.to===to);
   const choice=legal.find(m=>m.san===expected)||legal.find(m=>!m.promotion||m.promotion==="q");
   S.sel=null;
-  if(!choice){if(beep){play("incorrect");if(course&&!queenCourse&&!bookCourse&&!courseReview)courseMistakes.add(S.qi)}render();return false}
+  if(!choice){if(beep){if(pinned(S.g,from,to))play("illegal");if(course&&!queenCourse&&!bookCourse&&!courseReview)courseMistakes.add(S.qi)}render();return false}
   const m=S.g.move(choice);S.last=m;S.ar=[];
   if(queenCourse){queen.hint=null;if(S.qi!==0)queen.show=false}
   if(S.ph==="see"&&expected&&m.san!==expected){restore(m,previous,"아니에요. 예시 수를 다시 두세요.",new Chess(before).move(expected));return true}
@@ -781,7 +791,7 @@ bEl.addEventListener("pointerdown",e=>{
   e.preventDefault();
   try{bEl.setPointerCapture(e.pointerId)}catch(_){}
   if(e.button===2||(e.ctrlKey&&/Mac/i.test(navigator.platform))){
-    S.pm=S.sel=null;rdrag={from:s,id:e.pointerId};render();return;
+    S.pm=S.sel=null;rdrag={from:s,id:e.pointerId,k:modK(e)};render();return;
   }
   marks.clear();circles.clear();
   if(!live()&&!waiting()){render();return}
@@ -800,9 +810,9 @@ addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;floatE
 addEventListener("pointerup",e=>{
   const to=sqAt(e.clientX,e.clientY);
   if(rdrag?.id===e.pointerId){
-    const {from}=rdrag;rdrag=null;
-    if(to===from){if(circles.has(to))circles.delete(to);else circles.add(to)}
-    else if(to){const key=from+to;if(marks.has(key))marks.delete(key);else marks.set(key,[from,to])}
+    const {from,k}=rdrag,[arrow,circle]=COLS[k];rdrag=null;
+    if(to===from){if(circles.get(to)===circle)circles.delete(to);else circles.set(to,circle)}
+    else if(to){const key=from+to;if(marks.get(key)?.[2]===arrow)marks.delete(key);else marks.set(key,[from,to,arrow])}
     render();return;
   }
   if(drag?.id!==e.pointerId)return;

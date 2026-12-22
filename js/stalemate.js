@@ -1,7 +1,7 @@
-/* 스테일메이트 표시: 킹이 못 가는 빈 칸은 X, 그 칸을 공격하는 기물은 화살표, 킹 앞에 묶인 기물은 점선.
-   g: chess.js 게임, xy: 칸 이름 → 보드 그림의 가운데 좌표(한 칸 = 1) */
-window.staleMarks=(g,xy)=>{
-  const RED="#C4302B",PIN="#242942",F="abcdefgh",me=g.turn(),men=[];let king;
+/* 스테일메이트 표시: 킹이 못 가는 빈 칸은 X, 그 칸을 공격하는 기물은 보라 화살표, 킹 앞에 묶인 기물은 남색 화살표.
+   g: chess.js 게임, xy: 칸 이름 → 보드 그림의 가운데 좌표(한 칸 = 1), arrow: 보드의 화살표 그리기 */
+window.staleMarks=(g,xy,arrow)=>{
+  const RED="#C4302B",F="abcdefgh",me=g.turn(),men=[];let king;
   g.board().forEach((row,r)=>row.forEach((p,f)=>{if(p){const m={...p,f,r:8-r};if(p.color!==me)men.push(m);else if(p.type==="k")king=m}}));
   const name=(f,r)=>f>=0&&f<8&&r>0&&r<9?F[f]+r:null;
   /* p에서 (f,r)까지 가는 길에 있는 기물들. 갈 수 없는 모양이면 null */
@@ -29,13 +29,8 @@ window.staleMarks=(g,xy)=>{
     const x=a.f-a.p.f,y=a.r-a.p.r,u=b.f-b.p.f,v=b.r-b.p.r;
     return b.p===a.p&&b!==a&&x*v===y*u&&x*u+y*v>0&&Math.hypot(u,v)>Math.hypot(x,y)}));
   const pins=men.filter(p=>{const on=path(p,king.f,king.r);return on?.length===1&&on[0].color===me});
-  function arrow(a,b,color,dash=""){
-    const [x1,y1]=xy(a),[x2,y2]=xy(b),l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l,W=.17,H=.28,GAP=.3;
-    const ex=x2-ux*GAP,ey=y2-uy*GAP,bx=ex-ux*H,by=ey-uy*H;
-    return `<g opacity=".9"><line x1="${x1+ux*GAP}" y1="${y1+uy*GAP}" x2="${bx}" y2="${by}" stroke="${color}" stroke-width=".12"${dash?` stroke-dasharray="${dash}"`:""}/><polygon points="${ex},${ey} ${bx-uy*W},${by+ux*W} ${bx+uy*W},${by-ux*W}" fill="${color}"/></g>`;
-  }
   return no.map(s=>{const [x,y]=xy(s);return `<rect x="${x-.5}" y="${y-.5}" width="1" height="1" fill="${RED}" opacity=".22"/>`}).join("")
-    +pins.map(p=>arrow(name(p.f,p.r),name(king.f,king.r),PIN,".16 .1")).join("")
-    +far.map(a=>arrow(name(a.p.f,a.p.r),a.s,RED)).join("")
+    +pins.map(p=>arrow(name(p.f,p.r),name(king.f,king.r),"#242942",{op:.5})).join("")
+    +far.map(a=>arrow(name(a.p.f,a.p.r),a.s,"#5C54D6",{gap:.2})).join("")
     +no.map(s=>{const [x,y]=xy(s),r=.17;return `<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" stroke="${RED}" stroke-width=".11" stroke-linecap="round"/>`}).join("");
 };
