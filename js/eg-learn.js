@@ -641,12 +641,12 @@ const LUCENA={
 };
 const PHILIDOR={
   id:"philidor",
-  ko:"필리도르",
+  ko:"필리도어 (1) 비기는 자리",
   pic:{fen:"4k3/8/7r/3KP3/8/8/8/8 b - - 0 1",at:"e8",ar:[["h6","e6"]]},
   view:"b",
   steps:[],
   qz:[
-    {fen:"4k3/R7/7r/3KP3/8/8/8/8 w - - 0 1",cage:["a6","b6","c6","d6","e6","f6","g6","h6"],text:["**룩과 폰 대 룩에서 비기는 자리다.**[1]","킹은 폰이 승진할 칸에 서 있고, 룩은 6단을 지킨다.","폰이 하나 모자라도 이 자리만 만들면 비긴다."],tip:"1777년에 필리도르가 분석한 자리다. “폰은 체스의 영혼이다”라고 한 그 사람이 맞다."},
+    {fen:"4k3/R7/7r/3KP3/8/8/8/8 w - - 0 1",cage:["a6","b6","c6","d6","e6","f6","g6","h6"],text:["**룩과 폰 대 룩에서 비기는 자리다.**[1]","킹은 폰이 승진할 칸에 서 있고, 룩은 6단을 지킨다.","폰이 하나 모자라도 이 자리만 만들면 비긴다."],tip:"1777년에 필리도어가 분석한 자리다. “폰은 체스의 영혼이다”라고 한 그 사람이 맞다."},
     {fen:"4k3/R7/4K3/4P3/8/8/8/7r w - - 0 1",pre:"Ra8#",text:["왜 6단일까? 백 킹이 6단에 올라오면 뒷줄 메이트가 생기기 때문이다."]},
     {fen:"4k3/R7/8/3KP3/8/8/8/7r b - - 0 1",goal:"line",line:["Rh6"],end:"",text:["그래서 룩부터 6단에 둔다. 이러면 킹이 못 올라온다."],q:"6단을 지키세요."},
     {fen:"4k3/R7/7r/3KP3/8/8/8/8 b - - 0 1",goal:"line",line:["Rg6|Rb6","Kd4","Rh6|Rg6|Rb6|Rc6"],cage:["a6","b6","c6","d6","e6","f6","g6","h6"],end:"",text:["그다음에는 6단에서 왔다 갔다 하면서 기다리면 된다.","룩이 6단에 있는 한 백 킹은 못 올라온다."],q:"6단에서 두 번 기다리세요."},
@@ -666,7 +666,55 @@ const PHILIDOR={
     ],goal:"hold",hold:12,text:["이건 실전이다. 룩이 6단에 갈 수 있는지부터 본다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR];
+const PHILIDOR_2={
+  id:"philidor-2",
+  ko:"필리도어 (2) 가는 방법",
+  pic:{fen:"8/5k1r/8/3KP3/8/8/R7/8 b - - 0 1",at:"e8",ar:[["f7","e8"],["h7","h6"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"8/5k2/8/3KP3/8/8/R7/7r b - - 0 1",ar:[["f7","e8"],["h1","h6"]],text:["필리도어로 가려면 두 가지가 필요하다.","**킹은 폰이 승진할 칸으로, 룩은 6단으로.**"]},
+    {fen:"7k/8/8/3KP3/8/8/7r/6R1 b - - 0 1",cage:["g1","g2","g3","g4","g5","g6","g7","g8"],text:["킹이 룩에 막혀서 폰 앞으로 못 가면 진다.","이때는 백이 폰을 밀어서 루세나를 만든다."]},
+    {fen:"2k5/5R2/1r6/3KP3/8/8/8/8 b - - 0 1",goal:"line",line:["Kd8","Rh7","Ke8"],end:"",text:["룩은 이미 6단에 있다. 남은 건 킹이다.","여기서 비기는 수는 하나뿐이다."],q:"킹을 폰 앞으로 보내세요."},
+    {fen:"4k3/R7/8/8/3KP3/8/8/7r b - - 0 1",goal:"line",line:["Rh6","e5","Rg6|Rb6|Rc6"],end:"",text:["폰이 아직 4단이면 여유가 있다. 룩을 6단에 미리 갖다 둔다.","폰이 5단에 오면 그대로 필리도어다."],q:"룩을 6단으로 보내세요."},
+    {fen:"4k3/R7/8/8/3KP3/8/8/4r3 b - - 0 1",goal:"line",line:["Rh1|Rg1|Rb1","Kd5","Rh6|Rg6|Rb6"],end:"",text:["룩이 폰 뒤에 있으면 바로 6단에 갈 수 없다. 옆으로 비켰다가 올라간다."],q:"두 수 만에 6단으로 가세요."},
+    {fen:"r3k3/8/4K3/4P3/8/8/8/7R w - - 0 1",pre:"Rh7",goal:"line",line:["Ra6+","Kd5","Rb6|Rg6"],end:"",text:["백 킹이 먼저 6단에 올라왔다. 다음 수는 h8 메이트다.","이럴 때는 6단에서 체크해서 킹을 쫓아낸다. 룩은 이미 6단에 와 있다."],q:"킹을 쫓아내세요."},
+    {fens:[
+      "2k5/5R2/1r6/3KP3/8/8/8/8 b - - 0 1",
+      "8/5k2/8/3KP3/8/8/R7/7r b - - 0 1",
+      "r3k3/7R/4K3/4P3/8/8/8/8 b - - 0 1",
+      "8/8/4k3/8/3KP3/8/R7/7r b - - 0 1",
+      "2k5/R7/8/3PK3/8/8/8/1r6 b - - 0 1",
+      "4k3/R7/8/8/2KP4/8/8/3r4 b - - 0 1"
+    ],goal:"hold",hold:12,text:["이건 실전이다. 킹과 룩 중에 뭐가 더 급한지부터 본다."],q:"12수 버티세요."}
+  ]
+};
+const PHILIDOR_3={
+  id:"philidor-3",
+  ko:"필리도어 (3) 유지하는 방법",
+  pic:{fen:"4k3/8/1r1R4/3KP3/8/8/8/8 b - - 0 1",at:"b6",ar:[["d6","b6"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"4k3/7R/1r6/3KP3/8/8/8/8 w - - 0 1",cage:["a6","b6","c6","d6","e6","f6","g6","h6"],text:["**폰이 5단에 있으면 룩은 6단, 폰이 6단에 오면 룩은 맨 뒤.**","지키는 방법은 이게 전부다. 이제 백이 이걸 깨려고 한다."]},
+    {fen:"4k3/7R/1r6/3KP3/8/8/8/8 w - - 0 1",pre:"Kc5",goal:"line",line:["Ra6|Rg6|Re6"],end:"",text:["킹이 룩을 공격해도 6단은 떠나지 않는다.","h6은 백 룩이 지키고 있다."],q:"6단에서 피하세요."},
+    {fen:"4k3/3R4/1r6/3KP3/8/8/8/8 w - - 0 1",pre:["Rd6","Rxd6+","Kxd6","Kd8","e6","Ke8","e7","Kf7","Kd7"],text:["백이 룩을 바꾸자고 할 때 바꿔주면 진다.","룩이 없으면 킹 혼자서는 폰을 못 막는다."]},
+    {fen:"4k3/3R4/1r6/3KP3/8/8/8/8 w - - 0 1",pre:"Rd6",goal:"line",line:["Rb1|Rb2|Rb3|Rb4|Rb5+|Rb7|Rb8"],end:"",text:["룩을 바꾸지 말고 피한다. b줄이면 어디로 피해도 비긴다."],q:"룩을 바꾸지 마세요."},
+    {fen:"4k3/R7/7r/3KP3/8/8/8/8 b - - 0 1",pre:["Rh1","Kd6"],text:["폰이 아직 5단인데 룩이 먼저 내려가면 백 킹이 6단에 올라온다."]},
+    {fen:"4k3/R7/8/3KP3/8/8/8/7r w - - 0 1",pre:"Kd6",goal:"line",line:["Re1"],end:"",text:["그래도 아직 안 졌다. 폰 뒤로 가서 폰을 공격하면 비긴다.","비기는 수는 이것 하나뿐이다."],q:"폰 뒤로 가세요."},
+    {fen:"4k3/R7/4P2r/3K4/8/8/8/8 b - - 0 1",pre:["Rh5+","Kd6","Rh1","Ra8#"],text:["폰이 6단에 왔을 때 급하게 옆에서 체크해도 진다.","킹이 폰 옆으로 올라오고, 룩은 내려갈 시간이 없다. **내려가는 게 먼저, 체크는 그다음이다.**"]},
+    {fen:"4k3/R7/4P2r/5K2/8/8/8/8 b - - 0 1",goal:"line",line:["Rh1|Rh2","Kf6","Rf1+|Rf2+","Ke5","Re1+|Re2+"],end:"½–½",text:["킹이 반대쪽으로 와도 똑같다. 내려간 다음, 킹이 있는 줄에서 체크한다."],q:"맨 뒤로 내려가서 체크하세요."},
+    {fens:[
+      "4k3/7R/1r6/2K1P3/8/8/8/8 b - - 0 1",
+      "4k3/8/1r1R4/3KP3/8/8/8/8 b - - 0 1",
+      "4k3/R7/3K4/4P3/8/8/8/7r b - - 0 1",
+      "4k3/R7/4P2r/5K2/8/8/8/8 b - - 0 1",
+      "3k4/7R/r7/2KP4/8/8/8/8 b - - 0 1",
+      "2k5/R7/2P4r/3K4/8/8/8/8 b - - 0 1"
+    ],goal:"hold",hold:14,text:["이건 실전이다. 자리마다 조심할 게 다르다."],q:"14수 버티세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -682,7 +730,7 @@ if(!C){
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
   const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
-  const rooks=[LUCENA,PHILIDOR];
+  const rooks=[LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3];
   const tactics=COURSES.filter(c=>![...mates,...basics,...rooks].includes(c));
   $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
