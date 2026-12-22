@@ -700,6 +700,61 @@ const HOOK={
     {fen:"r2q1r1k/ppp2pb1/2n2Npp/4P3/3p1P2/6N1/PPP2PbQ/R3K2R w KQ - 0 18",goal:"line",line:["Qxh6+","Bxh6","Rxh6+","Kg7","Rh7#"],end:"1–0",text:["h줄이 막혀 있으면 퀸을 희생해서 연다."],q:"3수 메이트하세요."}
   ]
 };
+const GRECO={
+  id:"greco",
+  ko:"그레코 메이트",
+  pic:{fen:"5r1k/6p1/4B3/7Q/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["h5","h8"],["e6","g8"]]},
+  steps:[],
+  qz:[
+    {fen:"5r1k/6p1/8/8/2B5/8/5PP1/3Q2K1 w - - 0 1",pre:"Qh5#",ar:[["h5","h8"],["c4","g8"]],text:["구석에 있는 킹을 판 끝 줄에서 메이트하는 수다.[1]","옆 칸은 비숍이 막고, 대각선 앞 칸은 자기 폰이 막는다."],tip:"17세기 이탈리아 선수 그레코의 이름에서 왔다."},
+    {fen:"5r1k/pp3Bp1/2p1p3/3bP1p1/6P1/5P2/PP3R2/6K1 w - - 3 33",goal:"mate",hit:[["h2","h8"],["f7","g8"]],text:["퀸 대신 룩도 된다."],q:"메이트하세요."},
+    {fen:"5rk1/pbQ2ppp/8/P7/5P1q/1B5P/1PP1NbP1/R1B4K b - - 0 22",goal:"mate",hit:[["h3","h1"],["f2","g1"]],text:["g폰은 핀에 걸려서 퀸을 못 잡는다."],q:"메이트하세요."},
+    {fen:"2kr4/1p6/p1q3p1/2bp1n2/8/2NQ1P2/PPP3PP/3RR2K b - - 4 21",goal:"line",line:["Ng3+","hxg3","Rh8#"],end:"0–1",text:["h줄이 막혀 있으면 나이트를 희생해서 폰을 끌어낸다."],q:"2수 메이트하세요."},
+    {fen:"3r3k/ppp3pp/6n1/4N3/2B1P1R1/8/PPP2r2/2K1n3 w - - 0 21",goal:"line",line:["Nxg6+","hxg6","Rh4#"],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"5r1k/1N4pp/1r6/1p1Q4/4n3/8/PP3bPP/R3R2K b - - 0 26",goal:"line",line:["Ng3+","hxg3","Rh6+","Qh5","Rxh5#"],end:"0–1",q:"3수 메이트하세요."}
+  ]
+};
+const PILLSBURY={
+  id:"pillsbury",
+  ko:"필스버리 메이트",
+  pic:{fen:"5rk1/5p1p/5B2/6R1/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["g5","g8"],["f6","h8"]]},
+  steps:[],
+  qz:[
+    {fen:"5rk1/5p1p/5B2/8/8/8/5P1P/3R3K w - - 0 1",pre:"Rg1#",ar:[["g1","g8"],["f6","h8"]],text:["g폰이 없는 킹을 룩이 g줄에서 메이트하는 수다.[1]","구석은 비숍이 막고, 나머지는 자기 룩과 폰이 막는다."],tip:"미국 선수 필스버리의 이름에서 왔다."},
+    {fen:"r4rk1/p1p2p1p/2p5/3PB3/8/P2KPq2/1P6/R7 w - - 0 22",goal:"line",line:["Rg1+","Qg4","Rxg4#"],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"r2q1r1k/4bp1p/p6B/3pPp2/2p5/2P5/PP3P1P/R5RK w - - 2 23",goal:"line",line:["Bg7+","Kg8","Bf6#"],end:"1–0",text:["룩이 이미 g줄에 있으면 비숍이 비키면서 메이트한다."],q:"2수 메이트하세요."},
+    {fen:"5B1k/7p/6p1/1r2p3/8/2b2P2/PnP1R1PP/1K3R2 b - - 0 27",goal:"line",line:["Nd3+","Bb4","Rxb4#"],end:"0–1",text:["b줄에서도 된다."],q:"2수 메이트하세요."},
+    {fen:"2r2rk1/pp3ppp/4p3/1P6/n1b5/5K2/PB1q4/R5R1 w - - 0 24",goal:"line",line:["Rxg7+","Kh8","Rg8+","Kxg8","Rg1+","Qg2+","Rxg2#"],end:"1–0",text:["g폰이 있으면 룩으로 잡고 들어간다.","그 룩까지 희생하면 남은 룩이 g줄로 온다."],q:"4수 메이트하세요."}
+  ]
+};
+const DOVETAIL={
+  id:"dovetail",
+  ko:"도브테일 메이트",
+  pic:{fen:"8/8/4p3/3pk3/5Q2/6P1/8/4K3 b - - 0 1",at:"d6",ar:[["g3","f4"],["f4","e5"]]},
+  steps:[],
+  qz:[
+    {fen:"8/8/4p3/3pk3/8/6P1/6K1/5Q2 w - - 0 1",pre:"Qf4#",ar:[["g3","f4"],["f4","e5"]],text:["퀸이 킹에게 대각선으로 붙어서 메이트하는 수다.[1]","퀸이 못 막는 칸은 두 개뿐인데, 그 두 칸을 상대 기물이 막고 있다."],tip:"1766년에 나온 코치오의 문제에서 와서 코치오 메이트라고도 한다."},
+    {fen:"r1b5/ppk2p2/7Q/8/2q2P2/8/P5PP/3R2K1 w - - 11 31",goal:"mate",hit:[["d6","c7"]],q:"메이트하세요."},
+    {fen:"8/7p/p2Q2pk/1p2p3/4P3/P1PP2KP/6P1/5q2 b - - 4 39",goal:"mate",hit:[["f4","g3"]],q:"메이트하세요."},
+    {fen:"6k1/p1p4p/1p2R1p1/8/2Pq4/P7/r5PP/5Q1K w - - 1 31",goal:"line",line:["Re8+","Kg7","Qf8#"],end:"1–0",text:["체크로 킹을 자기 폰 사이로 부른다."],q:"2수 메이트하세요."},
+    {fen:"5Q2/6pk/3p2qp/1pb2B2/4P3/4r3/2P3PK/8 w - - 4 29",goal:"line",line:["Bxg6+","Kxg6","Qf5#"],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"1r4rk/pp2pp1p/8/2p4R/3b4/3P3P/q2B2P1/1R1Q3K w - - 3 23",goal:"line",line:["Rxh7+","Kxh7","Qh5+","Kg7","Qh6#"],end:"1–0",q:"3수 메이트하세요."}
+  ]
+};
+const SWALLOWTAIL={
+  id:"swallowtail",
+  ko:"스왈로우 테일 메이트",
+  pic:{fen:"8/4p1p1/5k2/5Q2/6P1/8/8/4K3 b - - 0 1",at:"d7",ar:[["g4","f5"],["f5","f6"]]},
+  steps:[],
+  qz:[
+    {fen:"2Q5/4p1p1/5k2/8/6P1/8/6K1/8 w - - 0 1",pre:"Qf5#",ar:[["g4","f5"],["f5","f6"]],text:["퀸이 킹 바로 앞에 붙어서 메이트하는 수다.[1]","킹의 대각선 뒤 두 칸은 자기 기물이 막고 있다."],tip:"스왈로우 테일은 제비 꼬리라는 뜻이다. 킹과 뒤의 두 기물이 V자 모양이라 붙은 이름이다."},
+    {fen:"rn1q3r/ppp1k1b1/3p3p/5Q2/3PP3/2P4P/PP4P1/RN3RK1 w - - 1 15",goal:"mate",hit:[["f7","e7"]],q:"메이트하세요."},
+    {fen:"1k5r/1pp3p1/8/4p3/4N2q/2QP1P2/PP4K1/R4R2 b - - 0 27",goal:"mate",hit:[["h2","g2"]],text:["옆에 붙어도 똑같다."],q:"메이트하세요."},
+    {fen:"3r3r/2p1q1pp/2k4n/Q7/2Pp2p1/P6P/1P2PP2/R4RK1 w - - 0 21",goal:"line",line:["Qb5+","Kd6","Qd5#"],end:"1–0",q:"2수 메이트하세요."},
+    {fen:"r5k1/1pp2ppp/p5N1/2p2q2/3P1P2/P1P1B1Kb/P2Q3P/1R2R3 b - - 0 21",goal:"line",line:["Qg4+","Kf2","Qg2#"],end:"0–1",q:"2수 메이트하세요."},
+    {fen:"8/5p2/4p1pk/p7/P1PQ4/1P2p1P1/4q3/7K w - - 8 55",goal:"line",line:["Qh8+","Kg5","Qh4+","Kf5","Qf4#"],end:"1–0",text:["퀸 혼자 체크하면서 킹을 자기 폰 앞까지 몰고 간다."],q:"3수 메이트하세요."}
+  ]
+};
 /* 수비 */
 const LUFT={
   id:"luft",
@@ -1233,7 +1288,7 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list)];
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL,MATE_SAFETY,LUFT,SCHOLAR,FORTRESS,SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA,...ROOK_LESSONS,...STRATEGY.flatMap(g=>g.list)];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -1248,7 +1303,7 @@ if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  const mates=[QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,OPERA,LEGAL,EPAULETTE,HOOK],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
+  const mates=[QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
   const pawns=[SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION];
   const rooks=[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
   const defense=[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS];
