@@ -84,7 +84,7 @@ const GAME_LABOURDONNAIS={
   qz:[
     {fen:"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",pre:["e4","c5","Nf3","Nc6","d4","cxd4","Nxd4","e5"],text:["1834년 런던, 맥도널 대 라부르도네. 라부르도네가 흑이다.","두 사람이 그해에 계속 이어서 둔 판 중에서 62번째다."]},
     {fen:"r1bqkbnr/pp1p1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",pre:["Nxc6","bxc6","Bc4","Nf6","Bg5","Be7","Qe2","d5"],text:["나이트를 바꿔 주자 흑의 가운데 폰이 두꺼워졌다."]},
-    {fen:"r1bqk2r/p3bppp/2p2n2/3pp1B1/2B1P3/8/PPP1QPPP/RN2K2R w KQkq - 0 9",pre:["Bxf6","Bxf6","Bb3","O-O","O-O","a5","exd5","cxd5","Rd1","d4"],text:["d폰과 e폰이 나란히 섰다. 뒤에서 룩이 밀어주면 앞으로 간다."]},
+    {fen:"r1bqk2r/p3bppp/2p2n2/3pp1B1/2B1P3/8/PPP1QPPP/RN2K2R w KQkq - 0 9",pre:["Bxf6","Bxf6","Bb3","O-O","O-O","a5","exd5","cxd5","Rd1","d4"],text:["흑 폰이 d4와 e5에서 가운데를 차지했다. 뒤에서 룩이 밀어주면 앞으로 간다."]},
     {fen:"r1bq1rk1/5ppp/5b2/p3p3/3p4/1B6/PPP1QPPP/RN1R2K1 w - - 0 14",pre:["c4","Qb6","Bc2","Bb7","Nd2","Rae8"],ar:[["e8","e5"],["f8","f7"]],text:["백이 c4를 두면서 d4가 통과폰이 됐다. 흑은 룩을 e8에 뒀다. f8 룩은 f폰을 밀려고 남겨뒀다."]},
     {fen:"4rrk1/1b3ppp/1q3b2/p3p3/2Pp4/8/PPBNQPPP/R2R2K1 w - - 5 17",pre:["Ne4","Bd8","c5","Qc6","f3","Be7","Rac1","f5"],text:["백도 c폰이 통과폰이다. 누가 먼저 미는지의 싸움이다."]},
     {fen:"4rrk1/1b2b1pp/2q5/p1P1pp2/3pN3/5P2/PPB1Q1PP/2RR2K1 w - - 0 21",pre:["Qc4+","Kh8","Ba4"],goal:"line",line:["Qh6","Bxe8","fxe4"],hit:[["h6","e3"]],end:"",text:["백 비숍이 퀸을 공격하면서 e8 룩까지 노린다. 룩은 내줘도 된다."],q:"퀸을 킹 쪽으로 보내세요."},
@@ -92,7 +92,7 @@ const GAME_LABOURDONNAIS={
     {fen:"2b2r1k/3Bb1pp/2P5/p3p3/2Qp4/4q3/PPR2pPP/3R3K w - - 0 28",pre:"Rf1",goal:"line",line:["d3"],hit:[["d3","c2"]],end:"",text:["지금 d7 비숍을 잡으면 백 c폰이 d7로 온다."],q:"폰을 미세요."},
     {fen:"2b2r1k/3Bb1pp/2P5/p3p3/2Q5/3pq3/PPR2pPP/5R1K w - - 0 29",pre:["Rc3","Bxd7","cxd7"],goal:"line",line:["e4"],end:"",text:["d3 폰이 공격받고 있다."],q:"폰을 폰으로 지키세요."},
     {fen:"5r1k/3Pb1pp/8/p7/2Q1p3/2Rpq3/PP3pPP/5R1K w - - 0 31",pre:["Qc8","Bd8","Qc4"],goal:"line",line:["Qe1","Rc1","d2"],hit:[["d2","c1"]],end:"",text:["백도 d7까지 갔는데 비숍 하나에 막혔다. 흑 폰은 아무도 못 막는다."],q:"퀸으로 폰이 갈 길을 여세요."},
-    {fen:"3b1r1k/3P2pp/8/p7/2Q1p3/8/PP1p1pPP/2R1qR1K w - - 0 34",pre:["Qc5","Rg8","Rd1"],goal:"line",line:["e3"],end:"",text:["Rg8은 Qf8+를 미리 막은 수다."],q:"폰 세 개를 모으세요."},
+    {fen:"3b1r1k/3P2pp/8/p7/2Q1p3/8/PP1p1pPP/2R1qR1K w - - 0 34",pre:["Qc5","Rg8","Rd1"],goal:"line",line:["e3"],end:"",text:["Rg8은 Qxf8+를 피한 수다."],q:"폰 세 개를 모으세요."},
     {fen:"3b2rk/3P2pp/8/p1Q5/8/4p3/PP1p1pPP/3RqR1K w - - 0 36",pre:["Qc3","Qxd1","Rxd1"],goal:"line",line:["e2"],hit:[["e2","d1"]],end:"0–1",text:["퀸을 희생했다. 백은 퀸과 룩이 다 있는데도 폰을 못 막는다."],q:"이기는 수를 두세요."}
   ]
 };
@@ -147,7 +147,7 @@ const GAME_FISCHER={
     {fen:"5r2/5pp1/1pnk3p/p1p5/P1B2P2/2P1RKP1/1P5P/8 b - - 0 33",pre:["Ne7","h3","Nc6","h4","h5","Rd3+","Kc7","Rd5","f5","Rd2","Rf6","Re2","Kd7","Re3","g6"],ar:[["c4","g8"]],text:["룩으로 여기저기 건드리자 흑은 f5, g6, h5에 폰을 뒀다. 전부 비숍이 공격할 수 있는 색이다."]},
     {fen:"8/3k4/1pn2rp1/p1p2p1p/P1B2P1P/2P1RKP1/1P6/8 w - - 0 41",pre:["Bb5","Rd6","Ke2","Kd8"],goal:"line",line:["Rd3","Kc7","Rxd6"],end:"",text:["b5로 들어가려면 흑 룩이 없어야 한다."],q:"룩을 바꾸세요."},
     {fen:"8/2k5/1pnR2p1/pBp2p1p/P4P1P/2P3P1/1P2K3/8 b - - 0 44",pre:["Kxd6","Kd3","Ne7","Be8","Kd5","Bf7+","Kd6","Kc4","Kc6","Be8+","Kb7"],goal:"line",line:["Kb5"],hit:[["b5","b6"]],end:"",text:["g6 폰이 공격받아서 나이트는 e7을 떠나기 어렵다."],q:"킹을 약한 칸으로 보내세요."},
-    {fen:"4B3/1k2n3/1p4p1/pKp2p1p/P4P1P/2P3P1/1P6/8 b - - 11 50",pre:"Nc8",goal:"line",line:["Bc6+","Kc7","Bd5"],hit:[["d5","f7"]],end:"",text:["흑은 나이트로 b6을 지켰다."],q:"체크한 다음 다시 g6으로 가는 길에 비숍을 두세요."},
+    {fen:"4B3/1k2n3/1p4p1/pKp2p1p/P4P1P/2P3P1/1P6/8 b - - 11 50",pre:"Nc8",goal:"line",bad:{"Bxg6":["Nd6#"]},line:["Bc6+","Kc7","Bd5"],hit:[["d5","f7"]],end:"",text:["흑은 나이트로 b6을 지켰다."],q:"체크한 다음 다시 g6으로 가는 길에 비숍을 두세요."},
     {fen:"2n5/2k5/1p4p1/pKpB1p1p/P4P1P/2P3P1/1P6/8 b - - 15 52",pre:["Ne7","Bf7","Kb7","Bb3","Ka7","Bd1","Kb7"],goal:"line",line:["Bf3+","Kc7","Ka6"],hit:[["a6","b6"]],end:"",text:["비숍은 한 수를 그냥 보낼 수 있는데 나이트는 그게 안 된다. 그래서 흑 킹이 계속 밀린다."],q:"체크하고 킹을 한 칸 더 넣으세요."},
     {fen:"8/2k1n3/Kp4p1/p1p2p1p/P4P1P/2P2BP1/1P6/8 b - - 25 57",pre:["Nc8","Bd5","Ne7","Bc4","Nc6","Bf7","Ne7","Be8"],text:["추크추방이다. 나이트가 움직이면 g6 폰이 잡히고, 킹이 움직이면 b6에서 멀어진다."]},
     {fen:"4B3/2k1n3/Kp4p1/p1p2p1p/P4P1P/2P3P1/1P6/8 b - - 33 61",pre:"Kd8",goal:"line",line:["Bxg6","Nxg6","Kxb6","Kd7","Kxc5"],end:"",text:["흑 킹이 b6에서 멀어졌다."],q:"비숍을 희생하세요."},
