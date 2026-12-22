@@ -161,5 +161,77 @@ const MIXED_LESSONS=[
     {fen:"7R/8/1k6/8/4p2p/6bP/1PBK4/1b6 b - - 1 50",goal:"line",line:["e3+","Kxe3","Bxc2"],end:"=",tag:"디플렉션",q:"버티는 수를 두세요."},
     {fen:"6k1/pb3rp1/1pn1p3/b2rq1PQ/8/2P5/PP4P1/5R1K w - - 0 25",goal:"line",line:["Qxf7+","Kh7","Qh5+"],end:"½–½",tag:"퍼페추얼 체크",q:"버티는 수를 두세요."}
   ]
+},
+{
+  id:"pawn-mix-1",
+  ko:"엔드게임 종합: 폰 (1)",
+  pic:{fen:"8/5pp1/pp2p2p/8/P1P5/1k1K3P/5PP1/8 w - - 0 34",at:"a6"},
+  steps:[],
+  qz:[
+    {fen:"8/3k4/6p1/3Kp3/6P1/8/8/8 w - - 1 46",goal:"line",line:["Kxe5","Ke7","g5"],q:"이기는 수를 두세요.",after:"여분의 템포. 폰으로 차례를 넘기면 오포지션을 잡는다."},
+    {fen:"8/8/8/4k1p1/pPppP3/3P2P1/1PP1K3/8 b - - 0 39",goal:"line",line:["c3","bxc3","a3"],end:"−+",q:"이기는 수를 두세요.",after:"폰 돌파. 하나를 희생하면 a폰을 못 막는다."},
+    {fen:"8/8/p4p2/kp1p1P1p/2pP3P/P1P5/K1P5/8 b - - 9 33",goal:"line",line:["Ka4","Kb2","a5","Ka2","b4","axb4","axb4","cxb4","Kxb4"],end:"−+",q:"이기는 수를 두세요.",after:"여분의 템포. a5로 차례를 넘기고 b4로 길을 연다."},
+    {fen:"8/8/2p3p1/8/1k4P1/7P/1K6/8 w - - 0 46",goal:"line",line:["h4","Kc4","h5","Kd5","h6"],q:"이기는 수를 두세요.",after:"스퀘어 규칙. 흑 킹은 정사각형에 못 들어온다."},
+    {fen:"8/5pp1/pp2p2p/8/P1P5/1k1K3P/5PP1/8 w - - 0 34",goal:"line",line:["a5","bxa5","c5","Kb4","c6","Kc5","c7"],q:"이기는 수를 두세요.",after:"폰 돌파. a폰을 희생하면 c폰이 뛰어간다."},
+    {fen:"8/8/5p1k/5K2/8/8/6P1/8 w - - 3 58",goal:"line",line:["Kxf6","Kh5","Kf5"],q:"이기는 수를 두세요.",after:"어깨치기. 흑 킹이 g폰으로 못 온다."},
+    {fen:"8/8/5p2/2K1k2p/7P/5PP1/8/8 b - - 2 58",goal:"line",line:["f5","f4+","Ke4","Kd6","Kf3","Ke6","Kxg3","Kxf5","Kxh4"],end:"½–½",q:"비기는 수를 두세요.",after:"서로 폰을 잡고 둘 다 승진한다. 그래서 비긴다."},
+    {fen:"8/8/4k3/3P3p/p3K2P/8/8/8 b - - 0 44",goal:"line",line:["Kd6","Kd4","a3","Kc3","Kxd5"],end:"−+",q:"이기는 수를 두세요.",after:"다른 쪽의 통과폰. a폰이 백 킹을 끌고 간다."},
+    {fen:"8/6p1/8/8/5k2/7P/7K/8 b - - 2 53",goal:"line",line:["Kf3","Kg1","Kg3"],end:"−+",q:"이기는 수를 두세요.",after:"오포지션."},
+    {fen:"8/5p2/5p2/5P2/6Pk/5K2/8/8 w - - 1 55",goal:"line",line:["Kf4","Kh3","g5","fxg5+","Kxg5","Kg3","f6"],q:"이기는 수를 두세요.",after:"폰을 희생해서 킹이 들어갈 길을 연다."}
+  ]
+},
+{
+  id:"pawn-mix-2",
+  ko:"엔드게임 종합: 폰 (2)",
+  pic:{fen:"8/5pk1/6p1/6P1/pppK1P1P/8/PP6/8 b - - 1 42",at:"d7"},
+  steps:[],
+  qz:[
+    {fen:"8/2p5/8/8/kp6/8/2K3P1/8 w - - 1 52",goal:"line",line:["g4","Ka3","Kb1","Kb3","g5","c5","g6","c4","g7"],q:"이기는 수를 두세요.",after:"스퀘어 규칙. 흑 킹은 정사각형 밖이고, 백 킹은 b1에서 폰을 막는다."},
+    {fen:"8/8/8/3K1p2/5P1k/8/8/8 b - - 4 87",goal:"line",line:["Kg3","Ke5","Kg4"],end:"−+",q:"이기는 수를 두세요.",after:"추크추방. 먼저 붙는 쪽이 진다. 그래서 g3으로 돌아간다."},
+    {fen:"8/8/5p2/8/4k1P1/8/5K2/8 b - - 0 49",goal:"line",line:["Kf4","g5","fxg5","Kg2","Kg4"],end:"−+",q:"이기는 수를 두세요.",after:"오포지션. 폰보다 킹이 먼저 앞으로 간다."},
+    {fen:"8/5pk1/6p1/6P1/pppK1P1P/8/PP6/8 b - - 1 42",goal:"line",line:["c3","bxc3","b3","axb3","a3"],end:"−+",q:"이기는 수를 두세요.",after:"폰 돌파. 둘을 희생하면 a폰을 못 막는다."},
+    {fen:"8/8/k7/Pp6/8/3K4/8/8 b - - 3 47",goal:"line",line:["Kxa5","Kc2","Ka4","Kb2","Kb4"],end:"−+",q:"이기는 수를 두세요.",after:"오포지션. 폰은 그대로 두고 킹이 먼저 올라간다."},
+    {fen:"8/8/7p/8/3K1pP1/5P1k/8/8 w - - 6 72",goal:"line",line:["Ke5","Kg3","Ke4","Kg2","Kxf4","Kf2","Ke4"],q:"이기는 수를 두세요.",after:"추크추방. 흑 차례일 때 e4에 서야 한다."},
+    {fen:"8/8/8/p2k2pp/Pp4P1/1P1K3P/8/8 b - - 0 43",goal:"line",line:["h4","Ke3","Ke5","Ke2","Ke4"],end:"−+",q:"이기는 수를 두세요.",after:"추크추방. 백 폰이 다 막혀서 킹이 비켜야 한다."},
+    {fen:"8/8/5p2/4k1P1/8/4K3/8/8 w - - 0 67",goal:"line",line:["g6","Ke6","Kf4","f5","Kg5","f4","Kh6","f3","g7","Kf7","Kh7"],q:"이기는 수를 두세요.",after:"폰을 먼저 밀고, 킹이 옆에서 승진시킨다."},
+    {fen:"8/8/8/6p1/7p/5Pk1/6P1/7K b - - 7 78",goal:"line",line:["h3","Kg1","hxg2","f4","Kxf4","Kxg2","Kg4"],end:"−+",q:"이기는 수를 두세요.",after:"오포지션. g폰을 주고 킹이 먼저 앞에 선다."},
+    {fen:"8/8/3K1kp1/5p1p/7P/6P1/5P2/8 w - - 4 46",goal:"line",line:["f4","Kf7","Kd7"],q:"이기는 수를 두세요.",after:"여분의 템포. f4로 폰을 묶고 옆에서 오포지션을 잡는다."}
+  ]
+},
+{
+  id:"rook-mix-1",
+  ko:"엔드게임 종합: 룩 (1)",
+  pic:{fen:"6k1/5p2/1R4p1/1pK1P2p/1r5P/1P3p2/P7/8 w - - 0 38",at:"a6"},
+  steps:[],
+  qz:[
+    {fen:"8/4k3/8/2r2R2/P2p2P1/7K/6P1/8 b - - 5 52",goal:"line",line:["Rxf5","gxf5","d3","Kg4","d2"],end:"−+",q:"이기는 수를 두세요.",after:"스퀘어 규칙. 룩을 바꾸면 백 킹이 d폰을 못 따라간다."},
+    {fen:"1R6/8/4p3/3pPk1p/5P2/5K2/8/6r1 w - - 0 52",goal:"line",line:["Rf8+","Kg6","Rg8+","Kf7","Rxg1"],q:"이기는 수를 두세요.",after:"스큐어. 킹이 비키면 뒤의 룩이 잡힌다."},
+    {fen:"5R2/8/8/1p6/8/1r2k3/6K1/8 w - - 4 55",goal:"line",line:["Rf3+","Kd4","Rxb3","Kc4","Rb1"],q:"이기는 수를 두세요.",after:"스큐어. 룩을 잡고 나서 룩으로 폰을 막는다."},
+    {fen:"8/8/8/5p2/2r2Pk1/5R2/6K1/8 b - - 4 77",goal:"line",line:["Rc2+","Rf2","Rxf2+","Kxf2","Kxf4"],end:"−+",q:"이기는 수를 두세요.",after:"룩을 바꾸면 오포지션을 잡는다."},
+    {fen:"8/p3r2k/1p2P3/3R4/5ppp/2P5/PP6/5K2 w - - 1 40",goal:"line",line:["Rd7","Rg7","e7","Rxe7","Rxe7+"],q:"이기는 수를 두세요.",after:"핀. 룩을 7단에 묶어두고 폰을 민다."},
+    {fen:"8/P7/1K6/2R3p1/5k1p/r7/5P2/8 w - - 0 60",goal:"line",line:["Ra5","Rxa5","Kxa5"],q:"이기는 수를 두세요.",after:"룩을 바꾸면 a폰을 막을 기물이 없다."},
+    {fen:"6k1/5p2/1R4p1/1pK1P2p/1r5P/1P3p2/P7/8 w - - 0 38",goal:"line",line:["Kxb4","f2","Rf6"],q:"이기는 수를 두세요.",after:"상대 통과폰도 룩이 뒤에서 막는다."},
+    {fen:"8/8/4k3/8/2R1pK2/6P1/8/4r3 w - - 2 49",goal:"line",line:["Rxe4+","Rxe4+","Kxe4","Kf7","Kf5","Kg7","Kg5"],q:"이기는 수를 두세요.",after:"룩을 바꾸고 오포지션을 잡는다."},
+    {fen:"R7/6pk/7p/8/4P1PP/8/p4K2/r7 b - - 0 43",goal:"line",line:["Rh1","Rxa2","Rh2+","Ke3","Rxa2"],end:"−+",q:"이기는 수를 두세요.",after:"스큐어. 승진을 막으려면 a2를 잡아야 하고, 그러면 룩이 잡힌다."},
+    {fen:"8/5k2/6p1/5p1p/1R5P/1P2KPr1/8/8 w - - 2 40",goal:"line",line:["Kf2","Rh3","Kg2","Rxh4","Rxh4"],q:"이기는 수를 두세요.",after:"기물 트래핑. 룩이 나갈 칸이 없다."}
+  ]
+},
+{
+  id:"rook-mix-2",
+  ko:"엔드게임 종합: 룩 (2)",
+  pic:{fen:"8/8/8/3k2P1/1rp5/R4K2/8/8 b - - 0 46",at:"a6"},
+  steps:[],
+  qz:[
+    {fen:"8/8/8/3k2P1/1rp5/R4K2/8/8 b - - 0 46",goal:"line",line:["Rb3+","Rxb3","cxb3","g6","Ke6","Ke2","b2","g7","Kf7"],end:"−+",q:"이기는 수를 두세요.",after:"스퀘어 규칙. 룩을 바꾸면 흑 킹은 정사각형 안이고 백 킹은 밖이다."},
+    {fen:"8/p1p5/1p3pk1/1P2rRp1/P1K1P2p/7P/6P1/8 w - - 0 35",goal:"line",line:["Rxe5","fxe5","Kd5","Kf6","Kc6","g4","Kxc7"],q:"이기는 수를 두세요.",after:"룩을 바꾸고 킹이 폰을 잡으러 간다."},
+    {fen:"8/pp3p1p/2p2kp1/PPP5/2r5/6P1/5P1P/1R4K1 w - - 1 38",goal:"line",line:["a6","bxa6","b6","axb6","cxb6","Rd4","b7"],q:"이기는 수를 두세요.",after:"폰 돌파. 룩이 뒤에서 밀어준다."},
+    {fen:"6k1/2R5/2P5/8/6pp/2r5/6P1/6K1 b - - 1 47",goal:"line",line:["g3","Kf1","Rc1+","Ke2","h3"],end:"−+",q:"이기는 수를 두세요.",after:"나란히 가는 폰. 룩 혼자 못 막는다."},
+    {fen:"8/8/r7/1K3kp1/8/R7/8/8 w - - 0 53",goal:"line",line:["Rxa6","g4","Kc4","g3","Kd3","g2","Ra1","Kf4","Ke2"],q:"이기는 수를 두세요.",after:"룩 대 폰. 킹이 폰 앞으로 간다."},
+    {fen:"8/pp6/4k3/6Rp/PP5P/2r2rRK/8/8 b - - 0 38",goal:"line",line:["Rxg3+","Rxg3","Rxg3+","Kxg3","Ke5","Kf3","Kf5"],end:"−+",q:"이기는 수를 두세요.",after:"룩을 다 바꾸고 오포지션을 잡는다."},
+    {fen:"8/5K2/R5P1/3kp3/8/8/8/5r2 w - - 4 72",goal:"line",line:["Rf6","Rg1","g7","Ke4","Rg6"],q:"이기는 수를 두세요.",after:"룩으로 체크를 막고, 폰이 7단에 가면 뒤에서 지킨다."},
+    {fen:"8/3r1p2/2k3pp/7P/6P1/5PK1/8/3R4 w - - 1 48",goal:"line",line:["Rxd7","Kxd7","g5","hxg5","h6","Ke7","h7"],q:"이기는 수를 두세요.",after:"룩을 바꾸고 폰 돌파."},
+    {fen:"7R/8/1P6/5r2/P7/6kp/5p2/5K2 b - - 0 58",goal:"line",line:["h2","b7","Rf8"],end:"−+",q:"이기는 수를 두세요.",after:"디플렉션. 룩을 잡으면 h폰이 승진한다."},
+    {fen:"8/8/3k3p/rp6/1R3KP1/7P/8/8 b - - 0 52",goal:"line",line:["Ra4","Re4","Kd5","Rxa4","bxa4"],end:"−+",q:"이기는 수를 두세요.",after:"핀. 룩을 바꾸면 폰 엔드게임에서 이긴다."}
+  ]
 }
 ];
