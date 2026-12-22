@@ -2,14 +2,8 @@
    모든 자리와 수순은 리체스 테이블베이스로 확인한 것만 씀 */
 (()=>{
 const CON=[
-{"id": "skewer", "grp": "tactic", "ko": "스큐어", "prac": "puzzle.html?theme=skewer", "steps": [{"fen": "4k2q/8/8/8/8/8/8/R3K3 w - - 0 1", "hl": ["e8", "h8"], "ar": [["a1", "a8"]], "t": "핀과 반대예요. 앞에 있는 큰 기물을 공격해서 비키게 하고 뒤에 있는 기물을 잡아요."}, {"m": "Ra8+ Kd7 Rxh8", "t": "킹이 비키면 h8 퀸이 떨어져요."}], "qz": [{"fen": "7R/p4p2/r4k2/5p1p/7P/6P1/5K2/8 w - - 0 47", "line": ["Rh6+", "Ke5", "Rxa6"], "q": "스큐어를 찾아요.", "why": "정답 수순: Rh6+ Ke5 Rxa6."}, {"fen": "3k3r/3n4/p1R2r1p/P2p4/3P4/4P3/1P2K1P1/2R5 w - - 1 29", "line": ["Rc8+", "Ke7", "Rxh8"], "q": "스큐어를 찾아요.", "why": "정답 수순: Rc8+ Ke7 Rxh8."}, {"fen": "2q2k2/5p2/3p2p1/1P4Pn/2P4P/2Q5/5PK1/8 w - - 0 41", "line": ["Qh8+", "Ke7", "Qxc8"], "q": "퀸으로 스큐어해요.", "why": "정답 수순: Qh8+ Ke7 Qxc8."}]},
-{"id": "discovered", "grp": "tactic", "ko": "디스커버드 어택", "prac": "puzzle.html?theme=discoveredAttack", "steps": [{"fen": "4k3/8/8/1q6/8/8/4B3/4R1K1 w - - 0 1", "hl": ["e1", "e8"], "ar": [["e2", "b5"]], "t": "앞의 기물이 비키면서 뒤 기물의 공격이 열려요. 비숍이 움직이면 e1 룩이 킹을 체크해요."}, {"m": "Bxb5+", "t": "비숍은 퀸을 잡고 체크는 룩이 해요. 흑은 체크부터 막아야 해서 비숍을 못 잡아요."}], "qz": [{"fen": "b1r3k1/5p1p/p7/4pp2/2B5/8/P4PPP/2R3K1 w - - 1 29", "line": ["Bxf7+", "Kxf7", "Rxc8"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Bxf7+ Kxf7 Rxc8."}, {"fen": "r1bq3k/ppp3p1/1bp4p/6r1/2BP3Q/2P5/PP3PPP/R1B2RK1 b - - 0 15", "line": ["Rxg2+", "Kxg2", "Qxh4"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Rxg2+ Kxg2 Qxh4."}, {"fen": "8/pp1k4/1bp5/3p4/1P2p2P/P5K1/6P1/2RB1r2 w - - 1 30", "line": ["Bg4+", "Ke7", "Rxf1"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Bg4+ Ke7 Rxf1."}]},
-{"id": "doublecheck", "grp": "tactic", "ko": "더블 체크", "prac": "puzzle.html?theme=doubleCheck", "steps": [{"fen": "4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1", "hl": ["e1", "e8"], "ar": [["e4", "f6"]], "t": "나이트가 비키면서 직접 체크하고, 동시에 e1 룩의 체크도 열려요. 체크가 두 군데서 오면 막거나 잡아서 풀 수 없어요."}, {"m": "Nf6+", "t": "더블 체크엔 킹이 움직이는 수밖에 없어요. 킹이 갈 칸이 없으면 바로 메이트예요."}], "qz": [{"fen": "2kr1bnr/p2b2pp/2p2p2/8/8/1BN5/PPP2PPP/R1BKR3 b - - 2 12", "line": ["Bg4#"], "q": "더블 체크로 메이트해요.", "why": "정답 수순: Bg4#."}, {"fen": "r2q2k1/p1p3bp/1p1pR1p1/2n5/3r4/1Q4N1/PPP2PPP/6K1 w - - 2 19", "line": ["Re8#"], "q": "더블 체크로 메이트해요.", "why": "정답 수순: Re8#."}, {"fen": "r2q1rk1/ppp4p/2n1p1pB/3pPb2/3P3b/2PB3P/PP4P1/RN1Q1KNR b - - 0 12", "line": ["Bxd3#"], "q": "더블 체크로 메이트해요.", "why": "정답 수순: Bxd3#."}]},
 {"id": "deflection", "grp": "tactic", "ko": "디플렉션", "prac": "puzzle.html?theme=deflection", "steps": [{"fen": "5k2/3K2pp/4P3/3N4/4P3/7P/3r2P1/q7 w - - 0 45", "ar": [["e6", "e7"]], "t": "중요한 칸을 지키는 기물을 억지로 다른 데로 끌어내는 게 디플렉션이에요. 지금 흑 킹이 f8에서 e8 승진 칸을 지키고 있어요."}, {"m": "e7+ Kg8 e8=Q#", "t": "e7+ 체크로 킹을 g8로 밀어내면 e8 승진이 메이트예요."}], "qz": [{"fen": "5bk1/1pQ2p1p/p5p1/3PNbq1/1P6/8/5PPK/8 w - - 2 36", "line": ["Qxf7+", "Kh8", "Qxf8#"], "q": "지키는 기물을 끌어내요.", "why": "정답 수순: Qxf7+ Kh8 Qxf8#."}, {"fen": "5rk1/1p2r1p1/p3p2p/P2p4/8/2NBq2P/1P4P1/1Q3R1K w - - 2 34", "line": ["Bh7+", "Kh8", "Rxf8#"], "q": "지키는 기물을 끌어내요.", "why": "정답 수순: Bh7+ Kh8 Rxf8#."}, {"fen": "8/8/R6p/pr4pk/8/5K2/6PP/8 w - - 6 45", "line": ["g4+", "Kh4", "Rxh6#"], "q": "지키는 기물을 끌어내요.", "why": "정답 수순: g4+ Kh4 Rxh6#."}]},
 {"id": "attraction", "grp": "tactic", "ko": "어트랙션", "prac": "puzzle.html?theme=attraction", "steps": [{"fen": "4R1rk/p5pp/1p6/4Q3/7K/5P2/PP3nq1/8 w - - 2 32", "ar": [["e8", "g8"]], "t": "희생으로 상대 킹이나 기물을 원하는 칸으로 끌어들이는 게 어트랙션이에요."}, {"m": "Rxg8+ Kxg8 Qe8#", "t": "Rxg8+로 킹을 g8로 불러들이면 Qe8이 메이트예요."}], "qz": [{"fen": "1R3rk1/q3pp1p/3p2p1/2nP4/3Q4/7P/2P1BPP1/6K1 w - - 0 31", "line": ["Rxf8+", "Kxf8", "Qh8#"], "q": "희생으로 킹을 끌어들여요.", "why": "정답 수순: Rxf8+ Kxf8 Qh8#."}, {"fen": "3r4/p3np1k/1p1r2pp/2p2p1R/P1P2P2/2BPP3/4K1P1/3R4 w - - 0 28", "line": ["Rxh6+", "Kxh6", "Rh1#"], "q": "희생으로 킹을 끌어들여요.", "why": "정답 수순: Rxh6+ Kxh6 Rh1#."}, {"fen": "8/5Q2/2kq2p1/2p5/6NP/2P5/5PP1/r4BK1 b - - 4 43", "line": ["Rxf1+", "Kxf1", "Qd1#"], "q": "희생으로 킹을 끌어들여요.", "why": "정답 수순: Rxf1+ Kxf1 Qd1#."}]},
-{"id": "defender", "grp": "tactic", "ko": "수비수 잡기", "prac": "puzzle.html?theme=capturingDefender", "steps": [{"fen": "2b1r3/p4Bk1/2p5/2p1q1p1/4N3/2PP2QP/PP4P1/4R2K b - - 0 27", "ar": [["e5", "g3"]], "t": "다른 기물을 지키고 있는 수비수를 먼저 잡거나 바꾸면, 지켜지던 기물이 떨어져요. 지금 g3 퀸이 e1 룩을 지키고 있어요."}, {"m": "Qxg3 Nxg3 Rxe1+", "t": "퀸을 바꾸면 나이트가 비키면서 e줄이 열리고, e1 룩을 지킬 기물도 없어요."}], "qz": [{"fen": "5b2/pp3kp1/4n3/2pq4/3pQB2/P2P4/1PP4R/6K1 b - - 15 34", "line": ["Qxe4", "dxe4", "Nxf4"], "q": "수비수를 먼저 없애요.", "why": "정답 수순: Qxe4 dxe4 Nxf4."}, {"fen": "r1b2rk1/2q2ppp/p3p3/3nN3/1PQP4/P1N5/5PPP/R3R1K1 b - - 0 19", "line": ["Qxc4", "Nxc4", "Nxc3"], "q": "수비수를 먼저 없애요.", "why": "정답 수순: Qxc4 Nxc4 Nxc3."}, {"fen": "r4rk1/2q1ppb1/nn4pp/1R1P4/4P3/5NP1/P1Q2PKP/2B1R3 w - - 2 22", "line": ["Qxc7", "Nxc7", "Rxb6"], "q": "수비수를 먼저 없애요.", "why": "정답 수순: Qxc7 Nxc7 Rxb6."}]},
-{"id": "backrank", "grp": "mate", "ko": "백랭크 메이트", "prac": "puzzle.html?theme=backRankMate", "steps": [{"fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1", "hl": ["f7", "g7", "h7"], "ar": [["d1", "d8"]], "t": "킹 앞 폰 세 개가 그대로면 킹은 뒷줄에서 못 나와요. 룩이나 퀸이 뒷줄로 들어오면 메이트예요."}, {"m": "Rd8#", "t": "Rd8 메이트."}, {"fen": "6k1/5pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1", "hl": ["h7"], "t": "h6처럼 킹이 숨 쉴 칸을 하나 만들어 두면 막을 수 있어요. 내 킹도 마찬가지예요."}], "qz": [{"fen": "6k1/1q3ppp/3p4/r3R3/1P6/2Pp4/3B1PPP/6K1 w - - 0 29", "line": ["Re8#"], "q": "뒷줄을 노려요.", "why": "정답 수순: Re8#."}, {"fen": "r5k1/pb3ppp/1p3r2/8/3Qp3/7P/PPP2PPq/3RRKN1 w - - 0 21", "line": ["Qd8+", "Rxd8", "Rxd8#"], "q": "뒷줄을 노려요.", "why": "정답 수순: Qd8+ Rxd8 Rxd8#."}, {"fen": "6k1/1rRNbppp/q3p3/5n2/P7/6P1/1P3P1P/2R3K1 w - - 0 28", "line": ["Rc8+", "Bd8", "Rxd8#"], "q": "뒷줄을 노려요.", "why": "정답 수순: Rc8+ Bd8 Rxd8#."}]},
-{"id": "smothered", "grp": "mate", "ko": "스머더드 메이트", "prac": "puzzle.html?theme=smotheredMate", "steps": [{"fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", "hl": ["g8", "g7", "h7"], "ar": [["g5", "f7"]], "t": "킹이 자기 기물에 둘러싸여 움직일 칸이 없으면 나이트 체크 하나로 끝나요."}, {"m": "Nf7#", "t": "Nf7 메이트."}], "qz": [{"fen": "6rk/pR4pp/5p1N/8/2pP2P1/P1P1P3/2q2PP1/5K2 w - - 0 30", "line": ["Nf7#"], "q": "나이트로 메이트해요.", "why": "정답 수순: Nf7#."}, {"fen": "rn1qr1nk/ppp3pp/3b3N/8/8/8/PPP2PPP/RNB1R1K1 w - - 0 16", "line": ["Nf7#"], "q": "나이트로 메이트해요.", "why": "정답 수순: Nf7#."}, {"fen": "4N1k1/3p4/7p/6p1/PB1N1p2/2P4n/1P4PP/6RK b - - 0 35", "line": ["Nf2#"], "q": "나이트로 메이트해요.", "why": "정답 수순: Nf2#."}]},
 {"id": "anastasia", "grp": "mate", "ko": "아나스타시아 메이트", "prac": "puzzle.html?theme=mateIn1", "steps": [{"fen": "5r2/4Nppk/8/8/8/8/6PP/3Q2K1 w - - 0 1", "hl": ["g6", "g8"], "ar": [["d1", "h5"]], "t": "e7 나이트가 g6, g8을 막고 g7 폰도 길을 막아요. h줄에서 체크 한 번이면 메이트예요."}, {"m": "Qh5#", "t": "Qh5 메이트."}], "qz": [{"fen": "5r2/4Nppk/8/8/8/8/6P1/K2R4 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Rh1#. h줄 체크예요."}, {"fen": "2r5/kppN4/8/8/8/8/PP6/1K2Q3 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Qa5#. 좌우만 바뀌었어요."}]},
 {"id": "arabian", "grp": "mate", "ko": "아라비안 메이트", "prac": "puzzle.html?theme=mateIn1", "steps": [{"fen": "7k/6R1/5N2/8/8/8/8/6K1 w - - 0 1", "hl": ["g8", "h7"], "ar": [["g7", "h7"]], "t": "나이트가 룩을 지키고 g8을 막아요. 구석에 있는 킹은 Rh7 한 번에 끝나요."}, {"m": "Rh7#", "t": "Rh7 메이트."}], "qz": [{"fen": "7k/6R1/5N2/8/8/8/8/6K1 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Rh7#. Rg8#도 메이트예요."}, {"fen": "k7/1R6/2N5/8/8/8/8/1K6 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Ra7#. Rb8#도 메이트예요."}]},
 {"id": "boden", "grp": "mate", "ko": "보덴 메이트", "prac": "puzzle.html?theme=mateIn1", "steps": [{"fen": "2kr4/p2p4/2p5/8/5B2/8/4B3/6K1 w - - 0 1", "hl": ["b8", "c7"], "ar": [["e2", "a6"]], "t": "비숍 두 개가 엇갈린 대각선으로 킹을 가둬요. f4 비숍이 b8, c7을 막고 다른 비숍이 a6에서 체크해요."}, {"m": "Ba6#", "t": "Ba6 메이트."}], "qz": [{"fen": "2kr4/p2p4/2p5/8/5B2/8/4B3/6K1 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Ba6#."}, {"fen": "4rk2/4p2p/5p2/8/2B5/8/3B4/1K6 w - - 0 1", "q": "한 수에 메이트하세요.", "mate": 1, "why": "Bh6#. 좌우만 바뀌었어요."}]},
@@ -301,7 +295,89 @@ const PIN={
     {fen:"6r1/R5pk/3R4/7K/5p1P/6r1/8/8 w - - 0 43",goal:"mate",hit:[["a7","h7"]],q:"핀을 이용해 메이트하세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,QUEEN_MATE,MATE_SAFETY];
+const SKEWER={
+  id:"skewer",
+  ko:"스큐어",
+  pic:{fen:"3q4/2k5/8/B7/8/8/8/4K3 b - - 0 1",at:"a8",ar:[["a5","d8"]]},
+  steps:[],
+  qz:[
+    {fen:"4k2q/8/8/8/8/8/8/R3K3 w - - 0 1",pre:"Ra8+",ar:[["a8","h8"]],text:["앞에 있는 기물을 비키게 하고 뒤에 있는 기물을 잡는 수다.","핀의 반대다."]},
+    {fen:"R3k2q/8/8/8/8/8/8/4K3 b - - 1 1",pre:"Kd7",ar:[["a8","h8"]],goal:"line",line:["Rxh8"],text:["킹이 비키면? 퀸이 잡힌다."],q:"퀸을 잡으세요."},
+    {fen:"r5k1/5ppp/8/3q4/8/8/4BPPP/5RK1 w - - 0 1",pre:"Bf3",ar:[["f3","a8"]],text:["앞에 있는 게 킹이 아니어도 된다.","퀸이 비키면? 룩이 잡힌다."]},
+    {fen:"7R/p4p2/r4k2/5p1p/7P/6P1/5K2/8 w - - 0 47",goal:"line",line:["Rh6+","Ke5","Rxa6"],hit:[["h6","a6"]],q:"스큐어하세요."},
+    {fen:"3k3r/3n4/p1R2r1p/P2p4/3P4/4P3/1P2K1P1/2R5 w - - 1 29",goal:"line",line:["Rc8+","Ke7","Rxh8"],hit:[["c8","h8"]],q:"스큐어하세요."},
+    {fen:"2q2k2/5p2/3p2p1/1P4Pn/2P4P/2Q5/5PK1/8 w - - 0 41",goal:"line",line:["Qh8+","Ke7","Qxc8"],hit:[["h8","c8"]],q:"스큐어하세요."}
+  ]
+};
+const DISCOVERED={
+  id:"discovered",
+  ko:"디스커버드 어택",
+  pic:{fen:"k7/3q4/8/RB6/8/8/8/4K3 b - - 0 1",at:"a8",ar:[["a5","a8"],["b5","d7"]]},
+  steps:[],
+  qz:[
+    {fen:"4k3/1q6/8/8/4N3/8/8/4R1K1 w - - 0 1",pre:"Nc5+",ar:[["e1","e8"]],text:["앞에 있는 기물이 비키면서 뒤에 있는 기물이 공격하는 수다."]},
+    {fen:"4k3/1q6/8/2N5/8/8/8/4R1K1 b - - 1 1",pre:"Kd8",ar:[["c5","b7"]],goal:"line",line:["Nxb7+"],text:["비킨 나이트는? 퀸을 공격하고 있다.","한 수에 공격이 두 개다."],q:"퀸을 잡으세요."},
+    {fen:"rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",goal:"line",line:["Nc6+","Be7","Nxd8"],hit:[["e2","e8"],["c6","d8"]],text:["놀랍게도 6수 만에 퀸이 잡힌다!"],q:"디스커버드 어택하세요."},
+    {fen:"b1r3k1/5p1p/p7/4pp2/2B5/8/P4PPP/2R3K1 w - - 1 29",goal:"line",line:["Bxf7+","Kxf7","Rxc8"],hit:[["c1","c8"]],q:"디스커버드 어택하세요."},
+    {fen:"r1bq3k/ppp3p1/1bp4p/6r1/2BP3Q/2P5/PP3PPP/R1B2RK1 b - - 0 15",goal:"line",line:["Rxg2+","Kxg2","Qxh4"],hit:[["d8","h4"]],end:"−+",q:"디스커버드 어택하세요."},
+    {fen:"8/pp1k4/1bp5/3p4/1P2p2P/P5K1/6P1/2RB1r2 w - - 1 30",goal:"line",line:["Bg4+","Ke7","Rxf1"],hit:[["g4","d7"],["c1","f1"]],q:"디스커버드 어택하세요."}
+  ]
+};
+const DOUBLE_CHECK={
+  id:"doublecheck",
+  ko:"더블 체크",
+  pic:{fen:"1k6/3N4/8/1R6/8/8/8/4K3 b - - 0 1",at:"a8",ar:[["b5","b8"],["d7","b8"]]},
+  steps:[],
+  qz:[
+    {fen:"4kb2/6p1/8/8/4N3/8/8/4R1K1 w - - 0 1",pre:"Nf6+",ar:[["e1","e8"],["f6","e8"]],text:["두 기물이 동시에 체크하는 수다."]},
+    {fen:"4kb2/6p1/5N2/8/8/8/8/4R1K1 b - - 1 1",ar:[["e1","e8"],["f6","e8"]],text:["나이트를 잡으면? 룩이 남는다.","룩을 막으면? 나이트가 남는다.","그래서 킹이 움직여야 한다."]},
+    {fen:"2kr1bnr/p2b2pp/2p2p2/8/8/1BN5/PPP2PPP/R1BKR3 b - - 2 12",goal:"mate",hit:[["g4","d1"],["d8","d1"]],q:"더블 체크로 메이트하세요."},
+    {fen:"r2q2k1/p1p3bp/1p1pR1p1/2n5/3r4/1Q4N1/PPP2PPP/6K1 w - - 2 19",goal:"mate",hit:[["e8","g8"],["b3","g8"]],q:"더블 체크로 메이트하세요."},
+    {fen:"r2q1rk1/ppp4p/2n1p1pB/3pPb2/3P3b/2PB3P/PP4P1/RN1Q1KNR b - - 0 12",goal:"mate",hit:[["d3","f1"],["f8","f1"]],q:"더블 체크로 메이트하세요."},
+    {fen:"rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",goal:"line",line:["Qd8+","Kxd8","Bg5+","Kc7","Bd8#"],end:"1–0",text:["더블 체크를 위해서라면 퀸도 버린다.[1]"],tip:"1910년 빈, 레티 대 타르타코버.",q:"3수 메이트하세요."}
+  ]
+};
+const DEFENDER={
+  id:"defender",
+  ko:"수비수 잡기",
+  pic:{fen:"8/3r4/1n6/B2R4/8/8/8/4K3 w - - 0 1",at:"a8",ar:[["a5","b6"],["d5","d7"]]},
+  steps:[],
+  qz:[
+    {fen:"6k1/5ppp/5n2/3b2B1/8/8/5PPP/3R2K1 w - - 0 1",ar:[["g5","f6"]],text:["상대 기물을 지키는 기물부터 없애는 수다."]},
+    {fen:"6k1/5ppp/5n2/3b2B1/8/8/5PPP/3R2K1 w - - 0 1",ar:[["d1","d5"]],goal:"line",line:["Bxf6","gxf6","Rxd5"],hit:[["d1","d5"]],text:["비숍을 바로 잡으면? 나이트가 되잡는다.","나이트부터 없애면? 비숍이 잡힌다."],q:"비숍을 잡으세요."},
+    {fen:"5b2/pp3kp1/4n3/2pq4/3pQB2/P2P4/1PP4R/6K1 b - - 15 34",goal:"line",line:["Qxe4","dxe4","Nxf4"],hit:[["e6","f4"]],end:"−+",q:"수비수부터 없애세요."},
+    {fen:"r4rk1/2q1ppb1/nn4pp/1R1P4/4P3/5NP1/P1Q2PKP/2B1R3 w - - 2 22",goal:"line",line:["Qxc7","Nxc7","Rxb6"],hit:[["b5","b6"]],q:"수비수부터 없애세요."},
+    {fen:"r1b2rk1/2q2ppp/p3p3/3nN3/1PQP4/P1N5/5PPP/R3R1K1 b - - 0 19",goal:"line",line:["Qxc4","Nxc4","Nxc3"],hit:[["d5","c3"]],end:"−+",q:"수비수부터 없애세요."},
+    {fen:"2b1r3/p4Bk1/2p5/2p1q1p1/4N3/2PP2QP/PP4P1/4R2K b - - 0 27",goal:"line",line:["Qxg3","Nxg3","Rxe1+"],hit:[["e8","e1"]],end:"−+",q:"수비수부터 없애세요."}
+  ]
+};
+const BACK_RANK={
+  id:"backrank",
+  ko:"백랭크 메이트",
+  pic:{fen:"4R1k1/5ppp/8/8/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["e8","g8"]]},
+  steps:[],
+  qz:[
+    {fen:"6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",pre:"Rd8#",ar:[["d8","g8"]],text:["맨 뒷줄에 갇힌 킹을 룩이나 퀸으로 메이트하는 수다.","킹을 가둔 건? 자기 폰이다."]},
+    {fen:"6k1/5pp1/7p/8/8/8/5PPP/3R2K1 w - - 0 1",pre:"Rd8+",ar:[["d8","g8"]],text:["폰을 한 칸 밀어 두면? 그냥 체크다."]},
+    {fen:"6k1/1q3ppp/3p4/r3R3/1P6/2Pp4/3B1PPP/6K1 w - - 0 29",goal:"mate",hit:[["e8","g8"]],q:"메이트하세요."},
+    {fen:"r5k1/pb3ppp/1p3r2/8/3Qp3/7P/PPP2PPq/3RRKN1 w - - 0 21",goal:"line",line:["Qd8+","Rxd8","Rxd8#"],end:"1–0",text:["룩이 지키고 있으면? 퀸을 버리면 된다."],q:"2수 메이트하세요."},
+    {fen:"6k1/1rRNbppp/q3p3/5n2/P7/6P1/1P3P1P/2R3K1 w - - 0 28",goal:"line",line:["Rc8+","Bd8","Rxd8#"],end:"1–0",q:"2수 메이트하세요."}
+  ]
+};
+const SMOTHERED={
+  id:"smothered",
+  ko:"스머더드 메이트",
+  pic:{fen:"6rk/5Npp/8/8/8/8/8/4K3 b - - 0 1",at:"e8",ar:[["f7","h8"]]},
+  steps:[],
+  qz:[
+    {fen:"6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",pre:"Nf7#",ar:[["f7","h8"]],text:["자기 기물에 갇힌 킹을 나이트로 메이트하는 수다."]},
+    {fen:"6rk/pR4pp/5p1N/8/2pP2P1/P1P1P3/2q2PP1/5K2 w - - 0 30",goal:"mate",hit:[["f7","h8"]],q:"메이트하세요."},
+    {fen:"rn1qr1nk/ppp3pp/3b3N/8/8/8/PPP2PPP/RNB1R1K1 w - - 0 16",goal:"mate",hit:[["f7","h8"]],q:"메이트하세요."},
+    {fen:"4N1k1/3p4/7p/6p1/PB1N1p2/2P4n/1P4PP/6RK b - - 0 35",goal:"mate",hit:[["f2","h1"]],q:"메이트하세요."},
+    {fen:"r5k1/5Npp/8/8/2Q5/8/5PPP/6K1 w - - 0 1",goal:"line",line:["Nh6+","Kh8","Qg8+","Rxg8","Nf7#"],hit:[["h6","g8"],["c4","g8"]],end:"1–0",text:["킹 옆이 비어 있으면? 퀸을 버려서 룩을 부른다."],q:"3수 메이트하세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DOUBLE_CHECK,DEFENDER,BACK_RANK,SMOTHERED,QUEEN_MATE,MATE_SAFETY];
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
@@ -325,7 +401,7 @@ document.body.classList.add("m-learn");
 if(course)document.body.classList.add("m-course");
 const queenCourse=course===QUEEN_MATE;
 if(queenCourse)document.body.classList.add("m-queen");
-const bookCourse=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN].includes(course),bookSolved=new Set();
+const bookCourse=!!course&&![QUEEN_MATE,MATE_SAFETY].includes(course),bookSolved=new Set();
 if(bookCourse)document.body.classList.add("m-book");
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
@@ -649,7 +725,7 @@ function bookProgress(){
 }
 function judgeBook(m,previous){
   const q=C.qz[S.qi],g=S.g;
-  if(q.goal==="stale"?g.in_stalemate():q.goal==="mate"&&g.in_checkmate()){S.ar=q.hit||[];bookDone(q.goal==="mate"?"1–0":"½–½");return}
+  if(q.goal==="stale"?g.in_stalemate():q.goal==="mate"&&g.in_checkmate()){S.ar=q.hit||[];bookDone(q.goal!=="mate"?"½–½":S.me==="w"?"1–0":"0–1");return}
   if(q.goal==="castle"&&/[kq]/.test(m.flags)&&(!q.side||m.flags.includes(q.side))){bookDone("");return}
   if(q.goal==="ep"&&m.flags.includes("e")){bookDone(g.in_checkmate()?"1–0":"");return}
   if(q.goal==="line"&&q.line[S.lp].split("|").includes(m.san)){
