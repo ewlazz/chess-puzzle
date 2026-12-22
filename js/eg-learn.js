@@ -2,7 +2,6 @@
    모든 자리와 수순은 리체스 테이블베이스로 확인한 것만 씀 */
 (()=>{
 const CON=[
-{"id": "pin", "grp": "tactic", "ko": "핀", "prac": "puzzle.html?theme=pin", "steps": [{"fen": "4k3/8/2n5/1B6/3P4/8/8/4K3 w - - 0 1", "hl": ["c6", "e8"], "ar": [["b5", "e8"]], "t": "b5 비숍이 c6 나이트를 킹 앞에 묶었어요. 나이트가 움직이면 킹이 체크를 받으니 못 움직여요. 이게 핀이에요."}, {"m": "d5", "t": "묶인 기물은 도망을 못 가요. 폰으로 공격하면 그대로 잡혀요."}], "qz": [{"fen": "r3kb1r/p1pp1p1p/b1p3p1/3nq3/2P1N3/8/PP2QPPP/R1B1KB1R w KQkq - 0 11", "line": ["Nf6+", "Nxf6", "Qxe5+"], "q": "핀을 이용해요.", "why": "정답 수순: Nf6+ Nxf6 Qxe5+."}, {"fen": "2br4/5kpp/p4b2/5N1P/2p1R3/2P1B3/PP6/1K5R b - - 0 31", "line": ["Bxf5", "Kc1", "Bxe4"], "q": "핀을 이용해요.", "why": "정답 수순: Bxf5 Kc1 Bxe4."}, {"fen": "6r1/R5pk/3R4/7K/5p1P/6r1/8/8 w - - 0 43", "line": ["Rh6#"], "q": "묶인 폰을 이용해 메이트해요.", "why": "정답 수순: Rh6#."}]},
 {"id": "skewer", "grp": "tactic", "ko": "스큐어", "prac": "puzzle.html?theme=skewer", "steps": [{"fen": "4k2q/8/8/8/8/8/8/R3K3 w - - 0 1", "hl": ["e8", "h8"], "ar": [["a1", "a8"]], "t": "핀과 반대예요. 앞에 있는 큰 기물을 공격해서 비키게 하고 뒤에 있는 기물을 잡아요."}, {"m": "Ra8+ Kd7 Rxh8", "t": "킹이 비키면 h8 퀸이 떨어져요."}], "qz": [{"fen": "7R/p4p2/r4k2/5p1p/7P/6P1/5K2/8 w - - 0 47", "line": ["Rh6+", "Ke5", "Rxa6"], "q": "스큐어를 찾아요.", "why": "정답 수순: Rh6+ Ke5 Rxa6."}, {"fen": "3k3r/3n4/p1R2r1p/P2p4/3P4/4P3/1P2K1P1/2R5 w - - 1 29", "line": ["Rc8+", "Ke7", "Rxh8"], "q": "스큐어를 찾아요.", "why": "정답 수순: Rc8+ Ke7 Rxh8."}, {"fen": "2q2k2/5p2/3p2p1/1P4Pn/2P4P/2Q5/5PK1/8 w - - 0 41", "line": ["Qh8+", "Ke7", "Qxc8"], "q": "퀸으로 스큐어해요.", "why": "정답 수순: Qh8+ Ke7 Qxc8."}]},
 {"id": "discovered", "grp": "tactic", "ko": "디스커버드 어택", "prac": "puzzle.html?theme=discoveredAttack", "steps": [{"fen": "4k3/8/8/1q6/8/8/4B3/4R1K1 w - - 0 1", "hl": ["e1", "e8"], "ar": [["e2", "b5"]], "t": "앞의 기물이 비키면서 뒤 기물의 공격이 열려요. 비숍이 움직이면 e1 룩이 킹을 체크해요."}, {"m": "Bxb5+", "t": "비숍은 퀸을 잡고 체크는 룩이 해요. 흑은 체크부터 막아야 해서 비숍을 못 잡아요."}], "qz": [{"fen": "b1r3k1/5p1p/p7/4pp2/2B5/8/P4PPP/2R3K1 w - - 1 29", "line": ["Bxf7+", "Kxf7", "Rxc8"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Bxf7+ Kxf7 Rxc8."}, {"fen": "r1bq3k/ppp3p1/1bp4p/6r1/2BP3Q/2P5/PP3PPP/R1B2RK1 b - - 0 15", "line": ["Rxg2+", "Kxg2", "Qxh4"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Rxg2+ Kxg2 Qxh4."}, {"fen": "8/pp1k4/1bp5/3p4/1P2p2P/P5K1/6P1/2RB1r2 w - - 1 30", "line": ["Bg4+", "Ke7", "Rxf1"], "q": "디스커버드 어택을 찾아요.", "why": "정답 수순: Bg4+ Ke7 Rxf1."}]},
 {"id": "doublecheck", "grp": "tactic", "ko": "더블 체크", "prac": "puzzle.html?theme=doubleCheck", "steps": [{"fen": "4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1", "hl": ["e1", "e8"], "ar": [["e4", "f6"]], "t": "나이트가 비키면서 직접 체크하고, 동시에 e1 룩의 체크도 열려요. 체크가 두 군데서 오면 막거나 잡아서 풀 수 없어요."}, {"m": "Nf6+", "t": "더블 체크엔 킹이 움직이는 수밖에 없어요. 킹이 갈 칸이 없으면 바로 메이트예요."}], "qz": [{"fen": "2kr1bnr/p2b2pp/2p2p2/8/8/1BN5/PPP2PPP/R1BKR3 b - - 2 12", "line": ["Bg4#"], "q": "더블 체크로 메이트해요.", "why": "정답 수순: Bg4#."}, {"fen": "r2q2k1/p1p3bp/1p1pR1p1/2n5/3r4/1Q4N1/PPP2PPP/6K1 w - - 2 19", "line": ["Re8#"], "q": "더블 체크로 메이트해요.", "why": "정답 수순: Re8#."}, {"fen": "r2q1rk1/ppp4p/2n1p1pB/3pPb2/3P3b/2PB3P/PP4P1/RN1Q1KNR b - - 0 12", "line": ["Bxd3#"], "q": "더블 체크로 메이트해요.", "why": "정답 수순: Bxd3#."}]},
@@ -224,7 +223,7 @@ const QUEEN_MATE={
   ]
 };
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
-   stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순, sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
+   stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순(내 수는 "|"로 여러 개), sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
    text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸,
    hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가 */
 const STALEMATE={
@@ -287,7 +286,22 @@ const FORK={
     {fen:"r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5",goal:"line",line:["d5","Bd3","dxe4"],hit:[["d5","c4"],["d5","e4"]],end:"",text:["폰도 한다."],q:"포크하세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,QUEEN_MATE,MATE_SAFETY];
+const PIN={
+  id:"pin",
+  ko:"핀",
+  pic:{fen:"8/3k4/2n5/1B6/8/8/8/4K3 b - - 0 1",at:"a8",ar:[["b5","d7"]]},
+  steps:[],
+  qz:[
+    {fen:"4k3/8/2n5/8/3P4/8/4B3/4K3 w - - 0 1",pre:"Bb5",ar:[["b5","e8"]],text:["상대 기물을 뒤에 있는 기물 앞에 묶는 수다."]},
+    {fen:"4k3/8/2n5/1B6/3P4/8/8/4K3 b - - 1 1",ar:[["b5","e8"]],no:["a5","b4","a7","b8","d8","e7","e5"],text:["나이트가 움직이면? 킹이 잡힌다.","그래서 못 움직인다."]},
+    {fen:"4k3/8/2n5/1B6/3P4/8/8/4K3 b - - 1 1",pre:"Kd7",goal:"line",line:["d5","Kc7","dxc6|Bxc6"],hit:[["d5","c6"]],text:["묶인 기물은 도망을 못 간다.","폰으로 공격하면? 잡힌다."],q:"나이트를 잡으세요."},
+    {fen:"rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",pre:"Bg5",ar:[["g5","d8"]],text:["뒤에 있는 게 퀸이면? 움직일 수는 있다.","대신 퀸이 잡힌다."]},
+    {fen:"2br4/5kpp/p4b2/5N1P/2p1R3/2P1B3/PP6/1K5R b - - 0 31",goal:"line",line:["Bxf5","Kc1","Bxe4"],hit:[["f5","b1"]],end:"−+",q:"핀하세요."},
+    {fen:"r3kb1r/p1pp1p1p/b1p3p1/3nq3/2P1N3/8/PP2QPPP/R1B1KB1R w KQkq - 0 11",goal:"line",line:["Nf6+","Nxf6","Qxe5+"],hit:[["e2","e8"]],q:"핀을 이용하세요."},
+    {fen:"6r1/R5pk/3R4/7K/5p1P/6r1/8/8 w - - 0 43",goal:"mate",hit:[["a7","h7"]],q:"핀을 이용해 메이트하세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,QUEEN_MATE,MATE_SAFETY];
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
@@ -311,7 +325,7 @@ document.body.classList.add("m-learn");
 if(course)document.body.classList.add("m-course");
 const queenCourse=course===QUEEN_MATE;
 if(queenCourse)document.body.classList.add("m-queen");
-const bookCourse=[STALEMATE,EN_PASSANT,CASTLING,FORK].includes(course),bookSolved=new Set();
+const bookCourse=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN].includes(course),bookSolved=new Set();
 if(bookCourse)document.body.classList.add("m-book");
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
@@ -584,26 +598,23 @@ function bookPage(qi){
     S.last=m;S.busy=false;S.ar=q.ar||[];play(snd(S.g,m));render(m);
   },600);
 }
+const bookEnded=()=>document.body.classList.contains("book-end");
 function bookNext(){
-  if(document.body.classList.contains("book-end"))return;
+  if(bookEnded()){bookSolved.clear();bookPage(0);return}
   if(S.qi+1<C.qz.length)bookPage(S.qi+1);else bookEnd();
 }
 /* 마지막 장이 끝나면 보드에 물결이 한 번 지나간다 */
 function bookEnd(){
   const P=lp();P[C.id]=1;lsave(P);
-  counting=false;$("#lNext").textContent="다음 →";
+  counting=false;
   document.body.classList.add("book-end");
   const from=S.last?.to||"d4";
   order().forEach(s=>sqEl(s).style.setProperty("--d",Math.hypot(fi(s)-fi(from),s[1]-from[1]).toFixed(2)));
   $("#lStep").hidden=$("#courseProgress").hidden=$("#lQ").hidden=true;
   $("#lText").hidden=false;$("#lText").textContent="개념을 모두 알아봤어요.";
-  $("#lNext").disabled=true;
-  msg(`<div class="eacts"><button class="pri" id="bookPick">다음 개념 보기</button><button id="bookAgain">다시 보기</button></div>`);
-  $("#bookAgain").onclick=()=>{bookSolved.clear();bookPage(0)};
-  $("#bookPick").onclick=()=>{
-    const done=lp();
-    msg(`<div class="lpick">${COURSES.filter(c=>c!==C).map(c=>`<a class="lcard" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?"<small>배움</small>":""}</a>`).join("")}</div>`);
-  };
+  $("#lNext").textContent="다시 보기";$("#lNext").disabled=false;$("#lPrev").disabled=false;
+  const done=lp();
+  msg(`<div class="lpick">${COURSES.filter(c=>c!==C).map(c=>`<a class="lcard" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?"<small>배움</small>":""}</a>`).join("")}</div>`);
 }
 /* 지금까지 둔 수를 책의 수순처럼 적는다 */
 function bookMoves(result=""){
@@ -638,10 +649,10 @@ function bookProgress(){
 }
 function judgeBook(m,previous){
   const q=C.qz[S.qi],g=S.g;
-  if(q.goal==="stale"?g.in_stalemate():q.goal==="mate"&&g.in_checkmate()){bookDone(q.goal==="mate"?"1–0":"½–½");return}
+  if(q.goal==="stale"?g.in_stalemate():q.goal==="mate"&&g.in_checkmate()){S.ar=q.hit||[];bookDone(q.goal==="mate"?"1–0":"½–½");return}
   if(q.goal==="castle"&&/[kq]/.test(m.flags)&&(!q.side||m.flags.includes(q.side))){bookDone("");return}
   if(q.goal==="ep"&&m.flags.includes("e")){bookDone(g.in_checkmate()?"1–0":"");return}
-  if(q.goal==="line"&&m.san===q.line[S.lp]){
+  if(q.goal==="line"&&q.line[S.lp].split("|").includes(m.san)){
     if(S.lp===0&&q.hit)S.ar=q.hit;
     S.lp++;
     if(!bookProgress())reply(q.line,bookProgress);
@@ -886,14 +897,14 @@ bEl.addEventListener("pointercancel",e=>{
   if(rdrag?.id===e.pointerId)rdrag=null;
   if(drag?.id===e.pointerId){drag=null;S.sel=null;endFloat();render()}
 });
-$("#lPrev").onclick=()=>{if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
+$("#lPrev").onclick=()=>{if(bookCourse&&bookEnded())bookPage(S.qi);else if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
 $("#lNext").onclick=()=>{if(S.ph==="see")nextLesson();else if(bookCourse){if(counting)bookHold();else bookNext()}else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
 $("#queenHint").onclick=()=>{
   if(!queenCourse||!live())return;
   queen.show=!queen.show;queen.hint=queen.show?queenRecommendation():null;render();
 };
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
-  if(bookCourse&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();if(e.key==="ArrowRight"&&counting)bookHold();$(e.key==="ArrowRight"?"#lNext":"#lPrev").click();return}
+  if(bookCourse&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();if(e.key==="ArrowRight"&&bookEnded())return;if(e.key==="ArrowRight"&&counting)bookHold();$(e.key==="ArrowRight"?"#lNext":"#lPrev").click();return}
   if(e.key==="ArrowRight"&&S.ph==="see"){e.preventDefault();$("#lNext").click()}
   else if(e.key==="ArrowLeft"&&S.ph==="see"){e.preventDefault();if(S.i>0)see(S.i-1)}
   else if(e.key==="Escape"&&S.pm){S.pm=S.sel=null;render()}});
