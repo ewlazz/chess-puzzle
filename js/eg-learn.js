@@ -223,19 +223,33 @@ const QUEEN_MATE={
   ]
 };
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
-   stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순, sac: 마지막 기물을 버려 스테일메이트 */
+   stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순, sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상
+   text: 글, tip: 글 속 [!]를 누르면 나오는 말, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기 */
 const STALEMATE={
   id:"stalemate",
   ko:"스테일메이트",
+  next:"en-passant",
   steps:[],
   qz:[
-    {fen:"7k/8/6Q1/8/8/8/8/K7 b - - 0 1",text:["메이트가 아닌데 둘 곳이 없음 (무승부)"]},
-    {fen:"rnb1kbnr/pppp1pp1/4p3/7p/7P/4qPKR/4P1PQ/5BNR w kq - 2 11",text:["기물이 많지만 무승부.","백 차례이지만, 갈 수 있는 칸이 없어요."]},
+    {fen:"rnb1kbnr/pppp1pp1/4p3/7p/7P/4qPKR/4P1PQ/5BNR w kq - 2 11",plain:1,text:["기물이 이렇게 많은데 왜 무승부일까요?","체스에는 스테일메이트가 있습니다."]},
+    {fen:"rnb1kbnr/pppp1pp1/4p3/7p/7P/4qPKR/4P1PQ/5BNR w kq - 2 11",text:["체크가 아닌 상황에서 둘 수 있는 수가 없으면 스테일메이트입니다.","스테일메이트 즉시, 무승부입니다."]},
+    {fen:"7k/8/6Q1/8/8/8/8/K7 b - - 0 1",text:["흑 차례, 킹이 갈 곳이 없습니다.","스테일메이트"]},
     {fen:"k7/8/1K1Q4/8/8/8/8/8 w - - 0 1",goal:"stale",q:"스테일메이트를 만드세요."},
     {fen:"k7/8/1K1Q4/8/8/8/8/8 w - - 0 1",goal:"mate",q:"메이트하세요."},
     {fen:"7k/4K3/6P1/8/8/8/8/8 w - - 0 1",goal:"line",line:["Kf6","Kg8","g7","Kh7","Kf7"],q:"이기세요."},
     {fen:"8/4k3/4P3/3K4/8/8/8/8 b - - 0 1",goal:"line",line:["Ke8","Kd6","Kd8","e7+","Ke8","Ke6"],q:"비기세요."},
     {fen:"5r1k/5p1p/5p2/3p4/8/1q6/8/K5Q1 w - - 0 1",goal:"sac",q:"비기세요."}
+  ]
+};
+const EN_PASSANT={
+  id:"en-passant",
+  ko:"앙파상",
+  steps:[],
+  qz:[
+    {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",text:["앙파상은 상대방의 폰이 첫 이동으로 2칸을 전진했는데 그 바로 옆 칸에 자신의 폰이 있을 경우에 사용할 수 있다.","바로 다음 수에만 가능하다."]},
+    {fen:"4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",pre:"d5",ar:[["e5","d6"]],goal:"ep",text:["상대 폰을 잡을 수 있는데 이는 선택수[!]이며 폰을 잡은 대각선 방향으로 이동하고, 턴이 끝난다."],tip:"체스밈으로 앙파상은 강제라는 밈이 있다. 운영자도 동의한다!"},
+    {fen:"rnbqkbnr/ppp1pppp/8/8/3p4/P4N2/1PPPPPPP/RNBQKB1R w KQkq - 0 3",pre:"e4",goal:"ep",q:"앙파상하세요."},
+    {fen:"r1bq1r2/pp2n1p1/4N2k/3pPp1P/1b1n2Q1/2N5/PP3PP1/R1B1K2R b KQ - 0 14",pre:"g5",goal:"ep",q:"앙파상하세요."}
   ]
 };
 /* 목록 (endgame.js가 부름) */
@@ -244,12 +258,12 @@ window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=
     Object.entries(GRP).map(([g,t])=>`<h2 class="gsec">${t}</h2><div class="gcards">${CON.filter(c=>c.grp===g).map(c=>{const s=c.steps[0];
       return `<a class="gcard" href="learn.html?c=${c.id}">${miniBoard(s.fen,c.o||s.fen.split(" ")[1],null)}<span><b>${esc(c.ko)}</b>${P[c.id]?"<small>배움</small>":""}</span></a>`}).join("")}</div>`).join("")}};
 
-const CID=new URL(location.href).searchParams.get("c"),course=[QUEEN_MATE,MATE_SAFETY,STALEMATE].find(c=>c.id===CID),C=course||CON.find(c=>c.id===CID);
+const CID=new URL(location.href).searchParams.get("c"),course=[QUEEN_MATE,MATE_SAFETY,STALEMATE,EN_PASSANT].find(c=>c.id===CID),C=course||CON.find(c=>c.id===CID);
 if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  for(const [id,selector] of [[QUEEN_MATE.id,"#queenCourseStart"],[MATE_SAFETY.id,"#courseStart"],[STALEMATE.id,"#staleCourseStart"]]){
+  for(const [id,selector] of [[QUEEN_MATE.id,"#queenCourseStart"],[MATE_SAFETY.id,"#courseStart"],[STALEMATE.id,"#staleCourseStart"],[EN_PASSANT.id,"#epCourseStart"]]){
     const start=$(selector);
     if(start&&progress[id])start.textContent="다시 학습하기 →";
   }
@@ -259,7 +273,7 @@ document.body.classList.add("m-learn");
 if(course)document.body.classList.add("m-course");
 const queenCourse=course===QUEEN_MATE;
 if(queenCourse)document.body.classList.add("m-queen");
-const bookCourse=course===STALEMATE,bookSolved=new Set();
+const bookCourse=course===STALEMATE||course===EN_PASSANT,bookSolved=new Set();
 if(bookCourse)document.body.classList.add("m-book");
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
@@ -382,7 +396,7 @@ function render(an,back=false){const g=S.g,dots=S.sel&&(live()||waiting())?targe
     const mark=circles.has(s)?'<span class="mk" style="background:#6A80B4"></span>':"";
     const guide=(cage?'<span class="qcage"></span>':"")+(from||to?`<span class="qhint ${from?"from":"to"}"></span>`:"");
     return `<div class="${cls}" data-sq="${s}">${mark}${guide}${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
-  mk.innerHTML=S.ar.map(([a,b])=>arrowSvg(a,b,"#5C54D6")).join("")+(bookCourse&&S.g.in_stalemate()?staleMarks(S.g,s=>S.orient==="w"?[fi(s)+.5,8.5-s[1]]:[7.5-fi(s),s[1]-.5]):"")+(queenCourse&&queen.hint?`<g class="recommendation">${arrowSvg(queen.hint.from,queen.hint.to,"#00756D")}</g>`:"")+Array.from(marks.values(),([a,b])=>`<g class="user-arrow">${arrowSvg(a,b,"#242942")}</g>`).join("");
+  mk.innerHTML=S.ar.map(([a,b])=>arrowSvg(a,b,"#5C54D6")).join("")+(bookCourse&&S.g.in_stalemate()?bookDraw():"")+(queenCourse&&queen.hint?`<g class="recommendation">${arrowSvg(queen.hint.from,queen.hint.to,"#00756D")}</g>`:"")+Array.from(marks.values(),([a,b])=>`<g class="user-arrow">${arrowSvg(a,b,"#242942")}</g>`).join("");
   if(queenCourse){
     const hint=$("#queenHint");
     hint.disabled=!live();
@@ -468,38 +482,77 @@ function restore(m,previous,text,hint,sound=true){
   msg(esc(text),"bad");render();
   later(()=>{
     S.g.undo();S.last=previous;S.bad=null;S.busy=false;
-    if(bookCourse&&S.g.history().length)msg(bookMoves());
+    if(bookCourse){S.ar=C.qz[S.qi].ar||[];if(!C.qz[S.qi].pre&&S.g.history().length)msg(bookMoves())}
     if(hint)S.ar=[[hint.from,hint.to]];
     if(queenCourse&&queen.show)queen.hint=queenRecommendation();
     render(m,true);
   },330);
 }
+const boardXY=s=>S.orient==="w"?[fi(s)+.5,8.5-s[1]]:[7.5-fi(s),s[1]-.5];
+/* 스테일메이트 자리: 퇴로 표시와 두 킹의 ½ */
+function bookDraw(){
+  const half=order().filter(s=>S.g.get(s)?.type==="k").map(s=>{
+    const [x,y]=boardXY(s),w=.46;
+    return `<image class="half" href="icons/draw_${S.g.get(s).color==="w"?"white":"black"}.png" x="${x>7?x-.6:x+.2}" y="${Math.max(y-.62,0)}" width="${w}" height="${w}"/>`;
+  }).join("");
+  return (C.qz[S.qi].plain?"":staleMarks(S.g,boardXY))+half;
+}
 function bookPage(qi){
   resetBoard();S.ph="quiz";S.qi=qi;
-  const q=C.qz[qi],last=qi===C.qz.length-1;
-  S.g=new Chess(q.fen);S.me=S.g.turn();S.orient=q.goal?S.me:"w";S.last=null;S.hl=[];S.ar=[];
+  const q=C.qz[qi];
+  document.body.classList.remove("book-end");
+  S.g=new Chess(q.fen);
+  const turn=S.g.turn();
+  S.me=q.pre?(turn==="w"?"b":"w"):turn;S.orient=q.goal?S.me:"w";S.last=null;S.hl=[];S.ar=[];
   S.done=!q.goal;
-  $("#lStep").textContent=`${qi+1} / ${C.qz.length}`;
+  $("#lStep").textContent=`${qi+1} / ${C.qz.length}`;$("#lStep").hidden=false;
   $("#courseProgress").max=C.qz.length;$("#courseProgress").value=qi+1;$("#courseProgress").hidden=false;
   $("#lName").hidden=true;
-  $("#lText").hidden=!q.text;$("#lText").innerHTML=(q.text||[]).map(esc).join("<br>");
-  $("#lQ").hidden=!q.goal;$("#lQ").innerHTML=q.goal?`<i class="${S.me}"></i>${side(S.me)} 차례 · ${esc(q.q)}`:"";
+  $("#lText").hidden=!q.text;
+  $("#lText").innerHTML=(q.text||[]).map(esc).join("<br>").replace("[!]",'<button class="btip" id="bookTip" aria-expanded="false" aria-label="앙파상 밈"><img src="icons/great.svg" alt=""></button>');
+  if(q.tip){
+    $("#lText").insertAdjacentHTML("beforeend",`<span class="btext" id="bookTipText" hidden>${esc(q.tip)}</span>`);
+    $("#bookTip").onclick=e=>{const t=$("#bookTipText");t.hidden=!t.hidden;e.currentTarget.setAttribute("aria-expanded",String(!t.hidden))};
+  }
+  $("#lQ").hidden=!q.q;$("#lQ").innerHTML=q.q?`<i class="${S.me}"></i>${side(S.me)} 차례 · ${esc(q.q)}`:"";
   $("#lPrev").disabled=qi===0;
-  $("#lNext").textContent=last?"학습 홈 →":"다음 →";$("#lNext").disabled=!!q.goal&&!bookSolved.has(qi);
-  msg("");render();
+  $("#lNext").textContent="다음 →";$("#lNext").disabled=!!q.goal&&!bookSolved.has(qi);
+  msg("");
+  if(!q.pre){render();return}
+  S.busy="pre";render();
+  later(()=>{
+    const m=S.g.move(q.pre);
+    S.last=m;S.busy=false;S.ar=q.ar||[];play(snd(S.g,m));render(m);
+  },600);
 }
-function bookNext(){if(S.qi+1<C.qz.length)bookPage(S.qi+1);else location.href="learn.html"}
+function bookNext(){
+  if(document.body.classList.contains("book-end"))return;
+  if(S.qi+1<C.qz.length)bookPage(S.qi+1);else bookEnd();
+}
+/* 마지막 장이 끝나면 보드에 물결이 한 번 지나간다 */
+function bookEnd(){
+  const P=lp();P[C.id]=1;lsave(P);
+  document.body.classList.add("book-end");
+  const from=S.last?.to||"d4";
+  order().forEach(s=>sqEl(s).style.setProperty("--d",Math.hypot(fi(s)-fi(from),s[1]-from[1]).toFixed(2)));
+  play("achievement");
+  $("#lStep").hidden=$("#courseProgress").hidden=$("#lQ").hidden=true;
+  $("#lText").hidden=false;$("#lText").textContent="개념을 모두 알아봤어요.";
+  $("#lNext").disabled=true;
+  msg(`<div class="eacts"><a class="btn main" href="learn.html${C.next?"?c="+C.next:""}">다음 개념 보기</a><button id="bookAgain">다시 보기</button></div>`);
+  $("#bookAgain").onclick=()=>{bookSolved.clear();bookPage(0)};
+}
 /* 지금까지 둔 수를 책의 수순처럼 적는다 */
 function bookMoves(result=""){
-  const first=S.me==="b"?["…"]:[];
-  const all=first.concat(S.g.history()),out=[];
-  for(let i=0;i<all.length;i+=2)out.push(`${i/2+1}. ${all.slice(i,i+2).join(" ")}`);
+  const [,turn,,,,no]=C.qz[S.qi].fen.split(" ");
+  const all=(turn==="b"?["…"]:[]).concat(S.g.history()),out=[];
+  for(let i=0;i<all.length;i+=2)out.push(`${i/2+Number(no)}. ${all.slice(i,i+2).join(" ")}`);
   return `<b class="bmoves">${esc(out.join(" ")+(result?"  "+result:""))}</b>`;
 }
 function bookDone(result){
   S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);
-  if(S.qi===C.qz.length-1){const P=lp();P[C.id]=1;lsave(P)}
   msg(bookMoves(result),"good");$("#lNext").disabled=false;render();
+  if(S.qi===C.qz.length-1)later(bookEnd,1600);
 }
 function bookProgress(){
   const q=C.qz[S.qi];
@@ -511,6 +564,7 @@ function bookProgress(){
 function judgeBook(m,previous){
   const q=C.qz[S.qi],g=S.g;
   if(q.goal==="stale"?g.in_stalemate():q.goal==="mate"&&g.in_checkmate()){bookDone(q.goal==="mate"?"1–0":"½–½");return}
+  if(q.goal==="ep"&&m.flags.includes("e")){bookDone(g.in_checkmate()?"1–0":"");return}
   if(q.goal==="line"&&m.san===q.line[S.lp]){
     S.lp++;
     if(!bookProgress())reply(q.line,bookProgress);

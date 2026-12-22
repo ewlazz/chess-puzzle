@@ -96,9 +96,22 @@ header .nav,footer .wrap{max-width:1440px}
 .m-queen .qhint.to{background:#25cab191}
 .m-queen .ebar button{font-size:16px}
 .queen-feedback-slot{display:none}
-.m-book .ltext{font-size:20px;line-height:1.6}
+.m-course.m-book .ltext{font-size:clamp(18px,2vw,20px);line-height:1.6;word-break:keep-all}
 .m-book .egoal{font-size:19px}
 .bmoves{font-family:"Inter","Pretendard",sans-serif;font-size:18px;white-space:pre-wrap}
+.btip{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;margin:0 -3px;border:0;background:none;vertical-align:-9px;cursor:pointer}
+.btip img{width:22px;height:22px}
+.btext{display:block;margin-top:12px;padding:12px 14px;border:1px solid #C4C9DC;border-radius:4px;font-size:17px}
+.btext[hidden]{display:none}
+.half{transform-box:fill-box;transform-origin:center;animation:half-in .35s ease-out}
+@keyframes half-in{from{transform:scale(0)}70%{transform:scale(1.2)}}
+.book-end #lMsg{border:0;padding:0}
+.m-course.book-end .ltext{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em}
+.book-end #lb8 .s8::before{content:"";position:absolute;inset:0;background:#5C54D6;opacity:0;pointer-events:none;animation:book-wave .6s ease-out calc(var(--d)*90ms)}
+.book-end #lb8 .s8 .pc{animation:book-hop .45s ease-out calc(var(--d)*90ms)}
+@keyframes book-wave{30%{opacity:.75}}
+@keyframes book-hop{40%{transform:translateY(-14%) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.half,.book-end #lb8 .s8::before,.book-end #lb8 .s8 .pc{animation:none}}
 .m-queen .queen-feedback-slot{display:block;min-height:58px}
 .m-queen #queenFeedback{margin:0 0 8px}
 .m-queen #queenFeedback:not([hidden]){background:var(--card);line-height:1.35}
@@ -141,8 +154,11 @@ header .nav,footer .wrap{max-width:1440px}
     </article>
     <article class="course-feature" aria-labelledby="staleTitle">
       <h2 id="staleTitle">스테일메이트</h2>
-      <p>메이트가 아닌데 둘 곳이 없음 (무승부)</p>
-      <a id="staleCourseStart" class="btn main" href="learn.html?c=stalemate">학습 시작 →</a>
+            <a id="staleCourseStart" class="btn main" href="learn.html?c=stalemate">학습 시작 →</a>
+    </article>
+    <article class="course-feature" aria-labelledby="epTitle">
+      <h2 id="epTitle">앙파상</h2>
+      <a id="epCourseStart" class="btn main" href="learn.html?c=en-passant">학습 시작 →</a>
     </article>
     <details class="concept-index"><summary>다른 개념 찾아보기</summary><div id="cList"></div></details>
   </div>
@@ -177,6 +193,6 @@ header .nav,footer .wrap{max-width:1440px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
 <script src="js/stalemate.js?v=3"></script>
-<script src="js/eg-learn.js?v=59"></script>
+<script src="js/eg-learn.js?v=60"></script>
 </body>
 </html>
