@@ -524,7 +524,7 @@ const INTERFERENCE={
     {fen:"4r1k1/4Nppp/8/8/4n3/B7/5PPP/4R1K1 b - - 1 1",pre:"Kh8",ar:[["e1","e4"]],goal:"line",line:["Rxe4"],text:["나이트를 지키는 건 룩이었다.","길이 끊기면? 나이트가 잡힌다."],q:"나이트를 잡으세요."},
     {fen:"2r3k1/1b2q1pp/p2p2r1/4p3/1Np1np2/P1P2B1P/1P3PP1/R2Q1RK1 w - - 4 21",goal:"line",line:["Nd5","Qe6","Bxe4"],hit:[["d5","e7"],["f3","e4"]],q:"간섭하세요."},
     {fen:"r2qkb1r/1bBn1pp1/pp2p2p/8/3P4/4P3/PP2NPPP/2RQKB1R b Kkq - 0 12",goal:"line",line:["Bb4+","Nc3","Qxc7"],hit:[["b4","e1"]],end:"−+",text:["상대가 스스로 끼어들게 만들 수도 있다."],q:"비숍을 잡으세요."},
-    {fen:"2rq1r1k/1p2bp1p/p3p2Q/3p4/3P4/P2P3P/1P1N1PP1/R4RK1 b - - 0 18",goal:"line",line:["Bg5","Qh5","Bxd2"],hit:[["g5","h6"],["g5","d2"]],end:"−+",q:"간섭하세요."}
+    {fen:"1r1qr1k1/1b1n1nbp/p2p4/1P1NpP2/8/4BQP1/1P1N2BP/2R1R1K1 b - - 2 21",goal:"line",line:["e4","Qd1","Bxd5"],hit:[["b7","d5"]],end:"−+",q:"간섭하세요."}
   ]
 };
 const CLEARANCE={
@@ -607,12 +607,14 @@ const DAMIANO={
   ]
 };
 const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY];
-const lessonCard=(c,done)=>`<a class="lcard" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?"<small>배움</small>":""}</a>`;
+/* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
+const READ='<i class="rchk" role="img" aria-label="배움"></i>';
+const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
 /* 목록 (endgame.js가 부름) */
 window.EGL={con:CON,list(){const P=lp(),nx=CON.find(c=>!P[c.id]),n=CON.filter(c=>P[c.id]).length;
   return `<p class="lnext">${nx?`다음 배울 것 <a href="learn.html?c=${nx.id}">${esc(nx.ko)}</a>`:"다 배웠어요"}<span>${n} / ${CON.length}</span></p>`+
     Object.entries(GRP).filter(([g])=>CON.some(c=>c.grp===g)).map(([g,t])=>`<h2 class="gsec">${t}</h2><div class="gcards">${CON.filter(c=>c.grp===g).map(c=>{const s=c.steps[0];
-      return `<a class="gcard" href="learn.html?c=${c.id}">${miniBoard(s.fen,c.o||s.fen.split(" ")[1],null)}<span><b>${esc(c.ko)}</b>${P[c.id]?"<small>배움</small>":""}</span></a>`}).join("")}</div>`).join("")}};
+      return `<a class="gcard${P[c.id]?" read":""}" href="learn.html?c=${c.id}">${miniBoard(s.fen,c.o||s.fen.split(" ")[1],null)}<span><b>${esc(c.ko)}</b></span>${P[c.id]?READ:""}</a>`}).join("")}</div>`).join("")}};
 
 const CID=new URL(location.href).searchParams.get("c"),course=COURSES.find(c=>c.id===CID),C=course||CON.find(c=>c.id===CID);
 if(!C){
@@ -763,7 +765,7 @@ function render(an,back=false){const g=S.g,dots=S.sel&&(live()||waiting())?targe
     hint.textContent=queen.hint?"추천 수 숨기기":"추천 수 보기";
   }
   if(an)slideMove(bEl,an,back)}
-const msg=(t,c)=>{const e=$(queenCourse?"#queenFeedback":"#lMsg");e.hidden=!t;e.className="emsg"+(c?" "+c:"");e.innerHTML=t};
+const msg=(t,c)=>{const e=$("#lMsg");e.hidden=!t;e.className="emsg"+(c?" "+c:"");e.innerHTML=t};
 const side=c=>c==="w"?"백":"흑";
 
 function resetBoard(keepDrag=false){
@@ -912,12 +914,17 @@ function bookNext(){
 function bookEnd(){
   const P=lp();P[C.id]=1;lsave(P);
   counting=false;
+  $("#lNext").textContent="다시 보기";$("#lNext").disabled=false;$("#lPrev").disabled=false;
+  endScreen("개념을 모두 알아봤어요.");
+}
+/* 마지막 화면: 보드 물결, 한 줄, 추천 레슨 6개 */
+function endScreen(text){
+  const P=lp();
   document.body.classList.add("book-end");
   const from=S.last?.to||"d4";
   order().forEach(s=>sqEl(s).style.setProperty("--d",Math.hypot(fi(s)-fi(from),s[1]-from[1]).toFixed(2)));
   $("#lStep").hidden=$("#courseProgress").hidden=$("#lQ").hidden=true;
-  $("#lText").hidden=false;$("#lText").textContent="개념을 모두 알아봤어요.";
-  $("#lNext").textContent="다시 보기";$("#lNext").disabled=false;$("#lPrev").disabled=false;
+  $("#lText").hidden=false;$("#lText").textContent=text;
   /* 다음 순서부터, 아직 안 배운 레슨을 먼저 추천한다 */
   const at=COURSES.indexOf(C),rest=COURSES.slice(at+1).concat(COURSES.slice(0,at));
   const picks=rest.filter(c=>!P[c.id]).concat(rest.filter(c=>P[c.id])).slice(0,6);
@@ -978,15 +985,23 @@ function judgeBook(m,previous){
   }
   restore(m,previous,"");
 }
+/* 오른쪽 칸의 단계 목록. 누르면 그 단계로 간다 */
+function queenSteps(now){
+  $("#lName").textContent=now;
+  const el=$("#queenSteps");
+  el.innerHTML=C.qz.map((q,i)=>`<li><button${i===S.qi?' aria-current="step"':""}>${esc(i===S.qi?now:q.title)}</button></li>`).join("");
+  el.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>queenQuiz(i));
+}
 async function queenQuiz(qi){
   resetBoard();S.ph="quiz";S.qi=qi;S.last=null;S.hl=[];S.ar=[];S.me=S.orient="w";
   queen.finish=false;queen.show=qi===0;queen.hint=null;queen.played.clear();
   const q=C.qz[qi];
-  $("#lName").textContent=q.title;
+  document.body.classList.remove("book-end");$("#lStep").hidden=false;
+  queenSteps(q.title);
   $("#lStep").textContent=`${qi+1} / ${C.qz.length}`;
   $("#courseProgress").max=C.qz.length;$("#courseProgress").value=qi+1;$("#courseProgress").hidden=false;
   $("#lQ").hidden=true;$("#lText").hidden=true;
-  $("#lPrev").disabled=qi===0;msg("");
+  $("#lPrev").disabled=qi===0;$("#lNext").textContent="새 배치 →";$("#lNext").disabled=false;msg("");
   if(qi===2){
     S.busy="load";render();
     msg("준비 중…");
@@ -1007,9 +1022,8 @@ async function queenQuiz(qi){
 function queenDone(){
   S.done=true;S.busy=false;S.pm=null;queen.hint=null;S.hl=[];
   const P=lp();P[C.id]=1;lsave(P);
-  msg('<strong>체크메이트!</strong><div class="eacts"><button class="pri" id="queenAgain">새 배치 →</button></div>',"good");
-  $("#queenAgain").onclick=()=>queenQuiz(2);
   render();
+  endScreen("체크메이트!");
 }
 function queenReply(m,after){
   S.busy="reply";render();
@@ -1038,7 +1052,7 @@ async function judgeQueen(m,previous){
     queenReply(moves[0],()=>{
       if(m.to===queenTarget){
         queen.finish=true;S.hl=[];
-        $("#lName").textContent="메이트하기";
+        queenSteps("메이트하기");
       }
       return false;
     });return;
@@ -1216,8 +1230,8 @@ bEl.addEventListener("pointercancel",e=>{
   if(rdrag?.id===e.pointerId)rdrag=null;
   if(drag?.id===e.pointerId){drag=null;S.sel=null;endFloat();render()}
 });
-$("#lPrev").onclick=()=>{if(bookCourse&&bookEnded())bookPage(S.qi);else if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
-$("#lNext").onclick=()=>{if(S.ph==="see")nextLesson();else if(bookCourse){if(counting)bookHold();else bookNext()}else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
+$("#lPrev").onclick=()=>{if(queenCourse&&S.done){queenQuiz(S.qi);return}if(bookCourse&&bookEnded())bookPage(S.qi);else if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
+$("#lNext").onclick=()=>{if(queenCourse){queenQuiz(2);return}if(S.ph==="see")nextLesson();else if(bookCourse){if(counting)bookHold();else bookNext()}else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
 $("#queenHint").onclick=()=>{
   if(!queenCourse||!live())return;
   queen.show=!queen.show;queen.hint=queen.show?queenRecommendation():null;render();
