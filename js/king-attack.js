@@ -22,7 +22,7 @@ const CENTER_KING_2={
   pic:{fen:"4k2r/5p1p/7B/8/8/8/8/8 b - - 0 1",at:"e8",ar:[["h6","f8"]]},
   steps:[],
   qz:[
-    {fen:"r1bqk1nr/pppp1ppp/1bn5/8/2B1P3/2P2N2/P4PPP/RNBQ1RK1 w kq - 0 8",pre:"Ba3",ar:[["a3","f8"]],text:["**킹은 공격받는 칸을 지나갈 수 없다. 그래서 f8을 노리면 캐슬링을 못 한다.**","에번스 갬빗에서 자주 나온다."]},
+    {fen:"r1bqk1nr/pppp1ppp/1bn5/8/2B1P3/2P2N2/P4PPP/RNBQ1RK1 w kq - 0 8",pre:"Ba3",ar:[["a3","f8"]],text:["**킹은 공격받는 칸을 지나갈 수 없다. 그래서 f8을 노리면 캐슬링을 못 한다.**","에반스 갬빗에서 자주 나온다."]},
     {fen:"r1bqk1nr/pppp1pp1/1bn4p/8/2B1P3/B1P2N2/P4PPP/RN1Q1RK1 w kq - 0 9",ar:[["a3","f8"]],goal:"line",line:["Bxf7+","Kxf7","Qd5+","Ke8","Qh5+","g6","Qxg6#"],hit:[["f7","e8"]],end:"1–0",text:["a3 비숍이 e7과 f8을 막고 있어서 킹이 돌아가도 갈 곳이 없다."],q:"4수 메이트하세요."},
     {fen:"rn1qkb1r/5ppp/p2p4/1p4P1/3N1pQ1/1B6/PPP2P1P/2KR3b w kq - 0 14",goal:"line",line:["Bxf7+","Kxf7","Qe6#"],hit:[["f7","e8"]],end:"1–0",text:["룩과 비숍이 모자라도 킹이 중앙에 있으면 이길 수 있다."],q:"2수 메이트하세요."},
     {fen:"r1b1kbr1/pppq1p1p/3p1Qp1/6B1/3pP1n1/1B6/PPP2PPP/R3K1NR w KQq - 3 12",goal:"line",line:["Bxf7+","Qxf7","Qd8#"],hit:[["f7","e8"]],end:"1–0",q:"2수 메이트하세요."},
@@ -175,10 +175,10 @@ const DOUBLE_BISHOP_4={
   view:"b",
   steps:[],
   qz:[
-    {fen:"3r1rk1/p3qp1p/2bb2p1/2p5/3p4/1P2P3/PBQN1PPP/2R2RK1 w - - 0 19",pre:["exd4","Bxh2+","Kxh2","Qh4+"],text:["1914년 상트페테르부르크, 님초비치와 타라시의 판이다. 흑도 h2와 g2에 똑같이 희생할 수 있다."]},
+    {fen:"3r1rk1/p3qp1p/2bb2p1/2p5/3p4/1P2P3/PBQN1PPP/2R2RK1 w - - 0 19",pre:["exd4","Bxh2+","Kxh2","Qh4+"],text:["1914년 상트페테르부르크, 님조비치와 타라시의 판이다. 흑도 h2와 g2에 똑같이 희생할 수 있다."]},
     {fen:"3r1rk1/p4p1p/2b3p1/2p5/3P3q/1P6/PBQN1PPK/2R2R2 w - - 1 21",pre:"Kg1",goal:"line",line:["Bxg2"],hit:[["g2","g1"]],end:"",q:"두 번째 비숍을 희생하세요."},
     {fen:"3r1rk1/p4p1p/6p1/2p5/3P3q/1P6/PBQN1Pb1/2R2RK1 w - - 0 22",pre:"Kxg2",goal:"line",line:["Qg4+","Kh1","Rd5"],hit:[["g4","g2"]],end:"−+",text:["킹이 비숍을 잡으면 (1)과 같다. 이번에는 룩이 d5로 올라와서 h5로 간다."],q:"체크하고 룩을 올리세요."},
-    {fen:"3r1rk1/p4p1p/6p1/2p5/3P3q/1P6/PBQN1Pb1/2R2RK1 w - - 0 22",pre:"f3",goal:"line",line:["Rfe8"],hit:[["e8","e2"]],end:"",text:["님초비치는 안 잡고 f3를 뒀다. 번이 버틴 수와 같다.","이번에는 e줄이 열려 있다. 룩이 들어오면 킹이 도망갈 길이 없다."],q:"룩을 e줄로 옮기세요."},
+    {fen:"3r1rk1/p4p1p/6p1/2p5/3P3q/1P6/PBQN1Pb1/2R2RK1 w - - 0 22",pre:"f3",goal:"line",line:["Rfe8"],hit:[["e8","e2"]],end:"",text:["님조비치는 안 잡고 f3를 뒀다. 번이 버틴 수와 같다.","이번에는 e줄이 열려 있다. 룩이 들어오면 킹이 도망갈 길이 없다."],q:"룩을 e줄로 옮기세요."},
     {fen:"3rr1k1/p4p1p/6p1/2p5/3P3q/1P3P2/PBQN2b1/2R2RK1 w - - 1 23",pre:"Ne4",goal:"line",line:["Qh1+","Kf2","Bxf1"],hit:[["h1","g1"]],end:"",text:["비숍은 아직 살아 있다. 퀸 체크 다음에 룩을 잡는다."],q:"룩을 잡으세요."},
     {fen:"3rr1k1/p4p1p/6p1/2p5/3PN3/1P3P2/PBQ2K2/2R2b1q w - - 0 25",pre:["d5","f5","Qc3"],ar:[["c3","g7"]],text:["백도 메이트를 노린다. Qg7이나 Qh8이 오면 흑이 진다. 이제 흑은 체크로만 가야 한다."]},
     {fen:"3rr1k1/p6p/6p1/2pP1p2/4N3/1PQ2P2/PB3K2/2R2b1q b - - 1 26",goal:"line",line:["Qg2+"],hit:[["g2","f2"]],end:"",text:["체크를 잘못 고르면 비긴다."],q:"이기는 체크를 고르세요."},
