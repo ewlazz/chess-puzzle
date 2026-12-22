@@ -90,7 +90,8 @@ const QUEEN_MATE={
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순(내 수는 "|"로 여러 개), sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
    text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸, room: 상대 킹이 다닐 수 있는 칸 칠하기(퀸·룩·비숍),
    hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가, after: 풀고 난 뒤에만 보여 줄 글, tag: 풀고 난 뒤에만 보여 줄 이름,
-   guard: 메이트를 막는 문제. 틀리면 메이트를 화살표로 보여 준다 */
+   guard: 메이트를 막는 문제. 틀리면 메이트를 화살표로 보여 준다,
+   bad: 첫 수로 두면 안 되는 후보와 상대가 되받는 수순. 틀리면 보드에서 그대로 둔다 */
 const STALEMATE={
   id:"stalemate",
   ko:"스테일메이트",
@@ -1796,6 +1797,7 @@ function judgeBook(m,previous){
     if(!bookProgress())reply(q.line,bookProgress);
     return;
   }
+  if(S.lp===0&&q.bad?.[m.san]){refute(q.bad[m.san]);return}
   if(q.goal==="sac"){
     if(sacForced()){msg(bookMoves());reply([g.moves()[0]],bookProgress);return}
   }
@@ -1809,6 +1811,20 @@ function judgeBook(m,previous){
   /* 막기 문제: 메이트당하는 수면 그 메이트를 보여 준다 */
   const mate=q.guard&&g.moves({verbose:true}).find(x=>x.san.endsWith("#"));
   restore(m,previous,mate?`메이트당하는 수다. ${mate.san}`:q.guard?"지는 수다.":"",mate);
+}
+/* 틀린 후보 수: 상대가 되받는 수를 보드에서 보여 주고 멈춘다 */
+function refute(line){
+  let i=0;
+  S.busy="pre";msg(bookMoves());render();
+  const step=()=>{
+    const m=S.g.move(line[i++]),end=i===line.length;
+    S.last=m;play(snd(S.g,m));
+    if(end){S.busy=false;S.done=true}else later(step,900);
+    msg(bookMoves()+(end?'<div class="eacts"><button id="bookRetry">다시 두기</button></div>':""),end?"bad":"");
+    render(m);
+    if(end)$("#bookRetry").onclick=()=>bookPage(S.qi,bookFen);
+  };
+  later(step,600);
 }
 /* 상대 수: 스톡피시 */
 let engine=null;
