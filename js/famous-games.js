@@ -109,9 +109,9 @@ const GAME_RUBINSTEIN={
     {fen:"3r4/pp2kppp/4pn2/8/1PB3b1/P3PN2/4KPPP/R7 b - - 0 18",pre:["Ne4","Ke1","Bxf3","gxf3"],text:["비숍을 나이트와 바꿔서 백 폰을 f줄에 겹쳤다. 이제 h2 폰을 지켜줄 폰이 없다.","기물이 줄어들수록 이런 약점이 커진다."]},
     {fen:"3r4/pp2kppp/4p3/8/1PB1n3/P3PP2/5P1P/R3K3 b - - 0 20",pre:["Nd6","Be2","Rc8","Kd2","Nc4+","Bxc4","Rxc4","Rc1"],goal:"line",line:["Rxc1"],end:"",text:["백이 룩을 바꾸자고 했다.[1]"],tip:"이 수가 진 원인이다. 룩을 남겨뒀으면 백도 버틸 수 있었다.",q:"이기는 엔드게임으로 가세요."},
     {fen:"8/pp2kppp/4p3/8/1P6/P3PP2/3K1P1P/2r5 w - - 0 25",pre:"Kxc1",goal:"line",line:["Kf6","Kd2","Kg5","Ke2","Kh4","Kf1","Kh3"],hit:[["h3","h2"]],end:"",text:["백은 h2 폰을 킹으로만 지킬 수 있다."],q:"킹으로 h2 폰을 공격하세요."},
-    {fen:"8/pp3ppp/4p3/8/1P6/P3PP1k/5P1P/5K2 w - - 7 29",pre:["Kg1","e5","Kh1"],goal:"line",line:["b5"],end:"",text:["백 킹은 이제 g1과 h1만 왔다 갔다 한다. 백한테 남은 건 a4로 퀸 쪽을 푸는 것이다."],q:"퀸 쪽을 먼저 잠그세요."},
+    {fen:"8/pp3ppp/4p3/8/1P6/P3PP1k/5P1P/5K2 w - - 7 29",pre:["Kg1","e5","Kh1"],goal:"line",line:["b5"],end:"",text:["백 킹은 이제 g1과 h1만 왔다 갔다 한다. 백한테 남은 건 a4로 퀸사이드를 푸는 것이다."],q:"퀸사이드를 먼저 잠그세요."},
     {fen:"8/p4ppp/8/1p2p3/1P6/P3PP1k/5P1P/7K w - - 0 31",pre:["Kg1","f5","Kh1","g5","Kg1","h5","Kh1","g4"],text:["급할 게 없으니까 폰을 다 데려온다. h2 폰은 공격하는 폰이 하나 더 오면 떨어진다."]},
-    {fen:"8/p7/8/1p2pp1p/1P4p1/P3PP1k/5P1P/7K w - - 0 35",pre:["e4","fxe4","fxe4"],goal:"line",line:["h4","Kg1","g3","hxg3","hxg3"],end:"0–1",text:["h2 폰은 혼자서 킹 쪽을 막고 있다."],q:"폰 두 개를 밀어서 h2 폰을 없애세요."},
+    {fen:"8/p7/8/1p2pp1p/1P4p1/P3PP1k/5P1P/7K w - - 0 35",pre:["e4","fxe4","fxe4"],goal:"line",line:["h4","Kg1","g3","hxg3","hxg3"],end:"0–1",text:["h2 폰은 혼자서 킹사이드를 막고 있다."],q:"폰 두 개를 밀어서 h2 폰을 없애세요."},
     {fen:"8/p7/8/1p2p3/1P2P3/P5pk/5P2/6K1 w - - 0 39",pre:["fxg3","Kxg3","Kf1","Kf3","Ke1","Kxe4"],ar:[["e4","d3"]],text:["백은 여기까지 안 두고 기권했다. g3에서 바꾸고 나면 e4 폰이 떨어지고 흑 e폰은 통과폰이다."]}
   ]
 };
