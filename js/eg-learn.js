@@ -135,7 +135,7 @@ const QUEEN_MATE={
 /* 책처럼 한 장씩 넘긴다. goal이 없는 장은 읽기만 하고, 있으면 보드에서 직접 둔다.
    stale: 스테일메이트 만들기, mate: 메이트, line: 정해진 수순(내 수는 "|"로 여러 개), sac: 마지막 기물을 버려 스테일메이트, ep: 앙파상, castle: 캐슬링
    text: 글, tip: 글 속 [1]에 올리거나 누르면 나오는 각주, pre: 장을 열면 상대가 먼저 두는 수, plain: 스테일메이트 표시 숨기기, no: 킹이 못 가는 칸, room: 상대 킹이 다닐 수 있는 칸 칠하기(퀸·룩·비숍),
-   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가,
+   hit: 첫 수를 둔 뒤 보여 줄 공격 화살표, end: 수순 뒤에 적을 평가, after: 풀고 난 뒤에만 보여 줄 글,
    guard: 메이트를 막는 문제. 틀리면 메이트를 화살표로 보여 준다 */
 const STALEMATE={
   id:"stalemate",
@@ -1271,6 +1271,87 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
+const OUTSIDE_PASSER={
+  id:"outside-passer",
+  ko:"다른 쪽의 통과폰",
+  pic:{fen:"8/8/3k4/8/P7/8/8/8 w - - 0 1",at:"a7",ar:[["a4","a5"],["d6","b5"]]},
+  steps:[],
+  qz:[
+    {fen:"8/8/3k2p1/7p/P2K3P/6P1/8/8 w - - 0 1",ar:[["a4","a8"]],text:["**다른 폰들과 멀리 떨어져 있는 통과폰이다.** 아웃사이드 통과폰이라고도 한다.","승진까지 못 가도 된다. 상대 킹을 멀리 끌고 가기만 하면 이긴다."]},
+    {fen:"8/8/3k2p1/7p/P2K3P/6P1/8/8 w - - 0 1",goal:"line",line:["a5","Kc6","Ke5","Kb5","Kf6","Kxa5","Kxg6"],text:["폰을 밀어서 흑 킹을 부르고, 내 킹은 반대쪽으로 간다.","a폰은 미끼다. 잡히는 동안 킹사이드 폰을 잡는다."],q:"a폰을 주고 g폰을 잡으세요."},
+    {fen:"8/8/6K1/k6p/7P/6P1/8/8 b - - 0 1",pre:"Kb5",goal:"win",text:["흑 킹이 돌아오기에는 너무 멀다."],q:"승진하세요."},
+    {fen:"8/8/3k2p1/P6p/3K3P/6P1/8/8 b - - 0 1",pre:"Ke6",goal:"win",text:["흑 킹이 안 쫓아오면 a폰이 그대로 승진한다. 그래서 흑은 갈 수밖에 없다."],q:"승진하세요."},
+    {fen:"8/4k2p/pp3pp1/8/1PP2P2/3P4/6PP/6K1 b - - 0 28",goal:"line",line:["a5","bxa5","bxa5","Kf2","a4"],end:"−+",text:["없으면 만든다. 폰을 하나씩 바꿔서 멀리 있는 폰만 남긴다.","킹이 정사각형 밖이면 미끼로 쓸 필요도 없다."],q:"통과폰을 만드세요."},
+    {fens:[
+      "8/8/3k2p1/7p/P2K3P/6P1/8/8 w - - 0 1",
+      "8/8/1p2k3/p7/P3K2P/1P6/8/8 w - - 0 1",
+      "8/5p2/3k4/6p1/P2K2P1/5P2/8/8 w - - 0 1",
+      "8/2p5/4k3/1p6/1P2K2P/2P5/8/8 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 상대 킹을 어디로 부를지 먼저 본다."],q:"이기세요."}
+  ]
+};
+const PROTECTED_PASSER={
+  id:"protected-passer",
+  ko:"보호받는 통과폰",
+  pic:{fen:"8/8/3k4/3P4/2P5/8/8/8 w - - 0 1",at:"b7",ar:[["c4","d5"]]},
+  steps:[],
+  qz:[
+    {fen:"8/8/3k4/2pP2p1/2P3P1/4K3/8/8 w - - 0 1",ar:[["c4","d5"]],text:["**다른 폰이 지켜주는 통과폰이다.**","킹은 폰이 지키는 폰을 잡을 수 없다. 내 킹이 옆에 없어도 d폰은 안전하다."]},
+    {fen:"8/8/3k4/2pP2p1/2P3P1/4K3/8/8 w - - 0 1",cage:[...box("a5","c8"),...box("d5","g8")],text:["흑 킹은 d폰의 정사각형 밖으로 나갈 수 없다. 나가면 폰이 뛴다.","폰 하나가 상대 킹을 묶어둔다. 내 킹은 어디든 갈 수 있다."]},
+    {fen:"8/8/3k4/2pP2p1/2P3P1/4K3/8/8 w - - 0 1",goal:"line",line:["Ke4","Kd7","Kf5","Kd6","Kxg5"],text:["그래서 킹이 폰을 하나 더 잡으러 간다. 흑 킹은 못 따라온다."],q:"g폰을 잡으세요."},
+    {fen:"8/8/8/2pP4/1kP3p1/6P1/4K3/8 b - - 0 1",pre:"Kxc4",goal:"win",text:["지켜주던 c폰을 잡으러 가면 그때는 d폰을 민다. 흑 킹이 c폰을 잡는 사이에 늦는다."],q:"승진하세요."},
+    {fen:"8/8/4k3/1p2Pp2/1P3P2/4K3/8/8 w - - 0 1",goal:"line",line:["Kd4","Kd7","Kd5","Ke7","Kc5","Ke6","Kxb5"],text:["반대쪽 폰도 똑같이 잡는다. 서두를 필요가 없다. 흑은 기다리는 것 말고 할 게 없다."],q:"b폰을 잡으세요."},
+    {fens:[
+      "8/8/3k4/2pP2p1/2P3P1/4K3/8/8 w - - 0 1",
+      "8/8/4k3/1p2Pp2/1P3P2/4K3/8/8 w - - 0 1",
+      "8/8/4k3/1p2Pp2/5P2/4K3/8/8 w - - 0 1",
+      "8/8/2k5/2Pp3p/3P4/4K3/8/8 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 통과폰은 놔두고 킹부터 움직인다."],q:"이기세요."}
+  ]
+};
+const SPARE_TEMPO={
+  id:"spare-tempo",
+  ko:"여분의 템포",
+  pic:{fen:"8/8/8/8/2k5/8/P1K5/8 w - - 0 1",at:"a5",ar:[["a2","a3"],["a2","a4"]]},
+  steps:[],
+  qz:[
+    {fen:"8/8/1p1k4/1P6/3K4/4P3/8/8 w - - 0 1",ar:[["e3","e4"]],text:["**킹을 그대로 두고 차례만 넘길 수 있는 폰 수다.** 여유 수라고도 한다.","킹이 마주 보고 있을 때는 먼저 비키는 쪽이 손해다. 이때 폰을 밀 수 있으면 상대가 비켜야 한다."]},
+    {fen:"8/8/1p1k4/1P6/3K4/4P3/8/8 w - - 0 1",goal:"line",line:["e4"],end:"",text:["이기는 수는 하나뿐이다."],q:"차례를 넘기세요."},
+    {fen:"8/8/4k3/p1p5/2P1K3/8/P7/8 w - - 0 1",ar:[["a2","a3"],["a2","a4"]],text:["처음 자리에 있는 폰은 특별하다. 한 칸도 갈 수 있고 두 칸도 갈 수 있다.","**마지막 폰 수를 내가 두도록 골라서 민다.**"]},
+    {fen:"8/8/4k3/p1p5/2P1K3/8/P7/8 w - - 0 1",pre:["a3","a4"],text:["여기서 한 칸만 가면 흑이 a4로 막는다. 이제 폰 수가 없고, 백 킹이 비켜야 한다. 비긴다."]},
+    {fen:"8/8/4k3/p1p5/2P1K3/8/P7/8 w - - 0 1",goal:"line",line:["a4","Kd6","Kf5"],text:["두 칸을 가면 내가 막는다. 비켜야 하는 쪽은 흑이다."],q:"폰을 밀고 들어가세요."},
+    {fen:"8/8/p3k3/2p5/2P1K3/8/P7/8 w - - 0 1",goal:"line",line:["a3","a5","a4","Kd6","Kf5"],text:["흑 폰이 a6에 있으면 이번에는 한 칸만 간다. 그래야 마지막 수가 내 것이 된다."],q:"폰을 밀고 들어가세요."},
+    {fen:"8/8/p1k5/8/1PK5/8/P7/8 w - - 0 1",goal:"line",line:["a4"],end:"",text:["그래서 폰 엔드게임에서는 처음 자리에 있는 폰을 아낀다. 할 일이 없다고 미리 밀어두면 고를 수가 없다."],q:"이기는 수를 두세요."},
+    {fen:"8/8/4k3/p1p5/2P1K3/P7/8/8 b - - 0 1",goal:"line",line:["a4"],end:"",text:["막는 쪽도 똑같이 센다."],q:"비기는 수를 두세요."},
+    {fen:"8/p7/4k3/2p5/2P1K3/P7/8/8 b - - 0 1",goal:"line",line:["a6","a4","a5"],end:"½–½",text:["a5로 두 칸을 가면 백이 a4로 막아서 진다."],q:"비기세요."},
+    {fens:[
+      "8/8/4k3/p1p5/2P1K3/8/P7/8 w - - 0 1",
+      "8/8/1p1k4/1P6/3K4/4P3/8/8 w - - 0 1",
+      "8/8/p1k5/8/1PK5/8/P7/8 w - - 0 1",
+      "8/1k6/3p4/1K6/2P5/4P3/8/8 w - - 0 1",
+      "8/3k4/5p2/3K4/4P3/7P/8/8 w - - 0 1",
+      "8/6k1/6p1/6K1/6P1/8/6P1/8 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 남은 폰 수부터 센다."],q:"이기세요."}
+  ]
+};
+const PAWN_QUIZ={
+  id:"pawn-quiz",
+  ko:"폰 엔드게임 종합 문제",
+  pic:{fen:"8/8/3k4/p7/P2K4/1P6/8/8 w - - 0 1",at:"a6"},
+  steps:[],
+  qz:[
+    {fen:"8/5K2/8/3P4/5k2/8/8/8 b - - 0 1",goal:"line",line:["Ke5"],end:"½–½",q:"비기는 수를 두세요.",after:"킹으로 백 킹의 길을 막으면서 폰을 노린다. 폰이 d6로 가면 바로 잡는다."},
+    {fen:"8/2k5/8/p1K5/1P6/P7/8/8 w - - 0 1",goal:"line",line:["b5"],q:"이기는 수를 두세요.",after:"여분의 템포. 폰을 잡으면 맨 끝 줄 폰만 남아서 비긴다."},
+    {fen:"1k6/8/8/8/8/8/1P6/K7 w - - 0 1",goal:"line",line:["Ka2"],q:"이기는 수를 두세요.",after:"핵심 칸. 흑 킹에서 제일 먼 a4로 간다."},
+    {fen:"8/p5pp/1p6/4pP2/PP1p2P1/3P3k/4KP2/8 w - - 0 35",goal:"line",line:["g5","Kg4","f6","gxf6","gxf6","Kg5","f7"],q:"이기세요.",after:"폰 돌파."},
+    {fen:"8/6k1/8/1p6/8/8/6K1/8 w - - 0 1",goal:"line",line:["Kf1|Kf2|Kf3"],end:"½–½",q:"비기는 수를 두세요.",after:"스퀘어 규칙. 정사각형은 f1까지다."},
+    {fen:"2k5/8/8/1p5p/1P5P/8/8/5K2 w - - 0 1",goal:"line",line:["Ke2"],q:"이기는 수를 두세요.",after:"멀리서 잡는 오포지션. 네 귀퉁이 색이 같다."},
+    {fen:"8/8/4k3/1p2Pp2/5P2/4K3/8/8 w - - 0 1",goal:"win",q:"이기세요.",after:"보호받는 통과폰이 흑 킹을 묶어둔다."},
+    {fen:"8/8/8/P3k3/8/8/K7/8 b - - 0 1",goal:"line",line:["Kd5|Kd6"],end:"½–½",q:"비기는 수를 두세요.",after:"맨 끝 줄 폰은 킹이 구석에만 가면 비긴다."},
+    {fen:"8/1p6/3k4/p7/P2K3P/1P6/8/8 w - - 0 1",goal:"win",q:"이기세요.",after:"다른 쪽의 통과폰. h폰이 미끼다."},
+    {fen:"8/8/8/1k1p4/3P4/2PK4/8/8 w - - 0 1",goal:"win",q:"이기세요.",after:"삼각법. 세모로 돌아서 차례를 넘긴다."}
+  ]
+};
 /* 학습 홈의 칸과 레슨 순서. 마지막 화면의 추천도 이 순서를 따른다 */
 const HOME=[
   ["기본",[STALEMATE,EN_PASSANT,CASTLING,PROMOTION]],
@@ -1278,7 +1359,7 @@ const HOME=[
   ["메이트",[QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL]],
   ["수비",[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS]],
   ...STRATEGY.map(g=>[g.t,g.list]),
-  ["폰 엔드게임",[SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION]],
+  ["폰 엔드게임",[SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,OUTSIDE_PASSER,PROTECTED_PASSER,SPARE_TEMPO,PAWN_QUIZ]],
   ["룩 엔드게임",[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA]],
   ["룩 엔드게임 심화",ROOK_LESSONS],
   ["다른 엔드게임",OTHER_LESSONS]
@@ -1717,8 +1798,9 @@ function bookMoves(result=""){
 }
 function bookDone(result){
   S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);
-  msg(bookMoves(result),"good");$("#lNext").disabled=false;render();
-  bookCount(2);
+  const after=C.qz[S.qi].after;
+  msg(bookMoves(result)+(after?`<p class="bafter">${esc(after)}</p>`:""),"good");$("#lNext").disabled=false;render();
+  bookCount(after?5:2);
 }
 /* 풀고 나면 다음 버튼이 2, 1을 세고 넘어간다. 세는 동안 누르면 멈추고, 다시 누르면 넘어간다 */
 let counting=false;
