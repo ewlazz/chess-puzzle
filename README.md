@@ -39,7 +39,7 @@
 | `play.html`, `js/play.js` | 엔진 대국 |
 | `opening.html`, `js/opening.js` | 오프닝 페이지 |
 | `js/board-marks.js` | 보드 화살표, 스테일메이트 표시, 레슨 그림. 한 장씩 넘기는 레슨의 내용은 `js/eg-learn.js`의 `STALEMATE`, `EN_PASSANT`, `CASTLING`, `PROMOTION`, `FORK`, `PIN`, `SKEWER`, `DISCOVERED`, `DISCOVERED_CHECK`, `DOUBLE_CHECK`, `WINDMILL`, `DEFENDER`, `DEFLECTION`, `ATTRACTION`, `OVERLOAD`, `INTERFERENCE`, `CLEARANCE`, `XRAY`, `ZWISCHENZUG`, `TRAPPING`, `BACK_RANK`, `SMOTHERED`, `ANASTASIA`, `ARABIAN`, `BODEN`, `DAMIANO`, `GREEK_GIFT`, `ZUGZWANG`, `UNDERPROMOTION`, `PERPETUAL`, `QUEEN_MATE`, `MATE_SAFETY`, `LUFT`, `SCHOLAR`, `FORTRESS`, `SQUARE`, `OPPOSITION`, `OPPOSITION_2`, `KEY_SQUARES`, `KEY_SQUARES_2`, `BREAKTHROUGH`, `BREAKTHROUGH_2`, `TRIANGULATION`, `LUCENA`, `LUCENA_2`, `LUCENA_3`, `LUCENA_4`, `PHILIDOR`, `PHILIDOR_2`, `PHILIDOR_3`, `LONGSIDE`, `CHECKS_BEHIND`, `FRONTAL`, `VANCURA`. 룩 엔드게임 심화 레슨은 `js/rook-lessons.js` |
-| `js/other-endgames.js` | 다른 엔드게임 레슨(퀸 대 폰, 색이 다른 비숍, 맨 끝 줄 폰과 비숍, 좋은 비숍과 나쁜 비숍)의 내용 |
+| `js/other-endgames.js` | 다른 엔드게임 레슨(퀸 대 폰, 색이 다른 비숍, 맨 끝 줄 폰과 비숍, 좋은 비숍과 나쁜 비숍, 나이트 엔드게임, 비숍 대 나이트)의 내용 |
 | `js/strategy.js` | 전략 레슨(약점, 기물 활동성, 통과폰, 열린 줄)의 내용. 형식은 `js/eg-learn.js`의 책 레슨과 같고, 학습 홈 칸도 여기서 정한다 |
 | `js/openings.js`, `data/openings.json` | 오프닝 이름·정석 판별 |
 | `js/theme.js`, `manifest.json`, `sw.js` | 보드 색, 홈 화면 앱 |
