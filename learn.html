@@ -36,14 +36,6 @@ header .nav,footer .wrap{max-width:1440px}
 .emv b{color:#242942}
 /* 목록 */
 .efil{margin:18px 0 0}
-.gsec{font-size:20px;margin:30px 0 8px;padding-bottom:8px;border-bottom:1px solid #C4C9DC}
-.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:6px 24px}
-.gcard{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;padding:10px 8px;margin:0 -8px;border-radius:3px;text-decoration:none;color:#242942}
-.gcard:hover{background:#D5D9E8}
-.gcard .mbd{width:128px;height:128px;border-color:#C4C9DC}.gcard .mbd div{background:#E9ECF5}.gcard .mbd div.d{background:#A9B4D3}
-.gcard span{display:grid;gap:3px;min-width:0}.gcard b{font-size:17px}.gcard small{font-size:13px;color:#505A82}
-.gcard em{font-style:normal;font-size:16px;letter-spacing:2px;color:#5C54D6}.gcard em s{text-decoration:none;color:#C4C9DC}
-@media(max-width:640px){.gcards{grid-template-columns:1fr}.gcard{grid-template-columns:88px minmax(0,1fr)}.gcard .mbd{width:88px;height:88px}}
 .s8.pre::after{content:"";position:absolute;inset:0;background:#24294270}
 .etl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.etl span{font-size:14px;color:#505A82;margin-right:4px}.etl .chip{min-height:34px;padding:0 12px;font-size:14px}
 .eclk{font-family:"Inter","Pretendard",sans-serif;font-size:44px;font-weight:800;line-height:1;padding:10px 14px;border-radius:4px;background:#D5D9E8;color:#505A82;text-align:right;font-variant-numeric:tabular-nums}
@@ -53,7 +45,6 @@ header .nav,footer .wrap{max-width:1440px}
 .m-list #boardSec{display:none}.m-play #listSec{display:none}
 .m-learn #listSec,.m-list #learnSec{display:none}
 .etabs{display:flex;gap:6px;margin:14px 0 0}.etabs .chip{min-height:44px;padding:0 20px;font-size:16px}
-.lnext{display:flex;align-items:baseline;gap:10px;font-size:17px;margin:22px 0 0}.lnext a{font-weight:800;color:#5C54D6}.lnext span{margin-left:auto;font-family:"Inter","Pretendard",sans-serif;font-size:14px;color:#505A82}
 .lbar{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ltext{font-size:18px;line-height:1.7;margin:0}
 .s8.hl::after{content:"";position:absolute;inset:0;background:#6A80B466}
@@ -76,19 +67,15 @@ header .nav,footer .wrap{max-width:1440px}
 .lpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
 .lcard{display:block;color:#242942;text-decoration:none;font-size:16px;line-height:1.3;word-break:keep-all}
 .lcard b{display:block;margin-top:6px}
-.lcard,.gcard{position:relative}
+.lcard{position:relative}
 .read .lpic,.read .mbd{opacity:.38}
 .read b{color:#505A82}
 .rchk{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#242942}
-.gcard .rchk{top:14px;right:auto;left:104px}
-@media(max-width:640px){.gcard .rchk{left:64px}}
 .rchk::after{content:"";position:absolute;left:10px;top:6px;width:7px;height:12px;border:solid #EFF0F6;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .read:hover .lpic,.read:hover .mbd{opacity:1}
 .lcard:hover .lpic{outline:3px solid #5C54D6}
 @media(max-width:600px){.course-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.course-grid .lcard{font-size:14px}}
 @media(max-width:760px){.lpick{gap:12px 10px}.lpick .lcard{font-size:14px}}
-.concept-index{margin-top:34px;border-top:1px solid var(--line)}
-.concept-index>summary{cursor:pointer;padding:14px 0;font-size:16px;font-weight:750}
 .m-course #learnSec{padding-top:clamp(18px,3vw,42px)}
 .m-course .egrid{grid-template-columns:minmax(0,610px) minmax(0,510px);grid-template-areas:"heading heading" "board panel";max-width:1160px;justify-content:center;gap:16px clamp(20px,4vw,46px)}
 .m-course #lH1{grid-area:heading;font-size:clamp(26px,4vw,42px)!important;margin:0}
@@ -165,7 +152,6 @@ header .nav,footer .wrap{max-width:1440px}
   <div class="ewrap course-home">
     <h1>체스 학습</h1>
     <div id="courseList"></div>
-    <details class="concept-index"><summary>다른 개념 찾아보기</summary><div id="cList"></div></details>
   </div>
 </section>
 <section class="band eb" id="learnSec">
@@ -204,6 +190,6 @@ header .nav,footer .wrap{max-width:1440px}
 <script src="js/pawn-structure.js?v=1"></script>
 <script src="js/king-attack.js?v=2"></script>
 <script src="js/mixed-lessons.js?v=1"></script>
-<script src="js/eg-learn.js?v=92"></script>
+<script src="js/eg-learn.js?v=93"></script>
 </body>
 </html>
