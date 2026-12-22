@@ -400,7 +400,7 @@ const OVERLOAD={
 };
 const ZWISCHENZUG={
   id:"zwischenzug",
-  ko:"사이 수",
+  ko:"사잇수",
   pic:{fen:"2k5/R7/2n5/1P6/8/8/8/4K3 w - - 0 1",at:"a8",ar:[["a7","a8"],["b5","c6"]]},
   steps:[],
   qz:[
@@ -474,6 +474,22 @@ const ZUGZWANG={
     {fen:"8/5p2/3k4/6K1/4P3/8/8/8 b - - 2 62",goal:"line",line:["Ke5","Kg4","Kxe4"],end:"−+",q:"추크추방으로 만드세요."},
     {fen:"8/6p1/8/7K/5kP1/8/8/8 b - - 4 49",goal:"line",line:["g5","Kh6","Kxg4"],end:"−+",q:"추크추방으로 만드세요."},
     {fen:"8/8/1k6/1p1p2p1/3P2P1/1KP5/8/8 w - - 10 50",goal:"line",line:["Kb4","Kc6","Ka5"],q:"추크추방으로 만드세요."}
+  ]
+};
+const PROMOTION={
+  id:"promotion",
+  ko:"프로모션",
+  pic:{fen:"8/4P3/8/8/8/2k5/8/6K1 w - - 0 1",at:"d8",ar:[["e7","e8"]]},
+  steps:[],
+  qz:[
+    {fen:"8/4P3/8/8/8/2k5/8/6K1 w - - 0 1",pre:"e8=Q",sq:{from:["e7"],to:["e8"]},text:["폰이 맨 끝 칸에 도착하면 다른 기물로 바뀐다. 승진이라고도 한다.","퀸, 룩, 비숍, 나이트 중에서 고른다."]},
+    {fen:"8/4P3/8/8/8/2k5/8/6K1 w - - 0 1",goal:"line",line:["e8=Q"],text:["선택수가 아니다. 도착하면 무조건 바꿔야 하고, 턴이 끝난다."],q:"퀸으로 승진하세요."},
+    {fen:"7k/Q1P5/8/8/8/8/8/6K1 w - - 0 1",goal:"mate",text:["퀸이 이미 있으면? 그래도 된다. 퀸이 두 개가 된다.[1]"],tip:"폰이 8개라서 이론상 퀸을 9개까지 가질 수 있다.",q:"메이트하세요."},
+    {fen:"3nr1k1/3P1ppp/8/8/8/8/5PPP/6K1 w - - 0 1",goal:"mate",text:["앞이 막혀 있으면? 옆 기물을 잡으면서 승진한다."],q:"메이트하세요."},
+    {fen:"8/2P1k3/1q6/8/8/8/6PP/7K w - - 0 1",pre:"c8=N+",ar:[["c8","e7"],["c8","b6"]],text:["거의 항상 퀸으로 바꾼다.","가끔은 퀸이 아니어야 한다. 그게 언더프로모션이다."]},
+    {fen:"8/3P4/2K5/2R5/5kp1/8/8/3r4 w - - 0 74",goal:"line",line:["Rd5","Rxd5","Kxd5","g3","d8=Q"],text:["승진 칸을 룩이 지키고 있다. 룩을 희생해서 길을 연다."],q:"승진하세요."},
+    {fen:"4r2k/ppq1P2r/2b4Q/3p1p2/8/8/4R1PP/4R2K w - - 5 39",goal:"line",line:["Qf8+","Rxf8","exf8=Q#"],end:"1–0",q:"승진하세요."},
+    {fen:"8/1RR3pk/8/8/4K3/7p/6r1/8 b - - 1 36",goal:"line",line:["h2","Rb1","Rg1","Rxg1","hxg1=Q"],end:"−+",q:"승진하세요."}
   ]
 };
 const UNDERPROMOTION={
@@ -600,7 +616,7 @@ const LUCENA={
   pic:{fen:"6K1/3k2P1/8/8/4R3/8/8/7r w - - 0 1",at:"e8",ar:[["e4","g4"]]},
   steps:[],
   qz:[
-    {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",cage:["f1","f2","f3","f4","f5","f6","f7","f8"],text:["**룩과 폰 대 룩에서 이기는 자리다.**[1]","폰은 승진 바로 앞 칸까지 왔고, 킹은 그 앞에 서 있다. 상대 킹은 룩에 막혀서 폰 쪽으로 못 온다.","이기는 쪽은 이 자리를 만드는 게 목표다. 만들면? 이긴다."],tip:"이름은 루세나인데 1497년 루세나의 책에는 이 자리가 없다. 남아 있는 가장 오래된 기록은 1634년 살비오의 책이다."},
+    {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",cage:["f1","f2","f3","f4","f5","f6","f7","f8"],text:["**룩과 폰 대 룩에서 이기는 자리다.**[1]","폰은 승진 바로 앞 칸까지 왔고, 킹은 그 앞에 서 있다. 상대 킹은 룩에 막혀서 폰 쪽으로 못 온다.","이기는 쪽은 이 자리를 만드는 게 목표다. 만들면 이긴다."],tip:"이름은 루세나인데 1497년 루세나의 책에는 이 자리가 없다. 남아 있는 가장 오래된 기록은 1634년 살비오의 책이다."},
     {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",ar:[["h3","h8"],["e7","f7"],["e7","f8"]],no:["h7","h8","f7","f8"],text:["그런데 문제가 하나 있다. 내 킹이 폰 앞을 막고 있다.","킹이 비켜야 폰이 승진하는데, 나갈 칸이 없다."]},
     {fen:"6K1/3k2P1/8/8/8/7r/8/4R3 w - - 2 2",pre:["Kf7","Rf3+","Kg6","Rg3+","Kf6","Rf3+","Kg5","Rg3+","Kf4","Rxg7"],text:["킹만 급하게 나가면? 체크가 계속 온다.","체크를 피하려고 룩을 쫓아가면? 폰이 잡힌다. 무승부."]},
     {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",goal:"line",line:["Re1+"],end:"",text:["그래서 순서가 있다. **킹 밀어내기, 다리 놓기, 내려오기.**","먼저 체크로 상대 킹을 한 줄 더 밀어낸다. 그러면 내 킹이 나갈 f7이 열린다."],q:"e줄에서 체크하세요."},
@@ -630,7 +646,7 @@ const PHILIDOR={
   view:"b",
   steps:[],
   qz:[
-    {fen:"4k3/R7/7r/3KP3/8/8/8/8 w - - 0 1",cage:["a6","b6","c6","d6","e6","f6","g6","h6"],text:["**룩과 폰 대 룩에서 비기는 자리다.**[1]","킹은 폰이 승진할 칸에 서 있고, 룩은 6단을 지킨다.","폰이 하나 모자라도 이 자리만 만들면? 비긴다."],tip:"1777년에 필리도르가 분석한 자리다. “폰은 체스의 영혼이다”라고 한 그 사람이 맞다."},
+    {fen:"4k3/R7/7r/3KP3/8/8/8/8 w - - 0 1",cage:["a6","b6","c6","d6","e6","f6","g6","h6"],text:["**룩과 폰 대 룩에서 비기는 자리다.**[1]","킹은 폰이 승진할 칸에 서 있고, 룩은 6단을 지킨다.","폰이 하나 모자라도 이 자리만 만들면 비긴다."],tip:"1777년에 필리도르가 분석한 자리다. “폰은 체스의 영혼이다”라고 한 그 사람이 맞다."},
     {fen:"4k3/R7/4K3/4P3/8/8/8/7r w - - 0 1",pre:"Ra8#",text:["왜 6단일까? 백 킹이 6단에 올라오면 뒷줄 메이트가 생기기 때문이다."]},
     {fen:"4k3/R7/8/3KP3/8/8/8/7r b - - 0 1",goal:"line",line:["Rh6"],end:"",text:["그래서 룩부터 6단에 둔다. 이러면 킹이 못 올라온다."],q:"6단을 지키세요."},
     {fen:"4k3/R7/7r/3KP3/8/8/8/8 b - - 0 1",goal:"line",line:["Rg6|Rb6","Kd4","Rh6|Rg6|Rb6|Rc6"],cage:["a6","b6","c6","d6","e6","f6","g6","h6"],end:"",text:["그다음은? 할 게 없다. 6단에서 왔다 갔다 하면 된다.","룩이 6단에 있는 한 백 킹은 못 올라온다."],q:"6단에서 두 번 기다리세요."},
@@ -650,7 +666,7 @@ const PHILIDOR={
     ],goal:"hold",hold:12,text:["이건 실전이다. 룩이 6단에 갈 수 있는지부터 본다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR];
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -665,7 +681,7 @@ if(!C){
   document.body.classList.add("m-list");
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
-  const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,UNDERPROMOTION];
+  const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
   const rooks=[LUCENA,PHILIDOR];
   const tactics=COURSES.filter(c=>![...mates,...basics,...rooks].includes(c));
   $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
