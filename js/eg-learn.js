@@ -83,23 +83,6 @@ const CON=[
   {fen:"6K1/6R1/2k5/1p6/8/8/8/8 w - - 0 1",q:"이기는 유일한 수는?",why:"Rg5로 5단을 막아 흑 킹이 폰 옆으로 못 오게 해요."},
   {fen:"8/8/8/3K4/8/p7/7R/1k6 w - - 0 1",q:"이기는 유일한 수는?",why:"Kc4로 다가가요. a2 Kb3 a1=Q 다음 Rh1이 메이트예요."},
   {fen:"8/1R6/8/8/8/p2K4/1k6/8 b - - 0 1",q:"흑이에요. 비기는 유일한 수는?",why:"Kc1. 킹이 폰 옆을 떠나지 않으면 백이 폰을 못 잡아요."}]},
- {id:"lucena",grp:"rook",ko:"루세나",prac:"lucena",steps:[
-  {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",t:"폰이 7단, 내 킹은 승진 칸 위, 상대 킹은 옆으로 밀려 있어요. 킹이 나오면 체크가 쏟아지니 룩으로 다리를 놓아요."},
-  {m:"Re1+ Kd7",t:"먼저 체크로 흑 킹을 한 줄 더 밀어내요."},
-  {m:"Re4 Kd6",ar:[["e4","g4"]],t:"Re4. 룩을 4단에 두는 게 다리 놓기예요."},
-  {m:"Kf7 Rf3+ Kg6 Rg3+ Kf6 Rf3+ Kg5 Rg3+",t:"킹이 나와서 체크를 피해 내려와요."},
-  {m:"Rg4",t:"룩이 막아 주면 체크가 끝나고 폰이 승진해요."}],
- qz:[
-  {fen:"8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 1",q:"이기는 수는?",why:"Rb4로 막으면 체크가 끝나요. 다리 놓기예요. Kc6, Ka6도 이겨요."},
-  {fen:"8/1PK1k3/8/8/3R4/8/8/2r5 w - - 0 1",q:"체크를 받았어요. 이기는 수는?",why:"Kb6나 Kb8로 피해요. 4단 룩이 다음 체크를 막아 줄 수 있어요."}]},
- {id:"philidor",grp:"rook",ko:"필리도르",prac:"philidor",steps:[
-  {fen:"1r2k3/R7/8/4PK2/8/8/8/8 b - - 0 1",ar:[["b8","b6"]],t:"흑 차례. 룩을 6단으로 올려 백 킹이 앞으로 못 오게 막아요."},
-  {m:"Rb6 e6",t:"백이 폰을 6단으로 밀면 백 킹이 숨을 칸이 없어져요."},
-  {m:"Rb1",ar:[["b1","f1"]],t:"그때 룩을 멀리 빼서 뒤에서 체크해요."},
-  {m:"Kf6 Rf1+",t:"백 킹은 체크를 피할 곳이 없어요. 비겨요."}],
- qz:[
-  {fen:"1r2k3/R7/8/4PK2/8/8/8/8 b - - 0 1",q:"흑이에요. 비기는 수는?",why:"Rb6로 6단을 막는 게 필리도르예요. b줄에 남아 있으면 버틸 수 있어요."},
-  {fen:"4k3/R7/1r2P3/5K2/8/8/8/8 b - - 0 1",q:"폰이 6단에 왔어요. 비기는 수는?",why:"Rb1처럼 룩을 멀리 빼서 뒤에서 체크할 준비를 해요."}]},
  {id:"stale",grp:"pawn",ko:"스테일메이트 함정",prac:"kq",steps:[
   {fen:"7k/4K3/6P1/8/8/8/8/8 w - - 0 1",hl:["f7"],ar:[["e7","f6"]],t:"Kf7은 자연스러워 보이지만 흑이 둘 곳이 없는 스테일메이트예요. 이기던 판이 비겨요. Kf6로 g7을 비워 둬요."},
   {m:"Kf6 Kg8 g7 Kh7 Kf7",t:"킹이 f7에 오면 g8 승진을 막을 수 없어요."},
@@ -610,7 +593,64 @@ const DAMIANO={
     {fen:"5rk1/1p4p1/p3p1P1/2np4/8/8/Pr3PK1/3QR2R w - - 0 1",goal:"line",line:["Rh8+","Kxh8","Rh1+","Kg8","Rh8+","Kxh8","Qh1+|Qh5+","Kg8","Qh7#"],end:"1–0",text:["룩이 두 개면? 두 번 희생한다."],q:"5수 메이트하세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY];
+/* 룩 엔드게임 */
+const LUCENA={
+  id:"lucena",
+  ko:"루세나",
+  pic:{fen:"6K1/3k2P1/8/8/4R3/8/8/7r w - - 0 1",at:"e8",ar:[["e4","g4"]]},
+  steps:[],
+  qz:[
+    {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",cage:["f1","f2","f3","f4","f5","f6","f7","f8"],text:["**룩과 폰 대 룩에서 이기는 자리다.**[1]","폰은 승진 바로 앞 칸까지 왔고, 킹은 그 앞에 서 있다. 상대 킹은 룩에 막혀서 폰 쪽으로 못 온다.","이기는 쪽은 이 자리를 만드는 게 목표다. 만들면? 이긴다."],tip:"이름은 루세나인데 1497년 루세나의 책에는 이 자리가 없다. 남아 있는 가장 오래된 기록은 1634년 살비오의 책이다."},
+    {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",ar:[["h3","h8"],["e7","f7"],["e7","f8"]],no:["h7","h8","f7","f8"],text:["그런데 문제가 하나 있다. 내 킹이 폰 앞을 막고 있다.","킹이 비켜야 폰이 승진하는데, 나갈 칸이 없다."]},
+    {fen:"6K1/3k2P1/8/8/8/7r/8/4R3 w - - 2 2",pre:["Kf7","Rf3+","Kg6","Rg3+","Kf6","Rf3+","Kg5","Rg3+","Kf4","Rxg7"],text:["킹만 급하게 나가면? 체크가 계속 온다.","체크를 피하려고 룩을 쫓아가면? 폰이 잡힌다. 무승부."]},
+    {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",goal:"line",line:["Re1+"],end:"",text:["그래서 순서가 있다. **킹 밀어내기, 다리 놓기, 내려오기.**","먼저 체크로 상대 킹을 한 줄 더 밀어낸다. 그러면 내 킹이 나갈 f7이 열린다."],q:"e줄에서 체크하세요."},
+    {fen:"6K1/3k2P1/8/8/8/7r/8/4R3 w - - 2 2",goal:"line",line:["Re4"],cage:["a4","b4","c4","d4","e4","f4","g4","h4"],end:"",text:["이제 룩을 4단에 올린다. 이걸 **다리 놓기**라고 한다.[1]","왜 4단일까? 킹이 g5까지 내려왔을 때 룩이 g4에서 체크를 막아주기 때문이다."],tip:"체스 책 『나의 시스템』으로 유명한 님조비치가 이렇게 불렀다.",q:"다리를 놓으세요."},
+    {fen:"6K1/3k2P1/8/8/4R3/8/8/7r w - - 4 3",goal:"line",line:["Kf7","Rf1+","Kg6","Rg1+","Kf6","Rf1+","Kg5","Rg1+","Rg4"],text:["이제 킹이 나온다. 체크가 와도 폰 옆에 붙어서 g5까지 내려온다.","마지막 체크는? 룩이 막는다. 룩을 바꿔도 폰은 승진한다."],q:"g5까지 내려오세요."},
+    {fen:"6K1/3k2P1/8/8/4R3/8/8/7r w - - 4 3",pre:["Kf7","Rf1+","Rf4","Rxf4+"],text:["룩으로 너무 빨리 막으면? 킹이 룩을 못 지킨다.","룩만 잡히고 무승부. 막는 건 킹이 룩 옆에 왔을 때다."]},
+    {fen:"8/3k2P1/5K2/8/4R3/8/6r1/8 w - - 0 1",goal:"line",line:["Re5","Rg1","Rg5"],cage:["a5","b5","c5","d5","e5","f5","g5","h5"],text:["상대가 체크를 안 하고 기다리면? 룩을 한 칸 더 올린다.","이번에는 g5에서 막는다. 결국 똑같다."],q:"룩을 5단으로 올리세요."},
+    {fen:"1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",goal:"win",text:["반대쪽에서도 똑같다. 킹 밀어내기, 다리 놓기, 내려오기."],q:"폰을 승진시키세요."},
+    {fen:"K7/P3k3/8/8/8/8/3R4/1r6 w - - 0 1",ar:[["b1","b8"]],no:["b7","b8"],text:["단, 맨 끝 줄 폰은 다르다. 킹이 나올 길이 한쪽뿐이라 룩 하나에 막힌다.","상대 킹이 이만큼 가까우면? 무승부."]},
+    {fens:[
+      "8/4k3/8/6P1/6K1/8/7r/5R2 w - - 0 1",
+      "1r6/8/4k3/2K5/2P5/8/3R4/8 w - - 0 1",
+      "8/2k5/8/8/3KP3/7r/8/3R4 w - - 0 1",
+      "8/6k1/8/8/3PK3/2r5/8/4R3 w - - 0 1",
+      "1r6/5k2/8/3PK3/8/8/4R3/8 w - - 0 1",
+      "8/2k5/8/3KP3/5r2/8/8/3R4 w - - 0 1",
+      "r7/3k4/8/1K6/1P6/8/8/2R5 w - - 0 1",
+      "6r1/8/8/2k5/4KP2/4R3/8/8 w - - 0 1",
+      "8/5k2/8/8/2PK4/3R4/8/1r6 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 아직 루세나가 아니다.","상대 킹을 막아두고, 킹과 폰을 같이 올려서 루세나를 만든다."],q:"이기세요."}
+  ]
+};
+const PHILIDOR={
+  id:"philidor",
+  ko:"필리도르",
+  pic:{fen:"4k3/8/7r/3KP3/8/8/8/8 b - - 0 1",at:"e8",ar:[["h6","e6"]]},
+  view:"b",
+  steps:[],
+  qz:[
+    {fen:"4k3/R7/7r/3KP3/8/8/8/8 w - - 0 1",cage:["a6","b6","c6","d6","e6","f6","g6","h6"],text:["**룩과 폰 대 룩에서 비기는 자리다.**[1]","킹은 폰이 승진할 칸에 서 있고, 룩은 6단을 지킨다.","폰이 하나 모자라도 이 자리만 만들면? 비긴다."],tip:"1777년에 필리도르가 분석한 자리다. “폰은 체스의 영혼이다”라고 한 그 사람이 맞다."},
+    {fen:"4k3/R7/4K3/4P3/8/8/8/7r w - - 0 1",pre:"Ra8#",text:["왜 6단일까? 백 킹이 6단에 올라오면 뒷줄 메이트가 생기기 때문이다."]},
+    {fen:"4k3/R7/8/3KP3/8/8/8/7r b - - 0 1",goal:"line",line:["Rh6"],end:"",text:["그래서 룩부터 6단에 둔다. 이러면 킹이 못 올라온다."],q:"6단을 지키세요."},
+    {fen:"4k3/R7/7r/3KP3/8/8/8/8 b - - 0 1",goal:"line",line:["Rg6|Rb6","Kd4","Rh6|Rg6|Rb6|Rc6"],cage:["a6","b6","c6","d6","e6","f6","g6","h6"],end:"",text:["그다음은? 할 게 없다. 6단에서 왔다 갔다 하면 된다.","룩이 6단에 있는 한 백 킹은 못 올라온다."],q:"6단에서 두 번 기다리세요."},
+    {fen:"4k3/R7/7r/3KP3/8/8/8/8 w - - 0 1",pre:"e6",text:["백이 해볼 수 있는 건 하나다. 폰을 6단으로 미는 것이다.","그런데 폰이 가면? 킹이 숨을 자리를 폰이 차지해버린다."]},
+    {fen:"4k3/R7/4P2r/3K4/8/8/8/8 b - - 0 1",goal:"line",line:["Rh1|Rh2","Kd6","Rd1+|Rd2+","Ke5","Re1+|Re2+"],end:"½–½",text:["**폰이 6단에 온 바로 그때,** 룩을 맨 뒤로 보낸다.","킹이 올라오면? 뒤에서 체크한다. 킹이 숨을 곳이 없어서 체크가 끝나지 않는다."],q:"맨 뒤로 내려가세요."},
+    {fen:"4k3/R7/4P2r/3K4/8/8/8/8 b - - 0 1",pre:["Rg6","Kd6","Rg1","Ra8#"],text:["폰이 왔는데도 6단에서 기다리면? 킹이 폰 옆으로 올라온다.","그때 내려가면 이미 늦었다."]},
+    {fen:"3k4/7R/8/2KP4/8/r7/8/8 b - - 0 1",goal:"hold",hold:8,text:["폰이 d줄에 있어도 똑같다.","6단을 지키고, 폰이 6단에 오면 맨 뒤로."],q:"8수 버티세요."},
+    {fens:[
+      "4k3/7R/8/3KP3/8/8/8/r7 b - - 0 1",
+      "4k3/8/8/4P3/5K2/6r1/1R6/8 b - - 0 1",
+      "3k4/8/8/2PK4/7R/8/8/5r2 b - - 0 1",
+      "3k4/6R1/8/2P5/2K5/r7/8/8 b - - 0 1",
+      "2k5/8/8/KP6/8/8/5R2/3r4 b - - 0 1",
+      "2k5/5R2/8/KP6/8/6r1/8/8 b - - 0 1",
+      "2k5/6R1/8/1PK5/8/5r2/8/8 b - - 0 1",
+      "3k4/8/8/1KP5/4R3/8/6r1/8 b - - 0 1"
+    ],goal:"hold",hold:12,text:["이건 실전이다. 룩이 6단에 갈 수 있는지부터 본다."],q:"12수 버티세요."}
+  ]
+};
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -626,8 +666,9 @@ if(!C){
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
   const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,UNDERPROMOTION];
-  const tactics=COURSES.filter(c=>!mates.includes(c)&&!basics.includes(c));
-  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  const rooks=[LUCENA,PHILIDOR];
+  const tactics=COURSES.filter(c=>![...mates,...basics,...rooks].includes(c));
+  $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
@@ -635,6 +676,8 @@ if(course)document.body.classList.add("m-course");
 const queenCourse=course===QUEEN_MATE;
 const bookCourse=!!course&&course!==MATE_SAFETY,bookSolved=new Set();
 if(bookCourse)document.body.classList.add("m-book");
+/* 마지막 장이 매번 새 배치인 레슨 */
+const playCourse=bookCourse&&!C.qz.at(-1).fen;
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
 let soundOn=true;try{soundOn=localStorage.getItem("hansu-sound")!=="off"}catch(e){}
@@ -645,7 +688,8 @@ const COLS={n:["#5C54D6","#6A80B4"],s:["#505A82","#505A82"],c:["#242942","#5C54D
 const modK=e=>e.shiftKey?"s":(e.ctrlKey||e.metaKey)?"c":e.altKey?"a":"n";
 const pinned=(g,from,to)=>{try{return g.moves({square:from,verbose:true,legal:false}).some(m=>m.to===to)}catch(e){return false}};
 const tbc=new Map();
-async function tb(fen){const k=fen.split(" ").slice(0,4).join(" ");if(tbc.has(k))return tbc.get(k);
+const tbKey=fen=>fen.split(" ").slice(0,4).join(" ");
+async function tb(fen){const k=tbKey(fen);if(tbc.has(k))return tbc.get(k);
   for(let t=0;t<3;t++){const r=await fetch(TB+encodeURIComponent(k+" 0 1")).catch(()=>null);
     if(r&&r.status===429){await new Promise(x=>setTimeout(x,1200*(t+1)));continue}
     if(!r||!r.ok)throw new Error("tb");const j=await r.json();tbc.set(k,j);return j}
@@ -790,6 +834,10 @@ function bookMove(){
       if(mate)return mate;
       return moves.filter(m=>{g.move(m);const ok=bringOk(g,m);g.undo();return ok}).sort((a,b)=>kingDistance(a.to,"f6")-kingDistance(b.to,"f6"))[0];
     }
+    case "win":case "hold":{
+      const j=tbc.get(tbKey(g.fen())),best=j&&goodOf(j)[0];
+      return best&&moves.find(m=>m.from+m.to===best.uci.slice(0,4)&&(!m.promotion||m.promotion===best.uci[4]));
+    }
     case "real":{
       let best=null,score=Infinity;
       for(const m of moves){g.move(m);const d=queenScore(g);g.undo();if(d&&d<score){score=d;best=m}}
@@ -797,11 +845,13 @@ function bookMove(){
     }
   }
 }
+/* 문제 전에 저절로 두는 수. 여러 수면 배열 */
+const preOf=q=>[].concat(q.pre||[]);
 /* 보드에 칠할 칸: from/to 청록, cage 파랑 */
 function paintSquares(){
   const none={from:[],to:[],cage:[]};
   if(!bookCourse||bookEnded()||S.busy==="pre"||S.busy==="load")return none;
-  const q=C.qz[S.qi],g=S.g,fresh=g.history().length===(q.pre?1:0);
+  const q=C.qz[S.qi],g=S.g,fresh=g.history().length===preOf(q).length;
   const cage=q.cage||(q.room&&!g.in_checkmate()&&(q.goal!=="knight"||!fresh)?kingRoom(g):[]);
   let from=[],to=[];
   if(q.sq&&fresh)({from,to}=q.sq);
@@ -920,7 +970,7 @@ function restore(m,previous,text,hint,sound=true){
   msg(esc(text),"bad");render();
   later(()=>{
     S.g.undo();S.last=previous;S.bad=null;S.busy=false;
-    if(bookCourse){S.ar=C.qz[S.qi].ar||[];if(!C.qz[S.qi].pre&&S.g.history().length)msg(bookMoves())}
+    if(bookCourse){S.ar=C.qz[S.qi].ar||[];if(text)msg(esc(text),"bad");else if(!C.qz[S.qi].pre&&S.g.history().length)msg(bookMoves())}
     if(hint)S.ar=[[hint.from,hint.to]];
     render(m,true);
   },330);
@@ -959,13 +1009,13 @@ function bookPage(qi,again){
   resetBoard();counting=false;S.ph="quiz";S.qi=qi;
   const q=C.qz[qi];
   document.body.classList.remove("book-end");
-  bookFen=again||q.fen;
+  bookFen=again||q.fen||q.fens?.[Math.floor(Math.random()*q.fens.length)];
   if(!bookFen&&!queen.table){loadRealGame(qi);return}
   bookFen=bookFen||randomQueenFen();
   S.g=new Chess(bookFen);hint.level=0;
   if(queenCourse){queen.played.clear();noteQueenPosition();loadQueenTable()}
   const turn=S.g.turn();
-  S.me=q.pre?(turn==="w"?"b":"w"):turn;S.orient=q.goal?S.me:"w";S.last=null;S.hl=[];S.ar=[];
+  S.me=preOf(q).length%2?(turn==="w"?"b":"w"):turn;S.orient=q.goal?S.me:C.view||"w";S.last=null;S.hl=[];S.ar=[];
   S.done=!q.goal;
   $("#lStep").textContent=`${qi+1} / ${C.qz.length}`;$("#lStep").hidden=false;
   $("#courseProgress").max=C.qz.length;$("#courseProgress").value=qi+1;$("#courseProgress").hidden=false;
@@ -979,10 +1029,15 @@ function bookPage(qi,again){
   msg("");
   if(!q.pre){S.ar=q.ar||[];render();return}
   S.busy="pre";render();
-  later(()=>{
-    const m=S.g.move(q.pre);
-    S.last=m;S.busy=false;S.ar=q.ar||[];play(snd(S.g,m));render(m);
-  },600);
+  const list=preOf(q);let i=0;
+  const step=()=>{
+    const m=S.g.move(list[i++]),end=i===list.length;
+    S.last=m;play(snd(S.g,m));
+    if(list.length>1)msg(bookMoves());
+    if(end){S.busy=false;S.ar=q.ar||[]}else later(step,900);
+    render(m);
+  };
+  later(step,600);
 }
 const bookEnded=()=>document.body.classList.contains("book-end");
 /* 실전 배치는 메이트 표를 다 만든 뒤에 고른다 */
@@ -997,7 +1052,7 @@ async function loadRealGame(qi){
 }
 function bookNext(){
   if(bookEnded()){
-    if(queenCourse){bookSolved.delete(C.qz.length-1);bookPage(C.qz.length-1);return}
+    if(playCourse){bookSolved.delete(C.qz.length-1);bookPage(C.qz.length-1);return}
     bookSolved.clear();bookPage(0);return}
   if(S.qi+1<C.qz.length)bookPage(S.qi+1);else bookEnd();
 }
@@ -1005,8 +1060,8 @@ function bookNext(){
 function bookEnd(){
   const P=lp();P[C.id]=1;lsave(P);
   counting=false;
-  $("#lNext").textContent=queenCourse?"새 배치 →":"다시 보기";$("#lNext").disabled=false;$("#lPrev").disabled=false;
-  if(queenCourse)$("#lPrev").textContent="다시 보기";
+  $("#lNext").textContent=playCourse?"새 배치 →":"다시 보기";$("#lNext").disabled=false;$("#lPrev").disabled=false;
+  if(playCourse)$("#lPrev").textContent="다시 보기";
   endScreen("개념을 모두 알아봤어요.");
 }
 /* 마지막 화면: 보드 물결, 한 줄, 추천 레슨 6개 */
@@ -1061,6 +1116,7 @@ function sacForced(){
 function judgeBook(m,previous){
   const q=C.qz[S.qi],g=S.g;
   if(queenCourse&&!g.in_stalemate()){judgeQueen(m,previous);return}
+  if(q.goal==="win"||q.goal==="hold"){judgePlay(m,previous);return}
   if(q.goal==="stale"?g.in_stalemate():q.goal==="mate"&&g.in_checkmate()){S.ar=q.hit||[];bookDone(q.goal!=="mate"?"½–½":S.me==="w"?"1–0":"0–1");return}
   if(q.goal==="castle"&&/[kq]/.test(m.flags)&&(!q.side||m.flags.includes(q.side))){bookDone("");return}
   if(q.goal==="ep"&&m.flags.includes("e")){bookDone(g.in_checkmate()?"1–0":"");return}
@@ -1081,6 +1137,44 @@ function judgeBook(m,previous){
     return;
   }
   restore(m,previous,"");
+}
+/* 상대 수: 스톡피시 */
+let engine=null;
+function engineMove(fen){
+  if(!engine)engine=new Worker("engine/stockfish-19-lite-single.js");
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error("engine")),15000);
+    engine.onerror=e=>{e.preventDefault();clearTimeout(timer);reject(new Error("engine"))};
+    engine.onmessage=e=>{const m=/^bestmove (\S+)/.exec(String(e.data));if(m){clearTimeout(timer);resolve(m[1])}};
+    engine.postMessage("position fen "+fen);engine.postMessage("go movetime 400");
+  });
+}
+/* 끝까지 두기: 이기는 자리(비기는 자리)를 지키는 수면 무엇이든 받는다 */
+async function judgePlay(m,previous){
+  const q=C.qz[S.qi],g=S.g,win=q.goal==="win",turn=S.turn,fen=g.fen();
+  if(g.in_checkmate()){bookDone(S.me==="w"?"1–0":"0–1");return}
+  if(g.in_draw()||g.in_threefold_repetition()||g.in_stalemate()){
+    if(win)restore(m,previous,"비기는 수다.");else bookDone("½–½");
+    return;
+  }
+  S.busy="reply";msg(bookMoves());render();
+  let j,uci;
+  try{
+    j=await tb(fen);
+    if(turn!==S.turn)return;
+    if(j.category!==(win?"loss":"draw")){restore(m,previous,j.category==="draw"?"비기는 수다.":"지는 수다.");return}
+    if(win?m.promotion:g.history({verbose:true}).filter(x=>x.color===S.me).length>=q.hold){bookDone(win?"1–0":"½–½");return}
+    uci=await engineMove(fen).catch(()=>j.moves[0].uci);
+  }catch(e){
+    if(turn===S.turn)restore(m,previous,"테이블베이스에 연결하지 못했습니다. 다시 두세요.",null,false);
+    return;
+  }
+  if(turn!==S.turn)return;
+  const reply=g.moves({verbose:true}).find(x=>x.from+x.to===uci.slice(0,4)&&(!x.promotion||x.promotion===uci[4]));
+  S.g.move(reply);S.last=reply;play(snd(g,reply));
+  const pm=S.pm;S.pm=null;S.busy=false;
+  msg(bookMoves());render(reply);
+  if(pm)tryMove(pm.from,pm.to,true,false);
 }
 function judgeQueen(m,previous){
   const q=C.qz[S.qi],g=S.g;
@@ -1263,11 +1357,15 @@ bEl.addEventListener("pointercancel",e=>{
   if(rdrag?.id===e.pointerId)rdrag=null;
   if(drag?.id===e.pointerId){drag=null;S.sel=null;endFloat();render()}
 });
-$("#lPrev").onclick=()=>{if(bookCourse&&bookEnded())bookPage(queenCourse?0:S.qi);else if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
+$("#lPrev").onclick=()=>{if(bookCourse&&bookEnded())bookPage(playCourse?0:S.qi);else if(S.ph==="quiz"){if(S.qi>0)quiz(S.qi-1);else if(!course)see(ST.length-1)}else see(S.i-1)};
 $("#lNext").onclick=()=>{if(S.ph==="see")nextLesson();else if(bookCourse){if(counting)bookHold();else bookNext()}else if(course&&S.busy==="advance"&&!S.done)advanceQuiz()};
-$("#bookHint").onclick=()=>{
+$("#bookHint").onclick=async()=>{
   if(!live())return;
   const fen=S.g.fen();
+  if(["win","hold"].includes(C.qz[S.qi].goal)&&!tbc.has(tbKey(fen))){
+    try{await tb(fen)}catch(e){msg("테이블베이스에 연결하지 못했습니다.","bad");return}
+    if(fen!==S.g.fen()||!live())return;
+  }
   hint.level=hint.fen===fen?Math.min(hint.level+1,2):1;hint.fen=fen;
   render();
 };
