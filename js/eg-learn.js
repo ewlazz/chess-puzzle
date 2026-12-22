@@ -588,8 +588,8 @@ const DAMIANO={
 /* 룩 엔드게임 */
 const LUCENA={
   id:"lucena",
-  ko:"루세나",
-  pic:{fen:"6K1/3k2P1/8/8/4R3/8/8/7r w - - 0 1",at:"e8",ar:[["e4","g4"]]},
+  ko:"루세나 (1) 이기는 자리",
+  pic:{fen:"6K1/3k2P1/8/4R3/8/8/8/7r w - - 0 1",at:"e8",ar:[["e5","g5"]]},
   steps:[],
   qz:[
     {fen:"6K1/4k1P1/8/8/8/7r/8/5R2 w - - 0 1",cage:["f1","f2","f3","f4","f5","f6","f7","f8"],text:["**룩과 폰 대 룩에서 이기는 자리다.**[1]","폰은 승진 바로 앞 칸까지 왔고, 킹은 그 앞에 서 있다. 상대 킹은 룩에 막혀서 폰 쪽으로 못 온다.","이기는 쪽은 이 자리를 만드는 게 목표다. 만들면 이긴다."],tip:"이름은 루세나인데 1497년 루세나의 책에는 이 자리가 없다. 남아 있는 가장 오래된 기록은 1634년 살비오의 책이다."},
@@ -613,6 +613,77 @@ const LUCENA={
       "6r1/8/8/2k5/4KP2/4R3/8/8 w - - 0 1",
       "8/5k2/8/8/2PK4/3R4/8/1r6 w - - 0 1"
     ],goal:"win",text:["이건 실전이다. 아직 루세나가 아니다.","상대 킹을 막아두고, 킹과 폰을 같이 올려서 루세나를 만든다."],q:"이기세요."}
+  ]
+};
+const LUCENA_2={
+  id:"lucena-2",
+  ko:"루세나 (2) 가는 방법",
+  pic:{fen:"4k3/8/8/2P5/2K5/8/5R2/8 w - - 0 1",at:"c5",ar:[["f2","d2"]]},
+  steps:[],
+  qz:[
+    {fen:"2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1",cage:["d1","d2","d3","d4","d5","d6","d7","d8"],text:["루세나에 필요한 건 세 가지다. **룩에 막힌 상대 킹, 폰 앞에 선 내 킹, 7단에 온 폰.**","만드는 순서도 똑같다. 상대 킹을 막고, 내 킹이 올라가고, 폰이 따라간다."]},
+    {fen:"4k3/8/6r1/2P5/2K5/8/5R2/8 w - - 0 1",pre:["Kb5","Kd7"],text:["상대 킹을 안 막고 내 킹부터 올라가면 상대 킹이 폰 앞으로 온다.","흑 룩은 이미 6단에 있다. 상대가 필리도어를 만들어서 비긴다."]},
+    {fen:"4k3/8/6r1/2P5/2K5/8/5R2/8 w - - 0 1",goal:"line",line:["Rd2"],end:"",text:["**그래서 룩으로 막는 게 먼저다.** 폰 바로 옆 줄을 막는다.","여기서 이기는 수는 하나뿐이다."],q:"상대 킹을 막으세요."},
+    {fen:"4k3/8/6r1/2P5/2K5/8/3R4/8 b - - 0 1",pre:"Rg4+",goal:"line",line:["Kb5"],cage:["d1","d2","d3","d4","d5","d6","d7","d8"],end:"",text:["이제 킹이 올라간다. 체크가 오면 폰 옆으로 올라가면서 피한다.","뒤로 물러나면 비긴다."],q:"체크를 피하세요."},
+    {fen:"4k3/8/1K6/2P5/8/8/3R4/6r1 b - - 0 1",pre:"Rb1+",goal:"line",line:["Kc7|Kc6"],end:"",text:["뒤에서 체크하면 폰 앞으로 들어간다. 폰이 뒤에서 오는 체크를 막아준다."],q:"폰 앞에 숨으세요."},
+    {fen:"8/2K1k3/8/2P5/8/8/3R4/6r1 w - - 0 1",goal:"line",line:["c6","Rb1","Kc8","Rb3","c7"],end:"",text:["킹이 앞에 섰으니 이제 폰이 따라간다.","폰이 6단에 가면 킹이 승진할 칸으로 들어가고, 폰을 한 번 더 민다. 루세나다."],q:"폰, 킹, 폰 순서로 올라가세요."},
+    {fen:"4k3/8/6r1/2P5/2K5/8/5R2/8 w - - 0 1",goal:"win",text:["처음부터 끝까지 둔다. 루세나가 되면 (1)에서 한 대로 다리를 놓는다."],q:"폰을 승진시키세요."},
+    {fens:[
+      "3k4/8/7R/5P2/4K3/8/1r6/8 w - - 0 1",
+      "8/4k3/8/1K6/2P2r2/8/8/1R6 w - - 0 1",
+      "5k2/8/8/3P4/2K5/8/1r6/6R1 w - - 0 1",
+      "4k3/8/8/r7/6P1/2R3K1/8/8 w - - 0 1",
+      "8/8/2k5/8/4PK2/4R3/8/7r w - - 0 1",
+      "8/4k3/8/8/1KP5/5r2/8/R7 w - - 0 1",
+      "3k4/8/2R5/5P2/6K1/8/8/1r6 w - - 0 1",
+      "2k5/8/4R3/4P3/3K4/6r1/8/8 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 첫 수에 상대 킹을 못 막으면 못 이긴다."],q:"이기세요."}
+  ]
+};
+const LUCENA_3={
+  id:"lucena-3",
+  ko:"루세나 (3) 유지하는 방법",
+  pic:{fen:"8/8/4k3/3R4/2P5/2K5/8/r7 w - - 0 1",at:"b6",ar:[["c4","d5"]]},
+  steps:[],
+  qz:[
+    {fen:"8/4k3/6r1/2P5/2K5/8/3R4/8 w - - 0 1",pre:["Re2+","Kd7"],text:["**루세나가 될 때까지 룩은 막은 줄을 지킨다.**","체크할 수 있다고 막 체크하면 안 된다. 룩이 줄을 떠나면 상대 킹이 바로 넘어온다."]},
+    {fen:"4k3/3R4/8/8/2P5/2K5/8/r7 w - - 0 1",goal:"line",line:["Rd5"],end:"",text:["상대 킹이 룩을 공격하면 같은 줄에서 피한다.","아무 데나 가면 안 된다. 폰이 지켜주는 칸이 제일 든든하다. 여기서 이기는 수는 하나뿐이다."],q:"룩을 피하세요."},
+    {fen:"8/2K5/8/2P5/2r5/4k3/3R4/8 w - - 0 1",goal:"line",line:["Rd5"],end:"",text:["이번에는 킹이 룩을, 룩이 폰을 공격한다.","룩이 피하면서 폰까지 지키면 된다."],q:"한 수로 둘 다 지키세요."},
+    {fen:"8/3r4/4k3/2P5/2K5/8/3R4/8 w - - 0 1",pre:["Rxd7","Kxd7","Kb5","Kc7"],text:["막은 줄에 상대 룩이 들어와서 바꾸자고 한다.","내 킹이 아직 폰 뒤에 있으면 바꿨을 때 비긴다. 상대 킹이 폰 앞을 막는다."]},
+    {fen:"8/3r4/4k3/2P5/2K5/8/3R4/8 w - - 0 1",goal:"line",line:["Re2+"],end:"",text:["이때는 체크한다. d5는 내 킹이, d6은 폰이, d7은 흑 룩이 막고 있어서 상대 킹은 f줄로 밀려난다.","막은 줄이 d줄에서 e줄로 바뀌었다. 전보다 더 좋다."],q:"룩을 바꾸지 말고 체크하세요."},
+    {fen:"3r4/4k3/8/1KP5/8/8/3R4/8 w - - 0 1",goal:"line",line:["Rxd8","Kxd8","Kb6|Kc6"],text:["킹이 폰 옆까지 올라왔으면 바꿔도 이긴다.","바꾼 다음에는 킹이 폰보다 앞으로 간다."],q:"룩을 바꾸세요."},
+    {fen:"3r4/4k3/8/2PR4/2K5/8/8/8 w - - 0 1",goal:"line",line:["c6","Rxd5","Kxd5","Kd8","Kd6"],text:["킹이 룩을 지키고 있으면 내가 먼저 바꾸지 않는다.","상대가 바꾸는 동안 폰은 6단으로, 킹은 d5로 올라간다."],q:"폰을 미세요."},
+    {fens:[
+      "8/8/8/1K5r/2PR4/4k3/8/8 w - - 0 1",
+      "3R4/4k3/8/2PK4/8/8/6r1/8 w - - 0 1",
+      "5k2/4R3/8/8/3PK3/8/7r/8 w - - 0 1",
+      "4R3/5k2/8/8/3P4/3K4/1r6/8 w - - 0 1",
+      "8/4r3/5k2/3P4/3K4/8/8/4R3 w - - 0 1",
+      "3r4/4k3/8/2PR4/3K4/8/8/8 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 룩이 공격받거나, 상대가 룩을 바꾸자고 하는 자리다."],q:"이기세요."}
+  ]
+};
+const LUCENA_4={
+  id:"lucena-4",
+  ko:"루세나 (4) 조심할 수",
+  pic:{fen:"4k3/8/8/2P5/3K4/8/3R4/7r w - - 0 1",at:"b5",ar:[["d4","c4"]]},
+  steps:[],
+  qz:[
+    {fen:"4k3/8/8/2P5/3K4/8/3R4/7r w - - 0 1",pre:["Kd5","Kd7"],text:["**내 킹이 룩 앞에 서면 막은 줄이 열린다.**","킹이 앞으로 갔는데도 비긴다. 상대 킹이 d7로 들어왔기 때문이다."]},
+    {fen:"4k3/8/8/2P5/3K4/8/3R4/7r w - - 0 1",goal:"line",line:["Kc4"],end:"",text:["킹이 옆으로 비켜야 룩이 다시 d줄을 막는다.","앞으로 못 가는 것 같아도 이기는 수는 이것뿐이다."],q:"룩의 길을 열어주세요."},
+    {fen:"8/4k3/2P5/3K4/7r/8/3R4/8 w - - 0 1",goal:"line",line:["Kc5"],end:"",text:["폰이 6단에 있어도 똑같다. 두 칸 남았다고 폰부터 밀면 비긴다."],q:"이기는 수를 두세요."},
+    {fen:"r7/4k3/8/2P5/1K6/8/8/3R4 w - - 0 1",pre:["c6","Rd8","Rxd8","Kxd8","Kb5","Kc7"],text:["**폰이 킹보다 먼저 가도 안 된다.**","상대가 룩을 바꾸면 킹이 폰을 따라가지 못해서 비긴다."]},
+    {fen:"r7/4k3/8/2P5/1K6/8/8/3R4 w - - 0 1",goal:"line",line:["Kb5","Rd8","Rxd8","Kxd8","Kb6|Kc6"],text:["킹부터 올라간다. 이러면 상대가 룩을 바꿔도 이긴다."],q:"킹을 먼저 올리세요."},
+    {fen:"K7/P3k3/8/8/8/8/2R5/1r6 w - - 0 1",goal:"line",line:["Rc8","Kd7","Rb8"],end:"",text:["맨 끝 줄 폰은 비길 때가 많다. 여기서도 상대 킹이 한 칸 더 가까운 d7에 있었으면 비겼다.","상대 킹이 오기 전에 룩을 c8을 거쳐 b8로 보낸다. 그래야 킹이 나올 수 있다."],q:"룩을 b8로 보내세요."},
+    {fens:[
+      "4k3/8/8/2PK4/7r/8/3R4/8 w - - 0 1",
+      "8/5k2/r7/8/3P4/3K4/8/4R3 w - - 0 1",
+      "8/5k2/8/3PK3/7r/8/4R3/8 w - - 0 1",
+      "r7/4k3/8/2P5/1K1R4/8/8/8 w - - 0 1",
+      "6r1/5k2/8/8/3PK3/8/4R3/8 w - - 0 1",
+      "8/4k3/2P3r1/3K4/8/3R4/8/8 w - - 0 1",
+      "7K/3k3P/8/8/8/8/5R2/6r1 w - - 0 1"
+    ],goal:"win",text:["이건 실전이다. 모두 이기는 첫 수가 하나뿐이다."],q:"이기세요."}
   ]
 };
 const PHILIDOR={
@@ -805,7 +876,7 @@ const VANCURA={
     ],goal:"hold",hold:12,text:["이건 실전이다."],q:"12수 버티세요."}
   ]
 };
-const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
+const COURSES=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION,FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL,QUEEN_MATE,MATE_SAFETY,LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
 /* 배운 레슨: 그림을 흐리게 하고 체크 표시 */
 const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
@@ -821,7 +892,7 @@ if(!C){
   const el=$("#cList");if(el)el.innerHTML=window.EGL.list();
   const progress=lp();
   const mates=[QUEEN_MATE,MATE_SAFETY,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO],basics=[STALEMATE,EN_PASSANT,CASTLING,PROMOTION];
-  const rooks=[LUCENA,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
+  const rooks=[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA];
   const tactics=COURSES.filter(c=>![...mates,...basics,...rooks].includes(c));
   $("#courseList").innerHTML=[["기본",basics],["전술",tactics],["메이트",mates],["룩 엔드게임",rooks]].map(([t,list])=>`<h2>${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
