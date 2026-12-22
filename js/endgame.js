@@ -18,7 +18,7 @@ const L=[
  {id:"peq",grp:"real",ko:"폰 엔드게임 · 폰 같음",goal:"hold",eng:"pawn",up:0,hold:30,sample:"8/pp3pk1/6p1/8/8/6P1/PP3PK1/8 w - - 0 1"},
  {id:"rup",grp:"real",ko:"룩 엔드게임 · 폰 하나 유리",goal:"win",eng:"rook",up:1,sample:"6k1/5pp1/7p/8/8/6P1/r4PPP/3R2K1 w - - 0 1"},
  {id:"req",grp:"real",ko:"룩 엔드게임 · 폰 같음",goal:"hold",eng:"rook",up:0,hold:30,sample:"3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1"},
- {id:"philidor",grp:"rook",ko:"필리도르",goal:"draw",tpl:"philidor",want:"draw",needLose:1,maxGood:3,hold:20,sample:"8/8/7r/3kp3/8/8/R7/4K3 w - - 0 1"}
+ {id:"philidor",grp:"rook",ko:"필리도어",goal:"draw",tpl:"philidor",want:"draw",needLose:1,maxGood:3,hold:20,sample:"8/8/7r/3kp3/8/8/R7/4K3 w - - 0 1"}
 ];
 const TLS=[15,30,60];
 const GRP=[["mate","기본 메이트"],["pawn","폰 엔드게임"],["rook","룩 엔드게임"],["real","폰 많은 실전 엔드게임"]];
@@ -62,7 +62,7 @@ function randPos(x){
   /* 루세나: 폰이 4~6단, 내 킹은 폰 앞쪽, 룩이 상대 킹을 한 줄 밖으로 막고 있는 단계부터 */
   if(x.tpl==="lucena"){const pf=1+rnd(6),s=pf<=3?1:-1,pr=3+rnd(3),P={},put=(f,r,c)=>{if(f<0||f>7||r<0||r>7)return;const k=sq(f,r);if(!P[k])P[k]=c};
     put(pf,pr,"P");put(pf+rnd(3)-1,Math.min(7,pr+1+rnd(2)),"K");put(pf+s,rnd(4),"R");put(pf+s*(2+rnd(2)),Math.min(7,pr+rnd(4)),"k");put(pf-s*(1+rnd(3)),rnd(8),"r");return Object.keys(P).length===5?P:null}
-  /* 필리도르: 상대 폰이 아직 4~5단, 내 킹은 폰 앞, 룩 자리는 아직 안 잡힌 단계부터 */
+  /* 필리도어: 상대 폰이 아직 4~5단, 내 킹은 폰 앞, 룩 자리는 아직 안 잡힌 단계부터 */
   if(x.tpl==="philidor"){const pf=1+rnd(6),pr=3+rnd(2),P={},put=(f,r,c)=>{if(f<0||f>7||r<0||r>7)return;const k=sq(f,r);if(!P[k])P[k]=c};
     put(pf,pr,"p");put(pf+rnd(3)-1,pr+rnd(2),"k");put(pf+rnd(3)-1,rnd(2),"K");put(rnd(8),rnd(6),"R");put(rnd(8),2+rnd(6),"r");return Object.keys(P).length===5?P:null}
   const P={},used=new Set(),put=(c,r)=>{let s,t=0;do{s=sq(rnd(8),r!=null?r:rnd(8));t++}while(used.has(s)&&t<50);used.add(s);P[s]=c;return s};

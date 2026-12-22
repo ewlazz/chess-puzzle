@@ -55,7 +55,7 @@ window.OROOTS=[
 {id:"ponziani",ko:"폰치아니 오프닝",en:"Ponziani Opening",moves:"e4 e5 Nf3 Nc6 c3",side:"w"},
 {id:"petrov",ko:"페트로프 디펜스",en:"Petrov's Defense",moves:"e4 e5 Nf3 Nf6",side:"b"},
 {id:"stafford",ko:"스태퍼드 갬빗",en:"Stafford Gambit",moves:"e4 e5 Nf3 Nf6 Nxe5 Nc6",side:"b",tags:["chad"]},
-{id:"philidor",ko:"필리도르 디펜스",en:"Philidor Defense",moves:"e4 e5 Nf3 d6",side:"b"},
+{id:"philidor",ko:"필리도어 디펜스",en:"Philidor Defense",moves:"e4 e5 Nf3 d6",side:"b"},
 {id:"latvian",ko:"라트비안 갬빗",en:"Latvian Gambit",moves:"e4 e5 Nf3 f5",side:"b",tags:["chad"]},
 {id:"kg",ko:"킹스 갬빗",en:"King's Gambit",moves:"e4 e5 f4",side:"w",tags:["chad"]},
 {id:"vienna",ko:"비엔나 게임",en:"Vienna Game",moves:"e4 e5 Nc3",side:"w"},
