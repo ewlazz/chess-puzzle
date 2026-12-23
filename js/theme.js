@@ -32,24 +32,46 @@
       if(a&&a.username)localStorage.setItem("hansu-li-name",a.username);
     }catch(e){}
   })();
+  /* 기록 백업: 이 브라우저에 저장된 기록을 파일 하나로. 리체스 로그인 정보는 넣지 않는다 */
+  var mine=function(k){return /^hansu-/.test(k)&&!/^hansu-li(-name)?$/.test(k)};
+  var stored=function(){var o={};Object.keys(localStorage).filter(mine).forEach(function(k){o[k]=localStorage.getItem(k)});return o};
+  function replaceAll(o){Object.keys(stored()).forEach(function(k){localStorage.removeItem(k)});Object.keys(o).forEach(function(k){localStorage.setItem(k,o[k])})}
+  window.BACKUP={
+    save:function(){
+      var d=new Date(),day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(function(n){return String(n).padStart(2,"0")}).join("-");
+      var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"hansu",v:1,data:stored()})],{type:"application/json"}));
+      a.download="한수-기록-"+day+".json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)},
+    /* 파일에서 기록만 골라 돌려줌. 한 수 기록 파일이 아니면 null */
+    read:async function(file){
+      try{var j=JSON.parse(await file.text()),o={};if(j.app!=="hansu"||!j.data)return null;
+        Object.keys(j.data).filter(mine).forEach(function(k){if(typeof j.data[k]==="string")o[k]=j.data[k]});return Object.keys(o).length?o:null}catch(e){return null}},
+    /* 다 못 넣으면 원래 기록으로 되돌림 */
+    load:function(o){var old=stored();try{replaceAll(o);return true}catch(e){replaceAll(old);return false}}
+  };
   /* 머리글의 계정 버튼: 체스닷컴 닉네임 연결 + 리체스 로그인 */
   window.LIIC='<img class="sico" src="https://lichess1.org/assets/logo/lichess-favicon-64.png" alt="리체스" width="22" height="22">';
   var IC={cc:'<img class="sico" src="https://www.chess.com/bundles/web/favicons/favicon-32x32.png" onerror="this.src=\'https://www.chess.com/favicon.ico\'" alt="체스닷컴" width="22" height="22">',li:window.LIIC};
   function acct(nav){
     var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
     var b=document.createElement("button");b.id="acb";b.className="acb";b.type="button";b.setAttribute("aria-expanded","false");nav.parentNode.appendChild(b);
-    var p=document.createElement("div");p.className="setp acp";p.hidden=true;document.querySelector("header").appendChild(p);
+    var p=document.createElement("div");p.className="setp acp";p.hidden=true;document.querySelector("header").appendChild(p);var picked=null;
     function lab(){var m=ME.get();b.textContent=m||LI.name||(LI.tok?"리체스 연결됨":"")?(m||LI.name||"내 계정"):"로그인"}
     function draw(){var m=ME.get(),ln=LI.name,lt=LI.tok;
       p.innerHTML='<div class="acr">'+IC.cc+(m?'<b>'+esc(m)+'</b><a href="stats.html?user='+encodeURIComponent(m)+'">내 전적</a><button type="button" class="lnk" data-x="cc-out">해제</button>'
         :'<form class="acf" data-x="cc-form"><input name="u" placeholder="체스닷컴 닉네임" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="체스닷컴 닉네임"><button class="bgo">연결</button></form>')+'</div>'
-        +'<div class="acr">'+IC.li+(lt?'<b>'+esc(ln||"리체스")+'</b><button type="button" class="lnk" data-x="li-out">해제</button>':'<button type="button" class="libtn" data-x="li-in">리체스</button>')+'</div>';
+        +'<div class="acr">'+IC.li+(lt?'<b>'+esc(ln||"리체스")+'</b><button type="button" class="lnk" data-x="li-out">해제</button>':'<button type="button" class="libtn" data-x="li-in">리체스</button>')+'</div>'
+        +'<div class="acr" id="bkr"><b>기록</b><button type="button" class="lnk" data-x="bk-save">내보내기</button><button type="button" class="lnk" data-x="bk-pick">불러오기</button><input type="file" accept=".json,application/json" hidden></div>';
       lab()}
     lab();
     b.onclick=function(e){e.stopPropagation();draw();p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden);var sp=document.querySelector(".setp:not(.acp)");if(sp)sp.hidden=true};
     p.addEventListener("click",function(e){e.stopPropagation();var t=e.target.closest("[data-x]");if(!t||t.tagName==="FORM")return;var x=t.dataset.x;
       if(x==="cc-out"){ME.clear();draw();var sl=nav.querySelector('a[href^="stats.html"]');if(sl)sl.href="stats.html"}
+      else if(x==="bk-save")BACKUP.save();else if(x==="bk-pick")p.querySelector("#bkr input").click();else if(x==="bk-no")draw();
+      else if(x==="bk-yes"){if(BACKUP.load(picked))location.reload();else p.querySelector("#bkr").textContent="저장 공간이 모자라서 불러오지 못했습니다."}
       else if(x==="li-in")LI.login();else if(x==="li-out"){LI.logout();draw()}});
+    p.addEventListener("change",async function(e){if(e.target.type!=="file"||!e.target.files[0])return;var row=p.querySelector("#bkr");picked=await BACKUP.read(e.target.files[0]);
+      row.innerHTML=picked?'<span>지금 기록이 파일의 기록으로 바뀝니다.</span><button type="button" class="lnk" data-x="bk-yes">바꾸기</button><button type="button" class="lnk" data-x="bk-no">취소</button>'
+        :'<span>한 수 기록 파일이 아닙니다.</span><button type="button" class="lnk" data-x="bk-no">확인</button>'});
     p.addEventListener("submit",async function(e){e.preventDefault();var f=e.target,u=f.u.value.trim();if(!u)return;var btn=f.querySelector("button");btn.disabled=true;btn.textContent="확인 중";
       try{var r=await fetch("https://api.chess.com/pub/player/"+encodeURIComponent(u.toLowerCase()));if(!r.ok)throw 0;var j=await r.json();ME.set(j.username||u);
         var sl=nav.querySelector('a[href^="stats.html"]');if(sl)sl.href="stats.html?user="+encodeURIComponent(ME.get());draw()}
