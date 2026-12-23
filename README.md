@@ -32,6 +32,7 @@
 | `index.html` | 첫 화면 |
 | `puzzle.html` | 퍼즐 페이지 (스타일·스크립트 포함) |
 | `js/report.js` | 전적의 리포트 탭 |
+| `js/lesson-links.js` | 리포트가 찾은 약점에 맞는 레슨 고르기. 엔드게임 종류와 실수마다 레슨을 적은 표 |
 | `stats.html`, `js/stats.js` | 전적 |
 | `js/openings-tab.js`, `js/batch-tab.js`, `js/compare.js` | 전적의 오프닝·정확도·비교 탭 |
 | `analysis.html`, `js/editor.js` | 붙여넣기·에디터 |

@@ -8,6 +8,7 @@ const P=x=>Math.round(x*100)+"%";
 function rec(a){let w=0,d=0;a.forEach(g=>{if(g.res==="win")w++;else if(g.res==="draw")d++});const n=a.length;return {n,w,d,l:n-w-d,s:n?(w+d/2)/n:0}}
 const ko=n=>window.Openings&&Openings.ko(n)||n;
 const mv=a=>a.map((x,i)=>i%2===0?`${i/2+1}. ${x}`:x).join(" ");
+const LL=window.LessonLinks,lessons=LL.html;
 const pad=n=>String(n).padStart(2,"0");
 let RT=0,LIST=[],OTHER={},AUTO={tok:0,p:Promise.resolve(),scan:null,txt:"",sig:""};
 /* 여러 판이 공통으로 지나간 수순(60% 이상이 같은 수를 둔 곳까지) */
@@ -127,7 +128,7 @@ function studySec(L){
       <div id="stdev${i}">${x.dev?`<p class="rline">불러오는 중…</p>`:""}</div>
       <h5>이어서 익힐 수순</h5><div id="stn${i}"><p class="rline">불러오는 중…</p></div>
       ${x.weak.length?`<h5>약한 변화</h5>${x.weak.map(([v,b])=>{const r=rec(b),l=commonLine(b);return `<div class="stl"><span class="stn">${esc(ko(v).split(":").slice(1).join(":").trim()||ko(v))} <em>${recTxt(r)} · ${P(r.s)}</em></span><a class="ract" href="opening.html?line=${encodeURIComponent(l.join(","))}&drill=${x.c}">연습</a></div>`}).join("")}`:""}
-      <div class="racts"><a class="ract" href="${href}">내 수순 연습</a><a class="ract" href="opening.html?line=${encodeURIComponent(x.ln.join(","))}">오프닝 페이지</a></div></div>`}).join("")}</div></section>`;
+      <div class="racts"><a class="ract" href="${href}">내 수순 연습</a><a class="ract" href="opening.html?line=${encodeURIComponent(x.ln.join(","))}">오프닝 페이지</a></div>${lessons(LL.opening(x.weak.length?x.weak[0][0]:x.f,x.c))}</div>`}).join("")}</div></section>`;
 }
 async function fillStudy(t){
   for(let i=0;i<STU.length;i++){const x=STU[i];if(t!==RT)return;
@@ -152,7 +153,7 @@ async function fillStudy(t){
 function varPanel(c,v){
   const G=pick(c,v),ln=commonLine(G);
   const href=`opening.html?line=${encodeURIComponent(ln.join(","))}&drill=${c}`;
-  return `${ln.length?`<p class="rline">자주 가는 수순 <b>${esc(mv(ln))}</b></p>`:""}<div class="racts"><a class="ract" href="${href}">이 오프닝 연습</a><a class="ract" href="opening.html?line=${encodeURIComponent(ln.join(","))}">오프닝 페이지</a></div>
+  return `${ln.length?`<p class="rline">자주 가는 수순 <b>${esc(mv(ln))}</b></p>`:""}<div class="racts"><a class="ract" href="${href}">이 오프닝 연습</a><a class="ract" href="opening.html?line=${encodeURIComponent(ln.join(","))}">오프닝 페이지</a></div>${lessons(LL.opening(v,c))}
     <div class="rgames">${G.slice(0,10).map(gameRow).join("")}</div>${G.length>10?`<button class="more" data-morevar="${esc(c+"|"+v)}">${G.length-10}판 더 보기</button>`:""}`;
 }
 /* 2. 자꾸 두는 수 */
@@ -182,7 +183,7 @@ function timeSec(L){
   const sh=lost.filter(g=>g._o&&g._o.len<=25);
   AUTO.timeSum=`시간패 ${lost.length?P(tl.length/lost.length):"–"} · 25수 안에 진 판 ${lost.length?P(sh.length/lost.length):"–"}`;AUTO.timeK={tl:tl.length,lost:lost.length,sh:sh.length};
   return `<section class="rsec"><h3 class="rh">시간</h3>${rows}
-    <div class="rnums"><div><b>${lost.length?P(tl.length/lost.length):"–"}</b><small>진 판 중 시간패<br>${tl.length}/${lost.length}판</small></div><div><b>${won.length?P(tw.length/won.length):"–"}</b><small>이긴 판 중 시간승<br>${tw.length}/${won.length}판</small></div><div><b>${lost.length?P(sh.length/lost.length):"–"}</b><small>25수 안에 진 판<br>${sh.length}/${lost.length}판</small></div><div id="rPress"><b>–</b><small>시간에 쫓길 때 실수<br>엔진 진단 후</small></div></div></section>`;
+    <div class="rnums"><div><b>${lost.length?P(tl.length/lost.length):"–"}</b><small>진 판 중 시간패<br>${tl.length}/${lost.length}판</small></div><div><b>${won.length?P(tw.length/won.length):"–"}</b><small>이긴 판 중 시간승<br>${tw.length}/${won.length}판</small></div><div><b>${lost.length?P(sh.length/lost.length):"–"}</b><small>25수 안에 진 판<br>${sh.length}/${lost.length}판</small></div><div id="rPress"><b>–</b><small>시간에 쫓길 때 실수<br>엔진 진단 후</small></div></div>${sh.length>=5&&sh.length/lost.length>=.35?lessons(LL.weak("short")):""}</section>`;
 }
 /* 4. 상대·흐름 */
 function oppSec(L){
@@ -249,6 +250,8 @@ function engBody(){
   AUTO.engSum=`정확도 ${f1(mean(R.map(x=>x.r.acc)))} · 판당 블런더 ${per("blunder").toFixed(1)}`;
   return prog+`<p class="rline">최근 ${R.length}판 기준</p><div class="kpis">${KPI.acc(mean(R.map(x=>x.r.acc)),mean(R.map(x=>x.r.opAcc)))}${KPI.err({blunder:per("blunder"),mistake:per("mistake"),inaccuracy:per("inaccuracy"),miss:per("miss")})}</div>
     ${blownHtml(R)}
+    ${endHtml()}
+    ${errHtml(R)}
     ${weakHtml(R,wph,per)}
     <div class="racts" style="margin-top:18px"><button class="ract" data-tab="acc">국면별 정확도 · 큰 실수</button>${pz.length?`<button class="ract" data-save="1">내 실수 ${pz.length}개 퍼즐로</button>`:""}${n<50&&L.length>n?`<button class="ract" data-more="50">50판으로 늘리기</button>`:""}${n<100&&n>=50&&L.length>n?`<button class="ract" data-more="100">100판으로 늘리기</button>`:""}</div>`;
 }
@@ -293,7 +296,72 @@ function blownHtml(R){
   return `<div class="rnums"><div><b>${hi.length?P(hw.length/hi.length):"–"}</b><small>유리했던 판 마무리<br>${hw.length}/${hi.length}판</small></div><div><b>${lo.length?P(ls.length/lo.length):"–"}</b><small>불리했던 판 버팀<br>${ls.length}/${lo.length}판</small></div></div>
     <h4>이길 판 놓친 판 ${B.length?`<em>${B.length}판</em>`:""}</h4>${B.length?B.slice(0,6).map((x,i)=>{const b=x.r.blown,no=Math.floor(b.k/2)+1;
       const href=`play.html?fen=${encodeURIComponent(b.fen)}&me=${x.g.me}&lvl=8&t=${encodeURIComponent("다시 이겨 보기 · 엔진 레벨 9")}`;
-      return `<div class="ritem" data-href="${href}">${miniBoard(b.fen,x.g.me)}<div class="rt1"><span class="res ${x.g.res}" style="display:inline-grid;width:22px;height:22px;font-size:12px;margin-right:6px">${RL[x.g.res]||"–"}</span>vs ${esc(x.g.op.name)}</div><div class="rt2">승률 <b>${b.w}%</b> 자리에서 <b class="bad">${no}${b.k%2?"...":"."} ${esc(b.san)}</b></div><div class="rt3"></div><span class="rgo">다시 두기<button class="lnk sub" data-bw="${i}">게임</button></span></div>`}).join(""):'<p class="empty">분석한 판 중엔 없어요.</p>'}`;
+      return `<div class="ritem" data-href="${href}">${miniBoard(b.fen,x.g.me)}<div class="rt1"><span class="res ${x.g.res}" style="display:inline-grid;width:22px;height:22px;font-size:12px;margin-right:6px">${RL[x.g.res]||"–"}</span>vs ${esc(x.g.op.name)}</div><div class="rt2">승률 <b>${b.w}%</b> 자리에서 <b class="bad">${no}${b.k%2?"...":"."} ${esc(b.san)}</b></div><div class="rt3"></div><span class="rgo">다시 두기<button class="lnk sub" data-bw="${i}">게임</button></span></div>`}).join("")+lessons(LL.weak("convert")):'<p class="empty">분석한 판 중엔 없어요.</p>'}`;
+}
+/* 엔드게임 종류별 성적: 같은 종류로 6반수 이상 둔 판만 센다 */
+const ENDS=new Map();
+async function endScan(L,alive){
+  let t0=performance.now();
+  for(const g of L.slice(0,200)){
+    if(ENDS.has(g.id))continue;
+    const seen=new Set(),pgn=(g.pgn||"").replace(/^\[[^\]]*\]\s*$/gm,"");
+    /* 기물이 3개 이하로 남으려면 잡는 수가 11번은 나와야 한다 */
+    if((!g.rules||g.rules==="chess")&&!g.setup&&(pgn.match(/x[a-h][1-8]/g)||[]).length>=11){
+      const c=new Chess();let k=null,n=0;
+      for(const s of pgn.replace(/\{[^}]*\}/g," ").replace(/\d+\.+/g," ").trim().split(/\s+/)){
+        if(!c.move(s,{sloppy:true}))break;
+        const e=LL.endType(c.fen());n=e&&e===k?n+1:1;k=e;if(e&&n===6)seen.add(e)}
+    }
+    ENDS.set(g.id,seen);
+    if(performance.now()-t0>30){await new Promise(r=>setTimeout(r));if(!alive())return;t0=performance.now()}
+  }
+}
+function endStats(){
+  const base=rec(LIST).s,M={};
+  LIST.slice(0,200).forEach(g=>(ENDS.get(g.id)||[]).forEach(k=>(M[k]=M[k]||[]).push(g)));
+  return Object.entries(M).map(([k,a])=>{const r=rec(a);return {k,r,base,d:r.s-base}}).sort((a,b)=>b.r.n-a.r.n);
+}
+const endWeak=()=>endStats().filter(x=>x.r.n>=5&&x.d<=-.1).sort((a,b)=>a.d*a.r.n-b.d*b.r.n);
+/* 실수가 가장 많이 나온 엔드게임, 없으면 가장 많이 둔 엔드게임 */
+function endMost(){
+  const n=errOf(BatchAPI.results(LIST.slice(0,AUTO.n||ENGN))).end,top=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];
+  return top||(endStats()[0]||{}).k;
+}
+function endHtml(){
+  const L=endStats().filter(x=>x.r.n>=3).slice(0,6);if(!L.length)return "";
+  return `<h4>엔드게임</h4>${L.map(x=>line(LL.endName(x.k),x.r,flag(x.r,x.base))+(x.r.n>=5&&x.d<=-.1?lessons(LL.end(x.k,3,S.user)):"")).join("")}`;
+}
+/* 실수한 자리를 나눈다: 기물을 내줌, 메이트·공짜 기물·포크를 놓침, 어떤 엔드게임이었는지 */
+const ERR=new Map(),PV={p:1,n:3,b:3,r:5,q:9,k:99};
+function errKind(q){
+  const o={end:LL.endType(q.fen)},me=q.fen.split(" ")[1],c=new Chess(q.fen),b=c.move(q.sol[0]);if(!b)return o;
+  if(/메이트/.test(q.goal)||/#$/.test(b.san)){o.k="mate";return o}
+  const f=c.fen().split(" ");f[1]=me;f[3]="-";
+  if(b.captured&&PV[b.captured]>=3&&!c.moves({verbose:true}).some(m=>m.to===b.to)){o.k="take";return o}
+  if(!b.captured){const g=new Chess(f.join(" ")),hit=new Set(g.moves({square:b.to,verbose:true}).filter(m=>m.captured&&!"pk".includes(m.captured)&&(PV[m.captured]>PV[b.piece]||!guarded(f,m))).map(m=>m.to));
+    if(c.in_check())hit.add("k");if(hit.size>=2){o.k="fork";return o}}
+  const san=(/^\d+\.+ (\S+) 대신/.exec(q.title)||[])[1],a=new Chess(q.fen),m=san&&a.move(san);
+  if(m&&window.hangLoss&&window.hangLoss(a.fen(),me)-(m.captured?PV[m.captured]:0)>=2)o.k="gave";
+  return o;
+}
+/* 잡으면 되잡히는지 */
+function guarded(f,m){const g=new Chess(f.join(" "));g.move(m);return g.moves({verbose:true}).some(x=>x.to===m.to)}
+async function errScan(alive){
+  let t0=performance.now();
+  for(const q of BatchAPI.results(LIST.slice(0,AUTO.n||ENGN)).flatMap(x=>x.r.pz||[])){
+    if(ERR.has(q.id))continue;
+    let k={};try{k=errKind(q)}catch(e){}ERR.set(q.id,k);
+    if(performance.now()-t0>30){await new Promise(r=>setTimeout(r));if(!alive())return;t0=performance.now()}
+  }
+}
+function errOf(R){
+  const o={gave:0,mate:0,take:0,fork:0,end:{}};
+  R.flatMap(x=>x.r.pz||[]).forEach(q=>{const e=ERR.get(q.id);if(!e)return;if(e.k)o[e.k]++;if(e.end)o.end[e.end]=(o.end[e.end]||0)+1});
+  return o;
+}
+function errHtml(R){
+  const E=errOf(R),L=[["gave","기물을 그냥 내줌"],["mate","메이트를 놓침"],["take","공짜 기물을 놓침"],["fork","포크를 놓침"]].filter(([k])=>E[k]>=2).sort((a,b)=>E[b[0]]-E[a[0]]);
+  return L.length?`<h4>자주 나온 실수</h4>${L.map(([k,t])=>`<div class="erow"><span>${t} <em>${E[k]}번</em></span>${lessons(LL.weak(k))}</div>`).join("")}`:"";
 }
 function pressTxt(){
   const el=$("#rPress");if(!el||!window.BatchAPI)return;const R=BatchAPI.results(LIST.slice(0,AUTO.n||ENGN));
@@ -315,6 +383,7 @@ async function auto(L,tok){
     try{const c=JSON.parse(localStorage.getItem("hansu-scan2-"+(S.site==="li"?"li:":"")+S.user)||"null");if(c&&c.sig===sig)AUTO.scan={found:c.found,done:true}}catch(e){}}
   const alive=()=>tok===AUTO.tok;AUTO.active=true;try{await run()}finally{if(tok===AUTO.tok)AUTO.active=false}
   async function run(){
+  await endScan(L,alive);if(!alive())return;await errScan(alive);if(!alive())return;upd();
   if(!AUTO.scan||!AUTO.scan.done){
     const all=[];AUTO.scan={found:[],done:false};
     for(const c of ["w","b"]){
@@ -327,7 +396,7 @@ async function auto(L,tok){
   }
   if(!alive())return;
   await BatchAPI.ensure(L.slice(0,AUTO.n),(i,n,a,b)=>{if(!alive())return;AUTO.etxt=`엔진 분석 ${i+1}/${n}판`;AUTO.frac=.15+.85*(i+(b?a/b:0))/Math.max(1,n);upd()});
-  if(!alive())return;AUTO.etxt="";upd();
+  if(!alive())return;await errScan(alive);if(!alive())return;AUTO.etxt="";upd();
   }
 }
 function startAuto(L){
@@ -353,18 +422,20 @@ const SUM={trend:()=>AUTO.trendSum||"",open:()=>AUTO.openSum||"",study:()=>{cons
 /* 지금 고칠 것: 가장 큰 약점 3개 */
 function todo(){
   const C=[];
-  if(AUTO.scan&&AUTO.scan.found.length){const x=AUTO.scan.found[0];C.push({s:Math.min(1,x.loss/300)*.6+Math.min(1,x.n/6)*.4,t:`${x.name?ko(x.name).split(":")[0]+" ":""}${window.oNum?oNum(x.path.length,x.mv):x.mv}`,d:`${x.n}번 둠 · ${recTxt(x.rec)} · ${x.best}가 최선`,id:"study"})}
-  (AUTO.openLo||[]).slice(0,1).forEach(x=>C.push({s:Math.min(1,-x.d*3)*.8+Math.min(1,x.r.n/20)*.2,t:`${CN[x.c]} ${ko(x.v)}`,d:`승률 ${P(x.r.s)} · 평소 ${P(x.base)} · ${x.r.n}판`,id:"open"}));
+  if(AUTO.scan&&AUTO.scan.found.length){const x=AUTO.scan.found[0];C.push({s:Math.min(1,x.loss/300)*.6+Math.min(1,x.n/6)*.4,t:`${x.name?ko(x.name).split(":")[0]+" ":""}${window.oNum?oNum(x.path.length,x.mv):x.mv}`,d:`${x.n}번 둠 · ${recTxt(x.rec)} · ${x.best}가 최선`,id:"study",ls:LL.opening(x.name,x.color)})}
+  (AUTO.openLo||[]).slice(0,1).forEach(x=>C.push({s:Math.min(1,-x.d*3)*.8+Math.min(1,x.r.n/20)*.2,t:`${CN[x.c]} ${ko(x.v)}`,d:`승률 ${P(x.r.s)} · 평소 ${P(x.base)} · ${x.r.n}판`,id:"open",ls:LL.opening(x.v,x.c)}));
   const R=window.BatchAPI?BatchAPI.results(LIST.slice(0,AUTO.n||ENGN)).filter(x=>x.r.v):[];
-  if(R.length>=5){const hi=R.filter(x=>x.r.high),hw=hi.filter(x=>x.g.res==="win");if(hi.length>=3&&hw.length/hi.length<.75)C.push({s:(1-hw.length/hi.length)*1.2,t:"유리한 판 마무리",d:`${hw.length}/${hi.length}판만 이김`,id:"eng"});
+  if(R.length>=5){const hi=R.filter(x=>x.r.high),hw=hi.filter(x=>x.g.res==="win");if(hi.length>=3&&hw.length/hi.length<.75)C.push({s:(1-hw.length/hi.length)*1.2,t:"유리한 판 마무리",d:`${hw.length}/${hi.length}판만 이김`,id:"eng",ls:LL.weak("convert")});
     const ph=["o","m","e"].map(k=>{let s=0,c=0;R.forEach(x=>{const [v,m]=x.r.ph[k];if(v!=null){s+=v*m;c+=m}});return [k,c?s/c:null]}).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);
-    if(ph.length>=2&&ph[1][1]-ph[0][1]>=5)C.push({s:(ph[1][1]-ph[0][1])/20,t:`${{o:"오프닝",m:"미들게임",e:"엔드게임"}[ph[0][0]]} 정확도`,d:`${ph[0][1].toFixed(1)} · 다른 구간보다 ${(ph[1][1]-ph[0][1]).toFixed(1)} 낮음`,id:"eng"})}
+    if(ph.length>=2&&ph[1][1]-ph[0][1]>=5)C.push({s:(ph[1][1]-ph[0][1])/20,t:`${{o:"오프닝",m:"미들게임",e:"엔드게임"}[ph[0][0]]} 정확도`,d:`${ph[0][1].toFixed(1)} · 다른 구간보다 ${(ph[1][1]-ph[0][1]).toFixed(1)} 낮음`,id:"eng",ls:ph[0][0]==="o"?LL.weak("opening"):ph[0][0]==="e"?LL.end(endMost(),2,S.user):[]});
+    const G=errOf(R).gave;if(G>=3&&G/R.length>=.3)C.push({s:Math.min(1,G/R.length),t:"기물 그냥 내주기",d:`${R.length}판에서 ${G}번`,id:"eng",ls:LL.weak("gave")})}
+  const EG=endWeak()[0];if(EG)C.push({s:Math.min(1,-EG.d*3)*.8+Math.min(1,EG.r.n/20)*.2,t:LL.endName(EG.k),d:`승률 ${P(EG.r.s)} · 평소 ${P(EG.base)} · ${EG.r.n}판`,id:"eng",ls:LL.end(EG.k,2,S.user)});
   const T=AUTO.timeK;if(T&&T.lost>=10&&T.tl/T.lost>=.25)C.push({s:T.tl/T.lost,t:"시간패",d:`진 판 중 ${P(T.tl/T.lost)}`,id:"time"});
-  const HG=AUTO.hang;if(HG&&HG.nl>=3&&HG.hl>=.3&&HG.hl>=HG.hw*1.5)C.push({s:Math.min(1.2,HG.hl),t:"진 다음 판 막 두기",d:`기물 그냥 내준 수 판당 ${HG.hl.toFixed(2)} · 그 밖의 판 ${HG.hw.toFixed(2)}`,id:"ment"});
+  const HG=AUTO.hang;if(HG&&HG.nl>=3&&HG.hl>=.3&&HG.hl>=HG.hw*1.5)C.push({s:Math.min(1.2,HG.hl),t:"진 다음 판 막 두기",d:`기물 그냥 내준 수 판당 ${HG.hl.toFixed(2)} · 그 밖의 판 ${HG.hw.toFixed(2)}`,id:"ment",ls:LL.weak("gave")});
   const M=AUTO.ment;if(M&&M.stop)C.push({s:(M.base-M.stop.r.s)*4,t:`${M.stop.k}연패면 쉬기`,d:`${M.stop.k}연패 뒤 승률 ${P(M.stop.r.s)} · 평소 ${P(M.base)}`,id:"ment"});
   if(M&&M.fast.n>=8&&M.fast.s<=M.slow.s-.08)C.push({s:(M.slow.s-M.fast.s)*3,t:"지고 바로 다시 두기",d:`1분 안에 다시 둔 판 승률 ${P(M.fast.s)} · 쉬고 둔 판 ${P(M.slow.s)}`,id:"ment"});
   const top=C.sort((a,b)=>b.s-a.s).slice(0,3);
-  return top.length?top.map((x,i)=>`<a class="todo" href="#s-${x.id}" data-go="${x.id}"><i>${i+1}</i><b>${esc(x.t)}</b><small>${esc(x.d)}</small></a>`).join(""):'<p class="empty">큰 약점이 안 보여요.</p>';
+  return top.length?top.map((x,i)=>`<div class="todo"><a href="#s-${x.id}" data-go="${x.id}"><i>${i+1}</i><b>${esc(x.t)}</b><small>${esc(x.d)}</small></a>${lessons(x.ls||[])}</div>`).join(""):'<p class="empty">큰 약점이 안 보여요.</p>';
 }
 function draw(L){
   const el=$("#pRep"),R=rec(L),p=S.profile||{};
