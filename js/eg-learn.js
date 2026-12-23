@@ -1335,7 +1335,7 @@ const C=reviewing?(qz=>qz.length?{id:"review",ko:"복습",qz}:null)(reviewQuizze
 if(!C){
   document.body.classList.add("m-list");
   const progress=lp();
-  const openingCard=o=>`<a class="lcard" href="book.html?b=${o.id}">${lessonPic(o.pic)}<b>${esc(o.ko)}</b></a>`;
+  const openingCard=o=>`<a class="lcard" href="${o.tree?"tree":"book"}.html?b=${o.id}">${lessonPic(o.pic)}<b>${esc(o.ko)}</b></a>`;
   const grid=cards=>`<div class="course-grid">${cards.join("")}</div>`;
   const last=REVIEW.last(),quizzes=reviewQuizzes().length,books=REVIEW.due().filter(x=>x.b);
   const now=(last.href?`<a class="btn main" href="${esc(last.href)}">이어서 하기<small>${esc(last.t)}</small></a>`:"")
@@ -1349,7 +1349,7 @@ document.body.classList.add("m-learn");
 document.body.classList.add("m-course","m-book");
 /* 오프닝 안의 레슨은 그 오프닝으로 돌아간다 */
 const home=openingLessons.includes(C)&&OPENING_LIST.find(o=>o.plan===C.id||o.traps.some(([id])=>id===C.id));
-if(home){const back=$(".etop .lnk");back.href="book.html?b="+home.id;back.textContent="← "+home.ko}
+if(home){const back=$(".etop .lnk");back.href=(home.tree?"tree":"book")+".html?b="+home.id;back.textContent="← "+home.ko}
 const queenCourse=C===QUEEN_MATE;
 const bookSolved=new Set();
 /* 마지막 장이 매번 새 배치인 레슨 */
