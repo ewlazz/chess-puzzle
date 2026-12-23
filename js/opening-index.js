@@ -4,7 +4,7 @@
    deep: 이 오프닝 안에 넣을 심화 레슨(book.html?b= 뒤의 이름). 새 심화 레슨은 여기에 이름을 더하고 book.html에서 파일을 읽으면 된다. */
 window.OPENINGS=[
   {t:"백으로 둘 때",list:[
-    {id:"italian",ko:"이탈리안",pic:{fen:"8/8/2n5/4p3/2B1P3/5N2/8/8 w - - 0 1",at:"c7",ar:[["c4","f7"]]},plan:"plan-italian",traps:[["opening-traps","초반 함정 피하기"]],deep:[]},
+    {id:"italian",ko:"이탈리안",pic:{fen:"8/8/2n5/4p3/2B1P3/5N2/8/8 w - - 0 1",at:"c7",ar:[["c4","f7"]]},plan:"plan-italian",traps:[["opening-traps","초반 함정 피하기"]],deep:["giuoco"]},
     {id:"ruy",ko:"루이 로페즈",pic:{fen:"8/8/2n5/1B2p3/4P3/5N2/8/8 w - - 0 1",at:"b6",ar:[["b5","c6"]]},plan:"plan-ruy",traps:[["trap-noah","노아의 방주"],["trap-fishing","피싱 폴"]],deep:[]},
     {id:"queens",ko:"퀸즈 갬빗",pic:{fen:"8/8/8/3p4/2PP4/8/8/8 w - - 0 1",at:"b6",ar:[["c4","d5"]]},plan:"plan-queens",traps:[["trap-elephant","엘리펀트 함정"],["trap-lasker","라스커 함정"],["trap-englund","잉글룬드 갬빗"]],deep:[]},
     {id:"london",ko:"런던 시스템",pic:{fen:"8/8/8/8/3P1B2/2P1P3/8/8 w - - 0 1",at:"c6"},plan:"plan-london",traps:[["trap-englund","잉글룬드 갬빗"]],deep:[]}
