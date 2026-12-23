@@ -109,7 +109,7 @@ const PIN={
     {fen:"4k3/8/2n5/1B6/3P4/8/8/4K3 b - - 1 1",ar:[["b5","e8"]],no:["a5","b4","a7","b8","d8","e7","e5"],text:["나이트가 움직이면 킹이 잡히기 때문에 움직일 수 없다."]},
     {fen:"4k3/8/2n5/1B6/3P4/8/8/4K3 b - - 1 1",pre:"Kd7",goal:"line",line:["d5","Kc7","dxc6|Bxc6"],hit:[["d5","c6"]],text:["묶인 기물은 도망을 못 가서 폰으로 공격하면 잡힌다."],q:"나이트를 잡으세요."},
     {fen:"rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",pre:"Bg5",ar:[["g5","d8"]],text:["뒤에 있는 게 퀸이면 움직일 수는 있지만 퀸이 잡힌다."]},
-    {fen:"2br4/5kpp/p4b2/5N1P/2p1R3/2P1B3/PP6/1K5R b - - 0 31",goal:"line",line:["Bxf5","Kc1","Bxe4"],hit:[["f5","b1"]],end:"−+",q:"핀하세요."},
+    {fen:"4rb1k/RB3p1p/6p1/1p1N4/1B1q4/4P2P/4KPP1/8 w - - 0 30",goal:"line",line:["Bc3","Qxc3","Nxc3"],hit:[["c3","h8"]],q:"핀하세요."},
     {fen:"r3kb1r/p1pp1p1p/b1p3p1/3nq3/2P1N3/8/PP2QPPP/R1B1KB1R w KQkq - 0 11",goal:"line",line:["Nf6+","Nxf6","Qxe5+"],hit:[["e2","e8"]],q:"핀을 이용하세요."},
     {fen:"6r1/R5pk/3R4/7K/5p1P/6r1/8/8 w - - 0 43",goal:"mate",hit:[["a7","h7"]],q:"핀을 이용해 메이트하세요."}
   ]
@@ -564,7 +564,7 @@ const EPAULETTE={
   steps:[],
   qz:[
     {fen:"3rkr2/8/7Q/8/8/8/5PPP/6K1 w - - 0 1",pre:"Qe6#",ar:[["e6","e8"]],no:["d7","e7","f7"],text:["킹의 양옆이 자기 기물로 막혀 있을 때 퀸으로 메이트하는 수다.[1]","앞쪽 세 칸은 퀸 혼자 다 막는다."],tip:"에폴렛은 군복 어깨에 다는 장식이다. 킹 양옆의 룩이 어깨 장식처럼 보여서 붙은 이름이다."},
-    {fen:"5rkr/8/p2Q2q1/1p1P4/8/8/PP4P1/K3R2n w - - 2 36",goal:"mate",hit:[["g6","g8"]],q:"메이트하세요."},
+    {fen:"5rkr/8/p2Q4/qp1P4/8/8/PP4P1/K3R2n w - - 2 36",goal:"mate",hit:[["g6","g8"]],q:"메이트하세요."},
     {fen:"r1b4r/pppp3k/6pp/8/4q3/1Q2n3/PPP2PPP/RN3RK1 w - - 0 17",goal:"mate",hit:[["f7","h7"]],text:["옆줄에서도 된다. 이때는 킹의 위아래가 막혀 있다."],q:"메이트하세요."},
     {fen:"6k1/1p3rp1/p2pQ3/8/4Pq1P/7K/PP3P1R/8 b - - 4 35",goal:"mate",hit:[["f3","h3"]],q:"메이트하세요."},
     {fen:"r3B1k1/pbp2r1p/1p2Q1p1/3P3q/8/2N1P2P/PP4K1/R6R b - - 0 28",goal:"line",line:["Qf3+","Kh2","Qf2#"],end:"0–1",text:["체크로 킹을 자기 룩과 폰 사이에 밀어 넣는다."],q:"2수 메이트하세요."},
