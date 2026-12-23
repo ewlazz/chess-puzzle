@@ -35,6 +35,13 @@ const lesson=ref=>{
   return {t:l.t,href:`book.html?b=${b}#${id}`,done:!!(booksDone[b]||{})[id]};
 };
 for(const n of NODES)n.lessons=(n.d.l||[]).map(lesson);
+/* 다른 순서로 이미 나온 자리에 오면 그 자리의 이름, 레슨, 가지를 같이 쓴다 */
+const spot=n=>n.line.at(-1).fen.split(" ").slice(0,4).join(" "),FIRST=new Map();
+for(const n of NODES)if(n.kids.length&&!FIRST.has(spot(n)))FIRST.set(spot(n),n);
+for(const n of NODES){
+  const t=!n.kids.length&&FIRST.get(spot(n));if(!t)continue;
+  n.kids=t.kids;n.ko=n.d.ko||t.d.ko;if(!n.lessons.length)n.lessons=t.lessons;
+}
 
 /* 소리 */
 let soundOn=true;try{soundOn=localStorage.getItem("hansu-sound")!=="off"}catch(e){}
@@ -78,7 +85,7 @@ function run(){
 /* 화면 */
 const check=on=>on?'<i class="ok" role="img" aria-label="끝냄"></i>':"";
 const label=n=>numbered(n.d.m.split(" "),n.from),href=n=>"#"+n.key,box=$("#tNext");
-const card=n=>`<li><a href="${href(n)}"><div class="ab8" aria-hidden="true">${squares(n.line.at(-1))}</div><b>${esc(label(n))}${check(n.lessons.length&&n.lessons.every(l=>l.done))}</b>${n.d.ko?`<span>${esc(n.d.ko)}</span>`:""}</a></li>`;
+const card=n=>`<li><a href="${href(n)}"><div class="ab8" aria-hidden="true">${squares(n.line.at(-1))}</div><b>${esc(label(n))}${check(n.lessons.length&&n.lessons.every(l=>l.done))}</b>${(n.ko||n.d.ko)?`<span>${esc(n.ko||n.d.ko)}</span>`:""}</a></li>`;
 /* 레슨이 하나면 바로 열고, 여럿이면 목록을 편다 */
 const more=L=>!L.length?"":L.length===1?`<a class="tdet" href="${L[0].href}">자세히 보기${check(L[0].done)}</a>`
   :`<button class="tdet" aria-expanded="false" aria-controls="tList">자세히 보기</button><div class="tls" id="tList" hidden>${L.map(l=>`<a href="${l.href}"><span>${esc(l.t)}</span>${check(l.done)}</a>`).join("")}</div>`;
@@ -99,7 +106,7 @@ function pick(n,first){
   let same=0;if(old)while(same+1<old.line.length&&same+1<n.line.length&&old.line[same+1].fen===n.line[same+1].fen)same++;
   S.cur=n;draw.clear();
   $("#tPath").innerHTML=n.path.map(p=>`<a href="${href(p)}"${p===n?' aria-current="page"':""}>${esc(p===ROOT?p.d.ko:label(p))}</a>`).join("");
-  $("#tTitle").textContent=n.d.ko||label(n);
+  $("#tTitle").textContent=n.ko||n.d.ko||label(n);
   $("#tLine").innerHTML=n.line.slice(1).map((x,i)=>`<button data-at="${i+1}">${esc((i%2?"":`${i/2+1}.`)+x.m.san)}</button>`).join(" ");
   $("#tMore").innerHTML=more(n.lessons);
   $(".tnow").classList.toggle("leaf",!n.kids.length);
