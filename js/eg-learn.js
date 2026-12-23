@@ -1293,12 +1293,18 @@ const ROOK_CORNER={
   ]
 };
 /* 학습 홈의 칸과 레슨 순서. 마지막 화면의 추천도 이 순서를 따른다 */
+const OPENING_LIST=OPENINGS.flatMap(g=>g.list);
+/* 오프닝 순서대로 계획과 함정 레슨을 잇는다. 두 오프닝에 나오는 레슨은 앞의 오프닝에 둔다 */
+const openingLessons=[...new Set(OPENING_LIST.flatMap(o=>[o.plan,...o.traps.map(([id])=>id)]))].map(id=>OPENING_LESSONS.find(c=>c.id===id)).filter(Boolean);
+const isPrinciple=g=>g.t==="오프닝 원칙";
 const HOME=[
   ["기본",[STALEMATE,EN_PASSANT,CASTLING,PROMOTION]],
+  ["오프닝",openingLessons,OPENINGS],
+  ...STRATEGY.filter(isPrinciple).map(g=>[g.t,g.list]),
   ["전술",[FORK,PIN,SKEWER,DISCOVERED,DISCOVERED_CHECK,DOUBLE_CHECK,WINDMILL,DEFENDER,DEFLECTION,ATTRACTION,OVERLOAD,INTERFERENCE,CLEARANCE,XRAY,ZWISCHENZUG,TRAPPING,GREEK_GIFT,ZUGZWANG,UNDERPROMOTION,PERPETUAL]],
   ["메이트",[QUEEN_MATE,TWO_ROOKS,ROOK_MATE,TWO_BISHOPS,...BISHOP_KNIGHT_MATES,BACK_RANK,SMOTHERED,ANASTASIA,ARABIAN,BODEN,DAMIANO,OPERA,LEGAL,EPAULETTE,HOOK,GRECO,PILLSBURY,DOVETAIL,SWALLOWTAIL]],
   ["수비",[MATE_SAFETY,LUFT,SCHOLAR,FORTRESS]],
-  ...STRATEGY.map(g=>[g.t,g.list]),
+  ...STRATEGY.filter(g=>!isPrinciple(g)).map(g=>[g.t,g.list]),
   ["폰 엔드게임",[SQUARE,OPPOSITION,OPPOSITION_2,KEY_SQUARES,KEY_SQUARES_2,BREAKTHROUGH,BREAKTHROUGH_2,TRIANGULATION,SHOULDER,OUTSIDE_PASSER,PROTECTED_PASSER,SPARE_TEMPO,PAWN_QUIZ]],
   ["룩 엔드게임",[LUCENA,LUCENA_2,LUCENA_3,LUCENA_4,ROOK_CORNER,PHILIDOR,PHILIDOR_2,PHILIDOR_3,LONGSIDE,CHECKS_BEHIND,FRONTAL,VANCURA]],
   ["룩 엔드게임 심화",ROOK_LESSONS],
@@ -1316,12 +1322,17 @@ const QC=new URL(location.href).searchParams.get("c"),CID=MOVED[QC]||QC,C=COURSE
 if(!C){
   document.body.classList.add("m-list");
   const progress=lp();
-  const book=`<h2 id="g0">책</h2><div class="course-grid"><a class="lcard" href="book.html?b=najdorf">${lessonPic({fen:"8/8/p2p1n2/8/3NP3/2N5/8/8 w - - 0 1",at:"a6",ar:[]})}<b>시실리안 나이도프</b></a></div>`;
-  $("#courseList").innerHTML=`<nav class="course-jump" aria-label="레슨 묶음">${HOME.map(([t,list],i)=>`<a href="#g${i+1}">${t}<small>${list.length}</small></a>`).join("")}</nav>`+book+HOME.map(([t,list],i)=>`<h2 id="g${i+1}">${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  const openingCard=o=>`<a class="lcard" href="book.html?b=${o.id}">${lessonPic(o.pic)}<b>${esc(o.ko)}</b></a>`;
+  const grid=cards=>`<div class="course-grid">${cards.join("")}</div>`;
+  $("#courseList").innerHTML=`<nav class="course-jump" aria-label="레슨 묶음">${HOME.map(([t,list,sides],i)=>`<a href="#g${i+1}">${t}<small>${sides?OPENING_LIST.length:list.length}</small></a>`).join("")}</nav>`
+    +HOME.map(([t,list,sides],i)=>`<h2 id="g${i+1}">${t}</h2>`+(sides?sides.map(g=>`<h3>${g.t}</h3>`+grid(g.list.map(openingCard))).join(""):grid(list.map(c=>lessonCard(c,progress))))).join("");
   return;
 }
 document.body.classList.add("m-learn");
 document.body.classList.add("m-course","m-book");
+/* 오프닝 안의 레슨은 그 오프닝으로 돌아간다 */
+const home=openingLessons.includes(C)&&OPENING_LIST.find(o=>o.plan===C.id||o.traps.some(([id])=>id===C.id));
+if(home){const back=$(".etop .lnk");back.href="book.html?b="+home.id;back.textContent="← "+home.ko}
 const queenCourse=C===QUEEN_MATE;
 const bookSolved=new Set();
 /* 마지막 장이 매번 새 배치인 레슨 */

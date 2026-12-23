@@ -140,8 +140,6 @@ const LONDON={
     {fen:"r1q1k2r/pp2bppp/4p1b1/3pB3/3P3P/1QP2P2/PP2B1P1/R3K2R b KQkq - 0 14",goal:"line",line:["f6"],hit:[["f6","e5"]],end:"",text:["백 기물이 e5에 자리 잡으면 f6으로 쫓는다.[1]"],tip:"2009년 함두시 대 란다.",q:"e5 비숍을 쫓으세요."}
   ]
 };
-{
-const at=window.STRATEGY.findIndex(g=>g.t==="오프닝 원칙");
-window.STRATEGY.splice(at+1,0,{t:"오프닝 다음 계획",list:[ITALIAN,RUY,SICILIAN,FRENCH,CARO,QUEENS,KID,LONDON]});
-}
+/* 학습 홈에서는 js/opening-index.js에 적은 오프닝 안에 들어간다 */
+window.OPENING_LESSONS.push(ITALIAN,RUY,SICILIAN,FRENCH,CARO,QUEENS,KID,LONDON);
 }
