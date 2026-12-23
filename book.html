@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시실리안 나이도프 - 한 수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pieces.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.kwrap{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr) minmax(330px,420px);gap:clamp(18px,2.2vw,34px);align-items:start;color:#242942}
+header .nav,footer .wrap{max-width:1500px}
+.kb{background:var(--band);padding-top:22px}
+.kmain{width:100%;max-width:min(720px,calc(100vh - 190px));justify-self:center;min-width:0}
+/* 목차 */
+#kSide summary{list-style:none}
+#kSide>summary{font-size:20px;font-weight:800;line-height:1.3;margin-bottom:14px}
+#kSide summary::-webkit-details-marker{display:none}
+#kToc,#kToc ol{list-style:none;margin:0;padding:0}
+#kToc>li{border-top:1px solid #C4C9DC}
+#kToc b{display:flex;gap:8px;font-size:15px;line-height:1.4;word-break:keep-all}
+#kToc b i{font:700 14px/1.5 "Inter","Pretendard",sans-serif;color:#505A82;min-width:12px}
+#kToc summary{cursor:pointer;padding:10px 4px;border-radius:3px}
+#kToc summary:hover{background:#D5D9E8}
+#kToc ol{padding-bottom:10px}
+#kToc a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:6px 8px 6px 20px;border-radius:3px;color:#242942;font-size:15px;line-height:1.35;text-decoration:none;word-break:keep-all}
+#kToc a:hover{background:#D5D9E8}
+#kToc a[aria-current]{background:#242942;color:#EFF0F6;font-weight:700}
+.ok{flex:none;width:7px;height:12px;margin-right:4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+/* 판 */
+.kbar{display:grid;grid-template-columns:repeat(4,56px) 1fr;gap:6px;margin-top:10px}
+.kbar button,.kacts button,.kacts a{min-height:46px;border-radius:3px;border:1px solid #C4C9DC;background:transparent;color:#242942;font-weight:700;font-size:15px}
+.kbar button:hover:enabled,.kacts button:hover{background:#D5D9E8}.kbar button:disabled{opacity:.4}
+#kTrain{justify-self:end;padding:0 22px;background:#5C54D6;border-color:#5C54D6;color:#fff}
+#kTrain:hover{background:#4a43b8!important}
+.tbar{display:none;grid-template-columns:1fr 1fr}
+.train .rbar,.train #kText{display:none}.train .tbar{display:grid}
+.s8.lbad::after{content:"";position:absolute;inset:0;background:#c4302b77;pointer-events:none}
+.qhint,.qcage{position:absolute;inset:0;pointer-events:none;z-index:1}
+.qcage{background:#327ebc4d;box-shadow:inset 0 0 0 3px #326b9a}
+.qhint{box-shadow:inset 0 0 0 4px #00756d;background:#25cab163}.qhint.to{background:#25cab191}
+/* 기보와 해설 */
+.knote{background:#fff;border:1px solid #C4C9DC;border-radius:4px;min-width:0}
+.knote #kTitle{font-size:20px!important;line-height:1.35;letter-spacing:-.01em;margin:0;padding:14px 18px;border-bottom:1px solid #C4C9DC;word-break:keep-all}
+#kText{position:relative;padding:14px 18px 22px;max-height:calc(100vh - 210px);overflow-y:auto;overscroll-behavior:contain;font-size:17px;line-height:1.7;word-break:keep-all}
+#kText p,#kText ul{margin:0 0 12px}#kText ul{padding-left:20px}#kText li{margin:3px 0}
+#kText .line{margin:16px 0 8px;line-height:1.9}#kText .line:first-child{margin-top:0}
+.kmv{border:0;background:none;padding:1px 4px;margin:0 -1px;border-radius:3px;color:#242942;font:700 17px/1.5 "Inter","Pretendard",sans-serif;cursor:pointer}
+.var .kmv{font-size:15.5px;font-weight:600;color:#5C54D6}
+.kmv:hover{background:#D5D9E8}.kmv.on,.var .kmv.on{background:#5C54D6;color:#fff}
+.res{font:700 17px/1.5 "Inter","Pretendard",sans-serif}
+.fn{position:relative;padding:0 1px;border:0;background:none;color:#5C54D6;font:700 .68em/1 "Inter","Pretendard",sans-serif;vertical-align:.55em;cursor:pointer}
+.fn::before{content:"";position:absolute;inset:-14px -12px}
+.tipbox{padding:10px 14px;border:1px solid #C4C9DC;border-radius:4px;background:#EFF0F6;font-size:15px;line-height:1.55}
+.ktr{display:none;padding:14px 18px 20px}.train .ktr{display:block}
+#kDone{margin:0 0 14px;font:500 16px/1.9 "Inter","Pretendard",sans-serif;color:#505A82}#kDone .key{color:#242942;font-weight:800}
+.kmsg{font-size:17px;line-height:1.55}.kmsg.bad{color:#a32621}
+.kacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kacts button,.kacts a{display:inline-flex;align-items:center;padding:0 16px;text-decoration:none}
+.kacts a{background:#242942;border-color:#242942;color:#EFF0F6}
+@media(max-width:1100px){
+  .kwrap{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr)}
+  #kSide{grid-column:1/-1}
+  #kSide>summary{cursor:pointer;margin:0;padding:10px 14px;border:1px solid #C4C9DC;border-radius:3px;font-size:16px}
+  #kSide>summary::after{content:"목차";float:right;color:#505A82;font-weight:600}
+  #kSide[open]>summary{margin-bottom:10px}
+}
+@media(max-width:760px){
+  /* 휴대폰: 판은 위에 붙어 있고 글만 넘어간다 */
+  header{position:static}
+  .kb{padding-top:10px}
+  .kwrap{grid-template-columns:minmax(0,1fr);gap:10px}
+  .kmain{position:sticky;top:0;z-index:8;max-width:none;background:var(--band);padding:6px 0 8px;width:min(100%,52vh)}
+  .kmain::before{content:"";position:absolute;inset:0 -50vw;background:var(--band);z-index:-1}
+  .kb{overflow-x:clip}
+  .kbar{margin-top:6px;grid-template-columns:repeat(4,1fr) 1.7fr}.tbar{grid-template-columns:1fr 1fr}
+  #kTrain{justify-self:stretch;padding:0 6px}
+  #kText{max-height:none;overflow:visible;padding:12px 14px 20px}
+  .knote #kTitle,.ktr{padding-left:14px;padding-right:14px}
+}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#EFF0F6">
+<link rel="apple-touch-icon" href="icons/app/apple-180.png">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/paper.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">한 수</a>
+    <nav aria-label="메뉴"><a href="puzzle.html">퍼즐</a><a href="stats.html">전적</a><a href="analysis.html">분석</a><a href="opening.html">오프닝</a><a href="endgame.html">엔드게임</a><a href="learn.html" aria-current="page">개념</a><a href="play.html">대국</a></nav>
+  </div>
+</header>
+<main>
+<section class="band kb">
+  <div class="kwrap">
+    <details id="kSide" open><summary id="kBook"></summary><ol id="kToc"></ol></details>
+    <div class="kmain">
+      <div class="aboard"><div class="ab8" id="kb8" aria-label="책 보드"></div><svg class="amarks" id="kmarks" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
+      <div class="kbar rbar"><button id="kFirst" aria-label="처음">«</button><button id="kPrev" aria-label="이전 수">‹</button><button id="kNext" aria-label="다음 수">›</button><button id="kLast" aria-label="끝">»</button><button id="kTrain">핵심 수 두기</button></div>
+      <div class="kbar tbar"><button id="kHint">힌트</button><button id="kStop">글로 돌아가기</button></div>
+    </div>
+    <article class="knote">
+      <h1 id="kTitle"></h1>
+      <div id="kText"></div>
+      <div class="ktr"><p id="kDone"></p><div class="kmsg" id="kMsg" aria-live="polite"></div></div>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p><b>한 수</b></p>
+    <p>기물 cburnett (CC BY-SA 3.0)</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="js/common.js?v=52"></script>
+<script src="js/board-marks.js?v=1"></script>
+<script src="js/najdorf-book.js?v=4"></script>
+<script src="js/book.js?v=3"></script>
+</body>
+</html>
