@@ -142,8 +142,8 @@ function render(){if(!g)return;const legalT=sel?(myTurn()?g.moves({square:sel,ve
     const cls=["s8",dark?"d":"l",lastM&&(lastM.from===s||lastM.to===s)?"lm":"",pq.some(m=>m.from===s||m.to===s)?"pre":"",sel===s?"sel":"",chk===s?"chk":"",p&&p.color==="w"&&(myTurn()||canPre())?"own":""].join(" ");
     const co=(c===0?`<span class="co r">${s[1]}</span>`:"")+(r===7?`<span class="co f">${s[0]}</span>`:"");
     const dot=legalT.includes(s)?(p?'<b class="cp8"></b>':'<b class="dt8"></b>'):"";
-    return `<div class="${cls}" data-sq="${s}">${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
-  $("#emarks").innerHTML=hint?arrowSvg(hint.from,hint.to):"";
+    return `<div class="${cls}" data-sq="${s}">${draw.square(s)}${co}${p?`<i class="pc ${p.color}${p.type}${drag&&drag.from===s?" ghost":""}"></i>`:""}${dot}</div>`}).join("");
+  $("#emarks").innerHTML=(hint?arrowSvg(hint.from,hint.to):"")+draw.svg();
   if(anim){const a=anim;anim=null;if(window.slideMove)slideMove(bEl,a)}
   const h=g.history();$("#eMv").innerHTML=h.map((s,i)=>i%2===0?`<b>${i/2+1}.</b> ${esc(s)}`:esc(s)).join(" ");
   stat()}
@@ -184,7 +184,7 @@ setInterval(()=>{const n=performance.now();if(TL&&CL.on&&myTurn()){CL.left-=n-CL
 function timeout(){pq=[];phase="slip";render();msg('시간 초과! <div class="eacts" style="margin-top:10px"><button class="pri" id="eNext">다음 (Enter)</button></div>',"bad");$("#eNext").onclick=newGame}
 function goTimed(){if(phase!=="ready")return;$("#eReady").hidden=true;phase="play";CL.left=TL*1000;CL.last=performance.now();CL.on=true;msg("메이트하세요!");render()}
 addEventListener("keydown",e=>{if(!LS||e.target.closest&&e.target.closest("input,textarea"))return;if(e.key==="Enter"||e.key===" "){if(phase==="ready"){e.preventDefault();goTimed()}else if(TL&&(phase==="done"||phase==="slip")){e.preventDefault();newGame()}}});
-async function newGame(){CL.on=false;$("#eReady").hidden=true;const x=LS,tok=++TOK;phase="busy";g=null;pq=[];hist=[];evh=[];usedHelp=0;myMoves=0;sel=null;hint=null;lastM=null;
+async function newGame(){CL.on=false;$("#eReady").hidden=true;const x=LS,tok=++TOK;phase="busy";g=null;draw.clear();pq=[];hist=[];evh=[];usedHelp=0;myMoves=0;sel=null;hint=null;lastM=null;
   $("#bUndo").disabled=$("#bHint").disabled=true;msg("자리 만드는 중…");bEl.innerHTML="";
   let fen=null;if(x.fixed){fen=x.fixed;if(x.eng){try{EV=(await E.go(fen,"depth 12")).ev}catch(e){EV=0}if(tok!==TOK)return}}
   else if(x.eng){msg("자리 만드는 중… 엔진이 고르고 있어요");try{fen=await engPos(x,tok)}catch(e){fen=null}if(tok!==TOK)return;if(!fen){msg('알맞은 자리를 못 찾았어요. <button class="lnk" id="eRetry">다시</button>',"bad");$("#eRetry").onclick=newGame;return}}
@@ -236,7 +236,7 @@ function finish(ok){pq=[];phase="done";CL.on=false;
   render();
   msg(`${x.goal==="mate"?"메이트!":x.goal==="promote"?"승진! 이겼어요.":x.eng?(g.in_checkmate()||(EV>=5&&x.goal==="win")||won()?`이겼어요! 평가 ${fmtEv(EV)}`:g.in_draw()?"무승부로 지켜 냈어요.":`${x.hold}수 버텼어요. 평가 ${fmtEv(EV)}`):"지켜 냈어요. 무승부예요."} <span class="estars">${stars(s)}</span><div class="eacts" style="margin-top:10px"><button class="pri" id="eNext">${x.fixed?"처음부터":"다른 자리"}</button><a class="lnk" href="endgame.html">목록</a></div>`,"good");
   $("#eNext").onclick=newGame}
-function undo(){if(!hist.length||phase==="busy")return;pq=[];const h=hist.pop();if(evh.length)EV=evh.pop();g=new Chess(h);lastM=null;sel=null;hint=null;myMoves=Math.max(0,myMoves-1);usedHelp++;phase="play";msg("다시 둬 보세요.");render()}
+function undo(){if(!hist.length||phase==="busy")return;pq=[];draw.clear();const h=hist.pop();if(evh.length)EV=evh.pop();g=new Chess(h);lastM=null;sel=null;hint=null;myMoves=Math.max(0,myMoves-1);usedHelp++;phase="play";msg("다시 둬 보세요.");render()}
 async function giveHint(){if(!myTurn())return;
   if(LS.eng){phase="busy";let r;try{r=await E.go(g.fen(),"movetime 900")}catch(e){phase="play";return}phase="play";if(!r.best||r.best==="(none)")return;usedHelp++;hint={from:r.best.slice(0,2),to:r.best.slice(2,4)};msg("화살표 수가 가장 좋아요.");render();return}
   phase="busy";let j;try{j=await tb(g.fen())}catch(e){phase="play";msg("테이블베이스에 연결하지 못했어요.","bad");return}phase="play";
@@ -249,9 +249,10 @@ let DROP=false;
 function doMove(from,to,pr,an){hist.push(g.fen());evh.push(EV);const m=g.move({from,to,promotion:pr||"q"});if(!m){hist.pop();render();return}lastM=m;if(an)anim=m;play(snd(m,false));after(m)}
 /* 조작 */
 function endFloat(){if(floatEl){floatEl.remove();floatEl=null}if(hov){const o=sqEl(hov);if(o)o.classList.remove("hov");hov=null}document.body.classList.remove("grabbing")}
-bEl.addEventListener("contextmenu",e=>{e.preventDefault();if(pq.length||sel){pq=[];sel=null;render()}});
-bEl.addEventListener("pointerdown",e=>{const s=sqAt(e.clientX,e.clientY);if(!s||e.button!==0)return;e.preventDefault();try{bEl.setPointerCapture(e.pointerId)}catch(_){}
-  if(!g)return;if(!myTurn()&&!canPre()){return}const pre=!myTurn(),p=pre?at(s):g.get(s);
+const draw=userMarks({board:bEl,sqAt,render,xy:s=>orient==="w"?[fi(s)+.5,8.5-s[1]]:[7.5-fi(s),s[1]-.5]});
+bEl.addEventListener("pointerdown",e=>{if(g&&!drag&&draw.down(e)){if(pq.length||sel){pq=[];sel=null;render()}return}
+  const s=sqAt(e.clientX,e.clientY);if(!s||e.button!==0)return;e.preventDefault();try{bEl.setPointerCapture(e.pointerId)}catch(_){}
+  if(!g)return;if(draw.clear())render();if(!myTurn()&&!canPre()){return}const pre=!myTurn(),p=pre?at(s):g.get(s);
   if(pre&&sel&&sel!==s&&!(p&&p.color==="w")&&pmTargets(sel).includes(s)){addPre(sel,s);return}
   if(pre&&pq.length&&!(p&&p.color==="w")){pq=[];sel=null;render();return}
   if(!pre&&sel&&sel!==s&&!(p&&p.color==="w")&&g.moves({square:sel,verbose:true}).some(m=>m.to===s)){tryMove(sel,s);return}

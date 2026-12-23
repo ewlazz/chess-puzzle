@@ -55,3 +55,33 @@ window.staleMarks=(g,xy)=>{
     +pins.map(p=>arrow(name(p.f,p.r),name(king.f,king.r),"#242942",{op:.5})).join("")
     +far.map(a=>arrow(name(a.p.f,a.p.r),a.s,"#5C54D6",{gap:.2})).join("");
 };
+/* 오른쪽 버튼 화살표·칸 표시. 엔드게임과 오프닝 책 보드가 쓴다.
+   sqAt: 화면 좌표 → 칸 이름, xy: 칸 이름 → 가운데 좌표, render: 보드 다시 그리기 */
+window.userMarks=({board,sqAt,xy,render})=>{
+  const COLS={n:["#5C54D6","#6A80B4"],s:["#505A82","#505A82"],c:["#242942","#5C54D6"],a:["#6A80B4","#6A80B4"]};
+  const arrows=new Map(),squares=new Map();let from=null,cols,pid;
+  const toggle=(map,key,color)=>{if(map.get(key)===color)map.delete(key);else map.set(key,color)};
+  board.addEventListener("contextmenu",e=>e.preventDefault());
+  addEventListener("pointerup",e=>{
+    if(!from||e.pointerId!==pid)return;
+    const a=from,b=sqAt(e.clientX,e.clientY);from=null;
+    if(!b)return;
+    if(a===b)toggle(squares,a,cols[1]);else toggle(arrows,a+b,cols[0]);
+    render();
+  });
+  board.addEventListener("pointercancel",e=>{if(e.pointerId===pid)from=null});
+  return {
+    /* 표시를 그리기 시작하는 누름이면 true. 맥에서는 Ctrl+클릭도 오른쪽 버튼이다 */
+    down(e){
+      const mac=e.button===0&&e.ctrlKey&&/Mac/i.test(navigator.platform),s=sqAt(e.clientX,e.clientY);
+      if(!s||e.button!==2&&!mac)return false;
+      e.preventDefault();try{board.setPointerCapture(e.pointerId)}catch(_){}
+      from=s;pid=e.pointerId;cols=COLS[e.shiftKey?"s":!mac&&(e.ctrlKey||e.metaKey)?"c":e.altKey?"a":"n"];
+      return true;
+    },
+    /* 지운 것이 있으면 true */
+    clear(){const had=arrows.size+squares.size>0;arrows.clear();squares.clear();return had},
+    square:s=>squares.has(s)?`<span class="mk" style="background:${squares.get(s)}"></span>`:"",
+    svg:()=>Array.from(arrows,([k,color])=>boardArrow(xy(k.slice(0,2)),xy(k.slice(2)),color)).join("")
+  };
+};
