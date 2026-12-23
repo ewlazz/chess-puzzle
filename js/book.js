@@ -31,7 +31,7 @@ function variation(src){
   return `<span class="var">${list.map((san,i)=>{const x=add(n,san);if(i)n.next=x;n=x;return token(x,!i)}).join(" ")}</span>`;
 }
 const prose=t=>esc(t).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\[\[(.+?)\]\]/g,(_,v)=>variation(v)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
-  .replace("[1]",'<button class="fn" id="tip" aria-expanded="false" aria-controls="tipText">[1]</button>');
+  .replace(/\[(\d)\]/g,'<button class="fn" data-tip="$1" aria-expanded="false" aria-controls="tip$1">[$1]</button>');
 function article(){
   let broke=true;
   const h=L.body.map(x=>{
@@ -191,9 +191,9 @@ function openLesson(l){
   document.title=`${L.t} - ${B.ko} - 한 수`;
   $("#kTitle").textContent=L.t;
   $("#kText").innerHTML=article();$("#kText").scrollTop=0;
-  if(L.tip){
-    const b=$("#tip"),t=document.createElement("p");
-    t.id="tipText";t.className="tipbox";t.hidden=true;t.textContent=L.tip;b.closest("p").after(t);
+  for(const b of [...document.querySelectorAll("#kText .fn")].reverse()){
+    const t=document.createElement("p");
+    t.id="tip"+b.dataset.tip;t.className="tipbox";t.hidden=true;t.textContent=[].concat(L.tip)[b.dataset.tip-1];b.closest("p").after(t);
     b.onclick=()=>{t.hidden=!t.hidden;b.setAttribute("aria-expanded",String(!t.hidden));if(!t.hidden)t.scrollIntoView({block:"nearest"})};
   }
   if(!wide.matches)$("#kSide").open=false;
