@@ -206,7 +206,7 @@ footer p{margin:0}
   <div class="wrap">
     <div class="head">
       <h1>퍼즐</h1>
-      <div class="modes" id="modes" role="tablist"><button data-m="rated">퍼즐</button><button data-m="daily">오늘</button><button data-m="rush">러시</button></div>
+      <div class="modes" id="modes" role="tablist"><button data-m="rated">퍼즐</button><button data-m="daily">오늘</button><button data-m="rush">러시</button><button data-m="basic">기본</button></div>
       <div class="pfil" id="pfil"><div class="chips" id="fMix"><button class="chip" data-x="mix">실전 섞기</button><button class="chip" data-x="only">실전만</button><button class="chip" data-x="off">실전 빼기</button></div><div class="chips" id="fKind"><button class="chip" data-k="rated">전체</button><button class="chip" data-k="weak">약점</button><button class="chip" data-k="theme">테마</button></div></div>
       <select class="tsel" id="themeSel" aria-label="테마" hidden></select><div class="wbar" id="weakBar" hidden></div>
     </div>
@@ -282,6 +282,7 @@ const PUZ=[
  {fen:"8/3q1P1k/8/8/8/8/8/7K w - - 0 1",sol:["f8=N+","Kg7","Nxd7"],title:"언더프로모션",theme:"언더프로모션",kind:"win",goal:"퀸 잡기",lv:"어려움"},
  {fen:"5r1k/6pp/7N/3Q4/8/8/6PP/6K1 w - - 0 1",sol:["Qg8+","Rxg8","Nf7#"],title:"스머더드 메이트",theme:"메이트",kind:"mate",goal:"2수 메이트",lv:"어려움"}
 ];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const F="abcdefgh",$=s=>document.querySelector(s),boardEl=$("#board"),marksEl=$("#marks"),N=PUZ.length;
 const RM=false;
 let g,cur=0,ply=0,orient="w",sel=null,last=null,hintSq=null,badSq=null,bdg=null,endBdg=null,phase="idle",shown=false,timer=0,filter="all";
@@ -428,10 +429,12 @@ async function loadDaily(){
     if(mode!=="daily")return;start(p,{num:"오늘의 퍼즐",status:dly.last===today()?"오늘 퍼즐을 풀었어요":""})}
   catch(e){setStatus("wrong","퍼즐을 불러오지 못했어요.")}
 }
+const yesterday=()=>{const y=new Date();y.setDate(y.getDate()-1);return y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate()};
+/* 하루라도 거르면 연속은 0 */
+const dailyStreak=()=>dly.last===today()||dly.last===yesterday()?dly.streak:0;
 function dailySolved(){
   const t=today();if(dly.last===t)return;
-  const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
-  dly.streak=dly.last===ys?dly.streak+1:1;dly.last=t;dly.days++;try{localStorage.setItem("hansu-daily",JSON.stringify(dly))}catch(e){}
+  dly.streak=dailyStreak()+1;dly.last=t;dly.days++;try{localStorage.setItem("hansu-daily",JSON.stringify(dly))}catch(e){}
 }
 /* 내 실수 퍼즐 (분석에서 저장) */
 function myList(){try{return JSON.parse(localStorage.getItem("hansu-mypuz")||"[]")}catch(e){return []}}
@@ -606,7 +609,7 @@ function stats(){
   const set=(a,b,c,la,lb,lc)=>{$("#sSolved").textContent=a;$("#sStreak").textContent=b;$("#sBest").textContent=c;$("#l1").textContent=la;$("#l2").textContent=lb;$("#l3").textContent=lc};
   if((mode==="rated"||mode==="theme"||mode==="weak")){const dd=rs.day===today()?rs.rating-rs.day0:0;set(rs.rating,sgn(dd),rs.peak||rs.rating,"레이팅","오늘","최고")}
   else if(mode==="rush")set(R.score,R.strikes,rushBest[R.len]||0,"점수","실수","최고");
-  else if(mode==="daily")set(dly.streak,dly.days,CP&&CP.rating||"–","연속 일수","푼 날","퍼즐 레이팅");
+  else if(mode==="daily")set(dailyStreak(),dly.days,CP&&CP.rating||"–","연속 일수","푼 날","퍼즐 레이팅");
   else if(mode==="mine"){const L=myList();set(L.length,L.filter(x=>x.solved).length,L.length-L.filter(x=>x.solved).length,"전체","푼 퍼즐","남음")}
   else set(store.solved.length+" / "+N,store.streak,store.best,"푼 퍼즐","연속","최고");
 }
@@ -631,7 +634,7 @@ function start(p,info){stepOff();
   render();
 }
 function load(i,fromHash){
-  cur=(i+N)%N;if(mode!=="basic")setMode("basic",true);
+  cur=(i+N)%N;if(mode!=="basic"||!g)setMode("basic",true);
   start(PUZ[cur],{num:`${cur+1} / ${N}`,status:store.solved.includes(cur)?"푼 퍼즐":""});
   if(!fromHash&&location.hash!=="#p"+(cur+1)){try{history.replaceState(null,"","#p"+(cur+1))}catch(e){}}
   renderList();
@@ -831,9 +834,9 @@ function bindChart(){const sv=$("#pchsvg");if(!sv)return;const H=rs.hist.filter(
     tip.hidden=false;tip.innerHTML=`<b>${h.my}</b><span>${h.w?"성공":"실패"} ${sgn(h.d)} · 문제 ${h.r}</span>`;const L=x(i)/W*r.width;tip.style.left=Math.max(0,Math.min(r.width-tip.offsetWidth,L-tip.offsetWidth/2))+"px";tip.style.top="-8px"};
   sv.onpointermove=show;sv.onpointerdown=show;sv.onpointerleave=e=>{if(e.pointerType==="mouse"){tip.hidden=true;sv.querySelector("#pchh").setAttribute("visibility","hidden")}}}
 function renderList(){
-  if((mode==="rated"||mode==="theme"||mode==="weak")||mode==="daily"){$("#plist").innerHTML=(mode!=="daily"?rchart():"")+(rs.hist.length?`<table class="htab">${rs.hist.slice(0,40).map(h=>`<tr><td>${h.url?`<a href="${h.url}" target="_blank" rel="noopener">${h.t}</a>`:h.t}</td><td>${h.r}</td><td>${h.w?"성공":"실패"}</td><td class="${h.d>=0?"up":"dn"}">${sgn(h.d)}</td></tr>`).join("")}</table>`:"<p>아직 기록이 없어요.</p>");bindChart();return}
+  if((mode==="rated"||mode==="theme"||mode==="weak")||mode==="daily"){$("#plist").innerHTML=(mode!=="daily"?rchart():"")+(rs.hist.length?`<table class="htab">${rs.hist.slice(0,40).map(h=>`<tr><td>${h.url?`<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.t)}</a>`:esc(h.t)}</td><td>${h.r}</td><td>${h.w?"성공":"실패"}</td><td class="${h.d>=0?"up":"dn"}">${sgn(h.d)}</td></tr>`).join("")}</table>`:"<p>아직 기록이 없어요.</p>");bindChart();return}
   if(mode==="rush"){$("#plist").innerHTML="<p>"+[["180","3분"],["300","5분"],["0","생존"]].map(([k,l])=>`${l} 최고 ${rushBest[k]||0}점`).join(" · ")+"</p>";return}
-  if(mode==="mine"){const L=myList();$("#plist").innerHTML=L.map((p,i)=>`<a class="pz${i===mi?" cur":""}" href="#mine" data-mi="${i}"><div class="mini" aria-hidden="true">${mini(p)}</div><b>${p.title}<button class="del" data-del="${i}" aria-label="삭제">삭제</button></b><div class="meta"><span>${p.solved?p.goal:(p.vs?"vs "+p.vs:"")}</span>${p.solved?icon("correct","ok"):""}</div></a>`).join("")||"<p>아직 없어요.</p>";return}
+  if(mode==="mine"){const L=myList();$("#plist").innerHTML=L.map((p,i)=>`<a class="pz${i===mi?" cur":""}" href="#mine" data-mi="${i}"><div class="mini" aria-hidden="true">${mini(p)}</div><b>${esc(p.title)}<button class="del" data-del="${i}" aria-label="삭제">삭제</button></b><div class="meta"><span>${esc(p.solved?p.goal:p.vs?"vs "+p.vs:"")}</span>${p.solved?icon("correct","ok"):""}</div></a>`).join("")||"<p>아직 없어요.</p>";return}
   $("#plist").innerHTML=PUZ.map((p,i)=>{
     const solved=store.solved.includes(i);
     if(filter==="mate"&&p.kind!=="mate"||filter==="win"&&p.kind!=="win"||filter==="todo"&&solved)return "";
@@ -846,7 +849,8 @@ $("#plist").addEventListener("click",e=>{
   const a=e.target.closest("[data-mi]");if(a){e.preventDefault();MH.push(mi);loadMine(+a.dataset.mi);document.getElementById("play").scrollIntoView()}
 });
 const fromHash=()=>{
-  const h=location.hash.slice(1);
+  const h=location.hash.slice(1),n=/^p(\d+)$/.exec(h);
+  if(n&&n[1]>=1&&n[1]<=N){load(n[1]-1,true);return true}
   if(["daily","rated","theme","weak","rush","mine"].includes(h)){if(mode!==h||!g)setMode(h);return true}
   return false};
 window.addEventListener("hashchange",fromHash);

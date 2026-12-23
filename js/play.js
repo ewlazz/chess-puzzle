@@ -12,12 +12,12 @@ let soundOn=true;try{soundOn=localStorage.getItem("hansu-sound")!=="off"}catch(e
 const audio={};
 function play(k){if(!soundOn)return;try{const a=audio[k]||(audio[k]=new Audio("sounds/"+SND[k]+".mp3"));a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
 const moveSnd=(m,opp)=>g.in_check()?"check":m.flags.includes("p")?"promote":/[kq]/.test(m.flags)?"castle":m.captured?"capture":opp?"opp":"move";
-/* 엔진 */
-const E={w:null,ready:null,cb:null,
+/* 엔진. 무르기나 새 게임으로 필요 없어진 탐색은 멈추고, 그 답(bestmove)은 버림 */
+const E={w:null,ready:null,cb:null,old:0,
   init(){if(this.ready)return this.ready;this.ready=new Promise((res,rej)=>{try{this.w=new Worker(ENG)}catch(e){rej(e);return}this.w.onerror=rej;let ok=false;
-    this.w.onmessage=e=>{const l=String(e.data);if(l==="uciok"){this.w.postMessage("setoption name Hash value 16");this.w.postMessage("isready")}else if(l==="readyok"){if(!ok){ok=true;res()}}else if(l.startsWith("bestmove")&&this.cb){const c=this.cb;this.cb=null;c(l.split(" ")[1])}};
+    this.w.onmessage=e=>{const l=String(e.data);if(l==="uciok"){this.w.postMessage("setoption name Hash value 16");this.w.postMessage("isready")}else if(l==="readyok"){if(!ok){ok=true;res()}}else if(l.startsWith("bestmove")&&this.old)this.old--;else if(l.startsWith("bestmove")&&this.cb){const c=this.cb;this.cb=null;c(l.split(" ")[1])}};
     this.w.postMessage("uci")});return this.ready},
-  move(fen,L){return this.init().then(()=>new Promise(res=>{this.cb=res;this.w.postMessage("setoption name Skill Level value "+L.s);this.w.postMessage("ucinewgame");this.w.postMessage("position fen "+fen);this.w.postMessage(`go depth ${L.d} movetime ${L.t}`)}))}
+  move(fen,L){return this.init().then(()=>new Promise(res=>{if(this.cb){this.old++;this.w.postMessage("stop")}this.cb=res;this.w.postMessage("setoption name Skill Level value "+L.s);this.w.postMessage("ucinewgame");this.w.postMessage("position fen "+fen);this.w.postMessage(`go depth ${L.d} movetime ${L.t}`)}))}
 };
 /* 설정 */
 $("#sLv").innerHTML=LV.map((x,i)=>`<button data-v="${i}" aria-pressed="${i===pref.lvl}">${i+1}</button>`).join("");
