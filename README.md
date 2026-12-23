@@ -42,8 +42,8 @@
 | `js/board-marks.js` | 보드 화살표, 우클릭 표시, 스테일메이트 표시, 레슨 그림. 한 장씩 넘기는 레슨의 내용은 `js/eg-learn.js`의 `STALEMATE`, `EN_PASSANT`, `CASTLING`, `PROMOTION`, `FORK`, `PIN`, `SKEWER`, `DISCOVERED`, `DISCOVERED_CHECK`, `DOUBLE_CHECK`, `WINDMILL`, `DEFENDER`, `DEFLECTION`, `ATTRACTION`, `OVERLOAD`, `INTERFERENCE`, `CLEARANCE`, `XRAY`, `ZWISCHENZUG`, `TRAPPING`, `BACK_RANK`, `SMOTHERED`, `ANASTASIA`, `ARABIAN`, `BODEN`, `DAMIANO`, `GREEK_GIFT`, `ZUGZWANG`, `UNDERPROMOTION`, `PERPETUAL`, `QUEEN_MATE`, `TWO_ROOKS`, `ROOK_MATE`, `TWO_BISHOPS`, `OPERA`, `LEGAL`, `EPAULETTE`, `HOOK`, `GRECO`, `PILLSBURY`, `DOVETAIL`, `SWALLOWTAIL`, `MATE_SAFETY`, `LUFT`, `SCHOLAR`, `FORTRESS`, `SQUARE`, `OPPOSITION`, `OPPOSITION_2`, `KEY_SQUARES`, `KEY_SQUARES_2`, `BREAKTHROUGH`, `BREAKTHROUGH_2`, `TRIANGULATION`, `SHOULDER`, `OUTSIDE_PASSER`, `PROTECTED_PASSER`, `SPARE_TEMPO`, `PAWN_QUIZ`, `LUCENA`, `LUCENA_2`, `LUCENA_3`, `LUCENA_4`, `ROOK_CORNER`, `PHILIDOR`, `PHILIDOR_2`, `PHILIDOR_3`, `LONGSIDE`, `CHECKS_BEHIND`, `FRONTAL`, `VANCURA`. 룩 엔드게임 심화 레슨은 `js/rook-lessons.js` |
 | `js/other-endgames.js` | 다른 엔드게임 레슨(퀸 대 폰, 색이 다른 비숍, 맨 끝 줄 폰과 비숍, 좋은 비숍과 나쁜 비숍, 나이트 엔드게임, 비숍 대 나이트, 룩 대 비숍, 룩 대 나이트, 퀸 엔드게임, 퀸 대 룩, 룩과 비숍 대 룩)과 비숍과 나이트로 메이트(`BISHOP_KNIGHT_MATES`)의 내용 |
 | `book.html`, `js/book.js` | 오프닝 페이지. 목차, 보드, 해설, 핵심 수 두기 |
-| `tree.html`, `js/tree.js` | 오프닝 변화 나무. 누른 가지만 다음 갈림길이 열린다 |
-| `js/opening-trees.js` | 변화 나무의 내용(이탈리안). 수순, 이름, 한 줄 특징, 이어지는 레슨 |
+| `tree.html`, `js/tree.js` | 오프닝 변화 나무. 고른 자리 아래에 다음 변화가 이어진다 |
+| `js/opening-trees.js` | 변화 나무의 내용(이탈리안). 수순, 이름, 이어지는 레슨 |
 | `js/review.js` | 레슨 복습(틀린 문제 다시 내기)과 이어서 하기 |
 | `js/opening-index.js` | 학습 홈의 오프닝 목록. 오프닝마다 계획, 함정, 심화 레슨을 잇는다 |
 | `js/opening-books.js`, `js/najdorf-book.js`, `js/giuoco-book.js`, `js/grunfeld-book.js` | 오프닝별 레슨과 나이도프, 지우코 피아노, 그룬펠드 심화 레슨의 내용 |

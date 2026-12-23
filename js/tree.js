@@ -1,11 +1,10 @@
 "use strict";
-/* 오프닝 변화 나무: 왼쪽 큰 판, 오른쪽 가지. 누른 가지만 다음 갈림길이 열린다. 내용은 js/opening-trees.js에 있다 */
+/* 오프닝 변화 나무: 고른 자리가 위에 크게 있고 다음 변화가 아래로 이어진다. 내용은 js/opening-trees.js에 있다 */
 (()=>{
 const Q=new URL(location.href).searchParams.get("b"),BID=TREES[Q]?Q:Object.keys(TREES)[0];
 const OPEN=OPENINGS.flatMap(g=>g.list.map(o=>({...o,side:g.side}))).find(o=>o.id===BID),SIDE=OPEN.side;
 const F="abcdefgh",AT="hansu-tree-"+BID;
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return {}}};
-const wide=matchMedia("(min-width:861px)");
 
 /* 가지마다 시작부터의 모든 자리를 갖는다. line[i]는 i번째 수를 둔 뒤 */
 const NODES=[];
@@ -62,109 +61,62 @@ function board(slide,back){
   bEl.innerHTML=squares(S.cur.line[S.at],true);
   $("#tmarks").innerHTML=draw.svg();
   if(slide)slideMove(bEl,slide,back);
-  $("#tPrev").disabled=!S.at;
-  $("#tNext").disabled=S.at===S.cur.line.length-1;
-  const sans=S.cur.line.slice(1).map(x=>x.m.san);
-  $("#tLine").innerHTML=sans.map((san,i)=>{const t=esc((i%2?"":`${i/2+1}.`)+san);return i+1===S.at?`<b>${t}</b>`:t}).join(" ");
+  document.querySelectorAll("#tLine button").forEach(b=>b.classList.toggle("on",Number(b.dataset.at)===S.at));
 }
-function step(d){
-  const to=S.at+d;if(to<0||to>=S.cur.line.length)return;
-  const m=S.cur.line[d>0?to:S.at].m;
-  S.at=to;draw.clear();board(m,d<0);play(snd(m));
+function show(at){
+  const d=at-S.at,m=S.cur.line[d>0?at:S.at].m;
+  S.at=at;draw.clear();
+  /* 한 수 차이면 기물이 미끄러진다 */
+  if(Math.abs(d)===1)board(m,d<0);else board();
+  if(d)play(snd(S.cur.line[at].m||m));
 }
 /* 고른 가지까지 한 수씩 둔다 */
 function run(){
-  clearTimeout(S.timer);
-  if(S.at<S.cur.line.length-1){step(1);S.timer=setTimeout(run,420)}
+  if(S.at<S.cur.line.length-1){show(S.at+1);S.timer=setTimeout(run,420)}
 }
 
-/* 가지 */
-const tree=$("#tree"),box=$("#tBox"),W=272,GAP=46;
-const small=new Map(),mini=n=>{if(!small.has(n))small.set(n,squares(n.line.at(-1)));return small.get(n)};
+/* 화면 */
 const check=on=>on?'<i class="ok" role="img" aria-label="끝냄"></i>':"";
-function card(n){
-  const L=n.lessons,open=S.cur.path.includes(n),sans=n.d.m.split(" ");
-  return `<li><div class="tc${open?" on":""}${n===S.cur?" pick":""}" data-c="${n.id}"><button data-n="${n.id}"${n.kids.length?` aria-expanded="${open}"`:""}${n===S.cur?' aria-current="true"':""}><span class="ab8" aria-hidden="true">${mini(n)}</span>`
-    +`<span class="tt"><b>${esc(numbered(sans,n.from))}</b>${n.d.ko?`<strong>${esc(n.d.ko)}</strong>`:""}<span>${esc(n.d.s)}</span>${L.length?`<em>레슨 ${L.length}${check(L.every(l=>l.done))}</em>`:""}</span></button>`
-    +(n===S.cur&&L.length?`<div class="tls">${L.map(l=>`<a href="${l.href}"><span>${esc(l.t)}</span>${check(l.done)}</a>`).join("")}</div>`:"")
-    +`</div>${open&&n.kids.length?column(n.kids):""}</li>`;
-}
-const column=list=>`<ul class="col">${list.map(card).join("")}</ul>`;
-const cardEl=n=>tree.querySelector(`[data-c="${n.id}"]`);
-/* 넓은 화면: 다음 칸을 누른 가지 옆에 놓고 선으로 잇는다 */
+const label=n=>numbered(n.d.m.split(" "),n.from),href=n=>"#"+n.key,box=$("#tNext");
+const card=n=>`<li><a href="${href(n)}"><div class="ab8" aria-hidden="true">${squares(n.line.at(-1))}</div><b>${esc(label(n))}${check(n.lessons.length&&n.lessons.every(l=>l.done))}</b>${n.d.ko?`<span>${esc(n.d.ko)}</span>`:""}</a></li>`;
+/* 레슨이 하나면 바로 열고, 여럿이면 목록을 편다 */
+const more=L=>!L.length?"":L.length===1?`<a class="tdet" href="${L[0].href}">자세히 보기${check(L[0].done)}</a>`
+  :`<button class="tdet" aria-expanded="false" aria-controls="tList">자세히 보기</button><div class="tls" id="tList" hidden>${L.map(l=>`<a href="${l.href}"><span>${esc(l.t)}</span>${check(l.done)}</a>`).join("")}</div>`;
+/* 한 줄에 놓을 판의 수와 크기를 정하고 위 판에서 선을 긋는다 */
 function place(){
-  const svg=$("#tLinks");svg.innerHTML="";
-  const cols=[...tree.querySelectorAll("ul.col")];
-  if(!wide.matches){tree.style.height=tree.style.width="";cols.forEach(c=>c.style.left=c.style.top="");return}
-  const tops=[0],mid=el=>el.offsetTop+el.querySelector("button").offsetHeight/2;
-  let height=0,lines="";
-  cols.forEach((c,i)=>{
-    const up=S.cur.path[i-1];let y=0;
-    if(up)y=tops[i-1]+mid(cardEl(up));
-    const list=i?up.kids:[ROOT],h=c.offsetHeight;
-    tops[i]=i?Math.max(0,Math.round(y-h/2)):0;
-    /* ul이 겹쳐 있어서 바로 위 칸을 기준으로 자리를 잡는다 */
-    c.style.left=i?W+GAP+"px":"0";c.style.top=tops[i]-(tops[i-1]||0)+"px";
-    height=Math.max(height,tops[i]+h);
-    if(i){
-      const x1=(i-1)*(W+GAP)+W,x2=x1+GAP,xm=x1+GAP/2;
-      const link=(n,on)=>{const t=tops[i]+mid(cardEl(n));return `<path${on?' class="on"':""} d="M${x1} ${y}C${xm} ${y} ${xm} ${t} ${x2} ${t}"/>`};
-      const next=S.cur.path[i];
-      lines+=list.filter(n=>n!==next).map(n=>link(n)).join("")+(next?link(next,true):"");
-    }
-  });
-  const width=cols.length*(W+GAP)-GAP;
-  tree.style.height=height+"px";tree.style.width=width+"px";
-  svg.setAttribute("width",width);svg.setAttribute("height",height);svg.innerHTML=lines;
+  const N=S.cur.kids.length,svg=$("#tLinks");
+  svg.style.display=N?"":"none";if(!N)return;
+  const W=box.clientWidth,phone=W<660,gap=phone?12:24,fit=phone?2:W<960?3:4,per=N>fit?N<7?Math.min(3,fit):fit:Math.max(N,phone?2:1);
+  const w=Math.min(300,(W-gap*(per-1))/per),x0=(W-(w*per+gap*(per-1)))/2,H=svg.clientHeight,up=bEl.getBoundingClientRect(),x=up.left+up.width/2-box.getBoundingClientRect().left;
+  const y=Math.min(0,up.bottom-svg.getBoundingClientRect().top);
+  box.style.gridTemplateColumns=`repeat(${per},${w}px)`;
+  svg.innerHTML=S.cur.kids.slice(0,per).map((_,i)=>`<path d="M${x} ${y}V${H/2}H${x0+w/2+i*(w+gap)}V${H-4}"/>`).join("");
 }
-const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
 function pick(n,first){
-  const old=S.cur,left=box.scrollLeft;
+  const old=S.cur;
+  clearTimeout(S.timer);
   /* 두 가지가 갈라진 자리까지 되돌린 뒤 거기서부터 둔다 */
   let same=0;if(old)while(same+1<old.line.length&&same+1<n.line.length&&old.line[same+1].fen===n.line[same+1].fen)same++;
   S.cur=n;draw.clear();
-  tree.innerHTML=column([ROOT])+'<svg id="tLinks" aria-hidden="true"></svg>';
-  place();box.scrollLeft=left;
-  history.replaceState(null,"",n===ROOT?location.pathname+location.search:"#"+n.key);
+  $("#tPath").innerHTML=n.path.map(p=>`<a href="${href(p)}"${p===n?' aria-current="page"':""}>${esc(p===ROOT?p.d.ko:label(p))}</a>`).join("");
+  $("#tTitle").textContent=n.d.ko||label(n);
+  $("#tLine").innerHTML=n.line.slice(1).map((x,i)=>`<button data-at="${i+1}">${esc((i%2?"":`${i/2+1}.`)+x.m.san)}</button>`).join(" ");
+  $("#tMore").innerHTML=more(n.lessons);
+  $(".tnow").classList.toggle("leaf",!n.kids.length);
+  box.innerHTML=n.kids.map(card).join("");
   try{sessionStorage.setItem(AT,n.key)}catch(e){}
-  if(first){S.at=n.line.length-1;board()}
-  else{
-    clearTimeout(S.timer);
-    const at=Math.min(S.at,same);S.at=n.line.length-1>same?at:n.line.length-1;
-    board();S.timer=setTimeout(run,120);
-  }
-  if(wide.matches){
-    /* 새로 열린 칸이 보이게 옆으로 넘긴다 */
-    const cols=n.path.length+(n.kids.length?1:0),end=cols*(W+GAP)-GAP;
-    if(end>left+box.clientWidth||(n.path.length-1)*(W+GAP)<left)box.scrollTo({left:Math.max(0,end-box.clientWidth),behavior:first?"auto":smooth()});
-  }else if(!first||n!==ROOT){
-    /* 접힌 가지 때문에 밀린 카드를 판 바로 아래로 데려온다 */
-    const top=cardEl(n).getBoundingClientRect().top-$(".tmain").offsetHeight-10;
-    scrollBy({top,behavior:first?"auto":smooth()});
-  }
+  if(first||n.line.length-1<=same){S.at=n.line.length-1;board()}
+  else{S.at=Math.min(S.at,same);board();S.timer=setTimeout(run,150)}
+  place();
+  if(!first){scrollTo({top:0});$("#tTitle").focus({preventScroll:true})}
 }
-tree.addEventListener("click",e=>{
-  const b=e.target.closest("button[data-n]");if(!b)return;
-  const n=NODES[b.dataset.n];
-  if(n!==S.cur){pick(n);cardEl(n).querySelector("button").focus({preventScroll:true})}
-});
-const stop=d=>()=>{clearTimeout(S.timer);step(d)};
-$("#tPrev").onclick=stop(-1);
-$("#tNext").onclick=stop(1);
-addEventListener("keydown",e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
-  const b={ArrowLeft:"#tPrev",ArrowRight:"#tNext"}[e.key];
-  if(b){e.preventDefault();$(b).click()}
-});
-const byKey=k=>NODES.find(n=>n.key===k);
-addEventListener("hashchange",()=>pick(byKey(decodeURIComponent(location.hash.slice(1)))||ROOT));
-wide.addEventListener("change",place);
-document.fonts?.ready.then(place);
+$("#tLine").onclick=e=>{const b=e.target.closest("button");if(b){clearTimeout(S.timer);show(Number(b.dataset.at))}};
+$("#tMore").onclick=e=>{const b=e.target.closest("button");if(b){const l=$("#tList");l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden));place()}};
+const byHash=()=>NODES.find(n=>n.key===decodeURIComponent(location.hash.slice(1)))||ROOT;
+addEventListener("hashchange",()=>{const n=byHash();if(n!==S.cur)pick(n)});
+new ResizeObserver(place).observe(box);
 
 document.title=`${OPEN.ko} 변화 - 한 수`;
-$("#tTitle").textContent=OPEN.ko;
 $("#tBook").href="book.html?b="+BID;
-/* 레슨에서 돌아오면 보던 가지를 다시 연다 */
-let last="";try{last=sessionStorage.getItem(AT)||""}catch(e){}
-pick(byKey(decodeURIComponent(location.hash.slice(1))||last)||ROOT,true);
+pick(byHash(),true);
 })();
