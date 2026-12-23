@@ -129,8 +129,6 @@ const ENGLUND={
     {fen:"r1b1k1nr/pppp1ppp/2n5/4P3/1b6/2N2N2/PqPBPPPP/1R1QKB1R b Kkq - 3 7",pre:"Qa3",goal:"line",line:["Nd5"],hit:[["d5","c7"],["d5","b4"]],end:"+−",text:["흑은 퀸으로만 폰 하나를 되찾았다. 그동안 백은 기물을 계속 꺼냈다."],q:"b4와 c7을 함께 공격하세요."}
   ]
 };
-{
-const at=window.STRATEGY.findIndex(g=>g.t==="오프닝 원칙");
-window.STRATEGY.splice(at+1,0,{t:"오프닝 함정",list:[PETROV,STAFFORD,NOAH,FISHING,SIBERIAN,MILNER,SMOTHER,ELEPHANT,LASKER,ENGLUND]});
-}
+/* 학습 홈에서는 js/opening-index.js에 적은 오프닝 안에 들어간다 */
+window.OPENING_LESSONS.push(PETROV,STAFFORD,NOAH,FISHING,SIBERIAN,MILNER,SMOTHER,ELEPHANT,LASKER,ENGLUND);
 }
