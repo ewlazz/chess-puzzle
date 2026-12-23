@@ -140,6 +140,24 @@ const LONDON={
     {fen:"r1q1k2r/pp2bppp/4p1b1/3pB3/3P3P/1QP2P2/PP2B1P1/R3K2R b KQkq - 0 14",goal:"line",line:["f6"],hit:[["f6","e5"]],end:"",text:["백 기물이 e5에 자리 잡으면 f6으로 쫓는다.[1]"],tip:"2009년 함두시 대 란다.",q:"e5 비숍을 쫓으세요."}
   ]
 };
+const GRUNFELD={
+  id:"plan-grunfeld",
+  ko:"그룬펠드",
+  pic:{fen:"8/6b1/8/2p5/3PP3/2P5/8/8 b - - 0 1",at:"b7",ar:[["c5","d4"],["g7","d4"]]},
+  steps:[],
+  qz:[
+    {fen:"rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",pre:["Nc3","d5","cxd5","Nxd5","e4","Nxc3","bxc3","Bg7","Nf3","c5"],ar:[["c5","d4"],["g7","d4"]],text:["**흑은 중앙을 내주고 d4를 공격한다.** c5, g7 비숍, c6 나이트가 모두 같은 칸을 본다.","d4가 무너지면 백 폰은 하나씩 약점이 된다."]},
+    {fen:"r2q1rk1/ppp1ppbp/1nn3p1/1B6/3PP3/2N1BP2/PP3P1P/R2Q1RK1 b - - 0 11",goal:"line",line:["Nxd4"],hit:[["g7","d4"],["d8","d4"]],end:"",text:["비숍으로 되잡으면 g7 비숍이 다시 잡는다. d8 퀸도 뒤에서 본다.[1]"],tip:"2018년 랴잔체프 대 아르테미예프.",q:"중앙을 무너뜨리세요."},
+    {fen:"r2q1rk1/p1p1ppbp/2p3p1/2N5/3PP3/4PP2/PPQ4P/R3K2R b KQ - 0 14",goal:"line",line:["e5"],hit:[["e5","d4"]],end:"",text:["**c5를 밀 수 없으면 e5로 친다.** 백 킹도 아직 가운데에 있다.[1]"],tip:"2019년 슝 대 살렘.",q:"d4를 폰으로 치세요."},
+    {fen:"rnbq1rk1/2pnppbp/p5p1/1p2P3/3P3P/1QN2N2/PP3PP1/R1B1KB1R b KQ - 0 10",goal:"line",line:["c5"],hit:[["c5","d4"]],end:"",text:["백이 h폰을 밀었다. **옆에서 공격하면 가운데를 친다.**[1]"],tip:"2002년 카심자노프 대 할리프만.",q:"백 공격보다 먼저 움직이세요."},
+    {fen:"rnbq1rk1/pp2ppbp/6p1/2p5/3PP3/2P2N2/P3BPPP/1RBQK2R b K - 1 9",pre:["Nc6","d5","Ne5","Nxe5","Bxe5","Qd2","e6"],ar:[["e6","d5"]],text:["백이 d5로 지나가면 나이트는 e5로 간다. 그다음 **e6으로 d5를 친다.**","d폰이 통과폰이 돼도 앞을 막으면 된다."]},
+    {fen:"r2rb1k1/ppq1ppbp/2n3p1/2pP4/4P3/2PBBP2/P2QN1PP/1R3RK1 b - - 0 15",goal:"line",line:["Ne5"],hit:[["e5","d3"],["e5","c4"]],end:"",text:["e5에서 d3 비숍을 공격하고 c4도 본다.[1]"],tip:"2020년 겔판드 대 네폼냐시.",q:"나이트를 옮기세요."},
+    {fen:"r4rk1/pQ3pbp/2n1p1pq/3p4/3P4/4PPB1/PP2N1PP/2R1K2R b K - 0 18",goal:"line",line:["Na5","Qb4","Nc4"],hit:[["c4","e3"],["c4","b2"]],end:"",text:["**퀸을 쫓으면서 c4로 간다.** 그룬펠드에서 a5 나이트가 가는 자리다.[1]"],tip:"2002년 카르포프 대 카스파로프.",q:"나이트를 좋은 칸으로 보내세요."},
+    {fen:"r1bq1rk1/ppp1ppbp/5np1/8/2QPP3/2N2N2/PP3PPP/R1B1KB1R b KQ - 0 7",pre:["a6","Be2","b5","Qb3","c5","dxc5","Be6"],ar:[["e6","b3"]],text:["퀸이 일찍 c4로 나오면 **b5와 Be6으로 두 번 쫓는다.** 쫓을 때마다 흑 기물이 하나씩 나온다."]},
+    {fen:"2rq1rk1/Q2bppbp/5np1/np1PB3/2p3P1/2N2N1P/PP2BP2/R4RK1 b - - 0 15",goal:"line",line:["b4"],hit:[["b4","c3"]],end:"",text:["c3 나이트가 밀려나면 d5와 e4가 약해진다.[1]"],tip:"2015년 왕천 대 위양이.",q:"d5를 지키는 기물을 쫓으세요."},
+    {fen:"3r2k1/1p3pbp/pRb3p1/n7/4P3/2PB1R2/P3N1PP/6K1 b - - 2 25",goal:"line",line:["f5"],hit:[["f5","e4"]],end:"",text:["퀸이 바뀌면 킹 앞 폰도 밀 수 있다. **f5는 엔드게임에서 e4를 치는 수다.**[1]"],tip:"2011년 나카무라 대 스비들러.",q:"e4를 치세요."}
+  ]
+};
 /* 학습 홈에서는 js/opening-index.js에 적은 오프닝 안에 들어간다 */
-window.OPENING_LESSONS.push(ITALIAN,RUY,SICILIAN,FRENCH,CARO,QUEENS,KID,LONDON);
+window.OPENING_LESSONS.push(ITALIAN,RUY,SICILIAN,FRENCH,CARO,QUEENS,KID,LONDON,GRUNFELD);
 }

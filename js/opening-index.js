@@ -16,7 +16,9 @@ window.OPENINGS=[
     {id:"petrov",ko:"페트로프",pic:{fen:"8/8/5n2/4p3/4P3/5N2/8/8 b - - 0 1",at:"d6",ar:[["f6","e4"]]},traps:[["trap-petrov","페트로프 함정"],["trap-stafford","스태퍼드 갬빗"]],deep:[]}
   ]},
   {t:"흑으로 1.d4를 만날 때",list:[
-    {id:"kid",ko:"킹스 인디언",pic:{fen:"8/6b1/5np1/8/2PP4/8/8/8 b - - 0 1",at:"d7",ar:[["g7","d4"]]},plan:"plan-kid",traps:[],deep:[]}
+    {id:"kid",ko:"킹스 인디언",pic:{fen:"8/6b1/5np1/8/2PP4/8/8/8 b - - 0 1",at:"d7",ar:[["g7","d4"]]},plan:"plan-kid",traps:[],deep:[]},
+    {id:"grunfeld",ko:"그룬펠드",pic:{fen:"8/6b1/5np1/3p4/2PP4/8/8/8 b - - 0 1",at:"c7",ar:[["d5","c4"]]},plan:"plan-grunfeld",traps:[],deep:["grunfeld-deep"],
+     is:/^(Neo-)?Grunfeld Defense/,at:[[/Russian/,"book.html?b=grunfeld-deep#qb3","러시안 시스템 (5.Qb3)"],[/Exchange/,"book.html?b=grunfeld-deep#order","교환 변화"],[/^Neo-/,"book.html?b=grunfeld-deep#g3","3.g3"],[/Brinckmann/,"book.html?b=grunfeld-deep#bf4","4.Bf4"]]}
   ]}
 ];
 /* 여기에 들어 있는 learn.html 레슨. 내용은 js/opening-plans.js와 js/opening-traps.js가 채운다 */

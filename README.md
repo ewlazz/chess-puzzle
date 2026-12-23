@@ -42,11 +42,11 @@
 | `js/other-endgames.js` | 다른 엔드게임 레슨(퀸 대 폰, 색이 다른 비숍, 맨 끝 줄 폰과 비숍, 좋은 비숍과 나쁜 비숍, 나이트 엔드게임, 비숍 대 나이트, 룩 대 비숍, 룩 대 나이트, 퀸 엔드게임, 퀸 대 룩, 룩과 비숍 대 룩)과 비숍과 나이트로 메이트(`BISHOP_KNIGHT_MATES`)의 내용 |
 | `book.html`, `js/book.js` | 오프닝 페이지. 목차, 보드, 해설, 핵심 수 두기 |
 | `js/opening-index.js` | 학습 홈의 오프닝 목록. 오프닝마다 계획, 함정, 심화 레슨을 잇는다 |
-| `js/opening-books.js`, `js/najdorf-book.js`, `js/giuoco-book.js` | 오프닝별 레슨과 나이도프, 지우코 피아노 심화 레슨의 내용 |
+| `js/opening-books.js`, `js/najdorf-book.js`, `js/giuoco-book.js`, `js/grunfeld-book.js` | 오프닝별 레슨과 나이도프, 지우코 피아노, 그룬펠드 심화 레슨의 내용 |
 | `js/strategy.js` | 전략 레슨(약점, 기물 활동성, 교환 판단, 통과폰, 열린 줄, 예방 수와 굳히기)의 내용. 형식은 `js/eg-learn.js`의 책 레슨과 같고, 학습 홈 칸도 여기서 정한다 |
 | `js/opening-lessons.js` | 오프닝 원칙 레슨의 내용. `js/strategy.js`의 목록 앞에 붙는다 |
 | `js/pawn-structure.js` | 폰 구조 레슨의 내용. 오프닝 원칙 다음에 붙는다 |
-| `js/opening-plans.js` | 오프닝 다음 계획 레슨의 내용(이탈리안 게임, 루이 로페즈, 시실리안, 프렌치 디펜스, 카로칸, 퀸즈 갬빗, 킹스 인디언, 런던 시스템). `js/opening-index.js`에 적은 오프닝 안에 들어간다 |
+| `js/opening-plans.js` | 오프닝 다음 계획 레슨의 내용(이탈리안 게임, 루이 로페즈, 시실리안, 프렌치 디펜스, 카로칸, 퀸즈 갬빗, 킹스 인디언, 런던 시스템, 그룬펠드). `js/opening-index.js`에 적은 오프닝 안에 들어간다 |
 | `js/opening-traps.js` | 오프닝 함정 레슨의 내용. `js/opening-index.js`에 적은 오프닝 안에 들어간다 |
 | `js/king-attack.js` | 킹 공격 레슨(중앙에 남은 킹, 폰 스톰, 룩 끌어올리기, 더블 비숍 희생)의 내용. `js/strategy.js` 다음에 불러와서 학습 홈 칸을 하나 더한다 |
 | `js/calculation.js` | 수 읽기 레슨(강제 수, 후보 수, 상대의 대답, 두기 전에 확인하기)의 내용. 학습 홈에서는 수비 다음에 놓인다 |
