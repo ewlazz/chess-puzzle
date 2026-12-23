@@ -1316,7 +1316,8 @@ const QC=new URL(location.href).searchParams.get("c"),CID=MOVED[QC]||QC,C=COURSE
 if(!C){
   document.body.classList.add("m-list");
   const progress=lp();
-  $("#courseList").innerHTML=`<nav class="course-jump" aria-label="레슨 묶음">${HOME.map(([t,list],i)=>`<a href="#g${i+1}">${t}<small>${list.length}</small></a>`).join("")}</nav>`+HOME.map(([t,list],i)=>`<h2 id="g${i+1}">${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
+  const book=`<h2 id="g0">책</h2><div class="course-grid"><a class="lcard" href="book.html?b=najdorf">${lessonPic({fen:"8/8/p2p1n2/8/3NP3/2N5/8/8 w - - 0 1",at:"a6",ar:[]})}<b>시실리안 나이도프</b></a></div>`;
+  $("#courseList").innerHTML=`<nav class="course-jump" aria-label="레슨 묶음">${HOME.map(([t,list],i)=>`<a href="#g${i+1}">${t}<small>${list.length}</small></a>`).join("")}</nav>`+book+HOME.map(([t,list],i)=>`<h2 id="g${i+1}">${t}</h2><div class="course-grid">${list.map(c=>lessonCard(c,progress)).join("")}</div>`).join("");
   return;
 }
 document.body.classList.add("m-learn");
