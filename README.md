@@ -44,7 +44,7 @@
 | `book.html`, `js/book.js` | 오프닝 페이지. 목차, 보드, 해설, 핵심 수 두기 |
 | `tree.html`, `js/tree.js` | 오프닝 변화 나무. 고른 자리 아래에 다음 변화가 이어진다 |
 | `js/position-panel.js` | 변화 나무 보드 옆의 엔진 평가, 수 통계, 대표 게임 |
-| `js/opening-trees.js` | 변화 나무의 내용(이탈리안). 수순, 이름, 이어지는 레슨 |
+| `js/opening-trees.js` | 변화 나무의 내용. 오프닝마다 하나. 수순, 이름, 이어지는 레슨 |
 | `js/review.js` | 레슨 복습(틀린 문제 다시 내기)과 이어서 하기 |
 | `js/opening-index.js` | 학습 홈의 오프닝 목록. 오프닝마다 계획, 함정, 심화 레슨을 잇는다 |
 | `js/opening-books.js`, `js/najdorf-book.js`, `js/giuoco-book.js`, `js/grunfeld-book.js` | 오프닝별 레슨과 나이도프, 지우코 피아노, 그룬펠드 심화 레슨의 내용 |
