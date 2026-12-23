@@ -70,10 +70,13 @@ const order=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)order.push(B.side==="w"?F
 const xy=s=>{const f=F.indexOf(s[0]),r=Number(s[1]);return B.side==="w"?[f+.5,8.5-r]:[7.5-f,r-.5]};
 const sqEl=s=>bEl.querySelector(`[data-sq="${s}"]`);
 const sqAt=(x,y)=>{const b=bEl.getBoundingClientRect(),c=Math.floor((x-b.left)/b.width*8),r=Math.floor((y-b.top)/b.height*8);return c<0||c>7||r<0||r>7?null:order[r*8+c]};
-let drag=null,floatEl=null;
+let drag=null,floatEl=null,shown=null;
+const draw=userMarks({board:bEl,sqAt,xy,render:()=>render()});
 const live=()=>!!S.train&&!S.busy&&!S.train.over;
 const goal=()=>S.train&&MAIN[S.train.at+1];
 function render(slide,back){
+  /* 다른 자리로 넘어가면 그려 둔 표시를 지운다 */
+  if(shown!==S.n){draw.clear();shown=S.n}
   const g=new Chess(S.n.fen),last=S.n.m,show=!S.train&&S.n.show||{};
   const dots=S.sel&&live()?g.moves({square:S.sel,verbose:true}).map(m=>m.to):[];
   const from=live()&&S.hint?goal().m.from:null,to=live()&&S.hint>1?goal().m.to:null;
@@ -82,9 +85,9 @@ function render(slide,back){
     const cls=["s8",dark?"d":"l",last&&(last.from===s||last.to===s)?"lm":"",S.sel===s?"sel":"",S.bad===s?"lbad":"",g.in_check()&&p?.type==="k"&&p.color===g.turn()?"chk":"",live()&&p?.color===B.side?"own":""].join(" ");
     const co=(i%8===0?`<span class="co r">${s[1]}</span>`:"")+(i>55?`<span class="co f">${s[0]}</span>`:"");
     const guide=(show.sq?.includes(s)?'<span class="qcage"></span>':"")+(s===from?'<span class="qhint"></span>':s===to?'<span class="qhint to"></span>':"");
-    return `<div class="${cls}" data-sq="${s}">${guide}${co}${p?`<i class="pc ${p.color}${p.type}${drag?.from===s?" ghost":""}"></i>`:""}${dots.includes(s)?p?'<b class="cp8"></b>':'<b class="dt8"></b>':""}</div>`;
+    return `<div class="${cls}" data-sq="${s}">${draw.square(s)}${guide}${co}${p?`<i class="pc ${p.color}${p.type}${drag?.from===s?" ghost":""}"></i>`:""}${dots.includes(s)?p?'<b class="cp8"></b>':'<b class="dt8"></b>':""}</div>`;
   }).join("");
-  mk.innerHTML=(show.ar||[]).map(([a,b])=>boardArrow(xy(a),xy(b),"#5C54D6")).join("");
+  mk.innerHTML=(show.ar||[]).map(([a,b])=>boardArrow(xy(a),xy(b),"#5C54D6")).join("")+draw.svg();
   if(slide)slideMove(bEl,slide,back);
   $("#kFirst").disabled=$("#kPrev").disabled=S.n===START;
   $("#kNext").disabled=$("#kLast").disabled=!S.n.next;
@@ -166,7 +169,11 @@ function attempt(from,to,slide){
 /* 조작 */
 function drop(){floatEl?.remove();floatEl=null;document.body.classList.remove("grabbing")}
 bEl.addEventListener("pointerdown",e=>{
-  if(e.button||drag||!live())return;
+  if(drag)return;
+  if(draw.down(e)){if(S.sel){S.sel=null;render()}return}
+  if(e.button)return;
+  if(draw.clear())render();
+  if(!live())return;
   const s=sqAt(e.clientX,e.clientY);if(!s)return;
   e.preventDefault();try{bEl.setPointerCapture(e.pointerId)}catch(_){}
   const p=new Chess(S.n.fen).get(s);
@@ -212,6 +219,7 @@ function contents(){
 /* 레슨은 주소의 # 뒤 이름으로 연다 (book.html?b=najdorf#why-a6) */
 function openLesson(l){
   clearTimeout(S.timer);
+  draw.clear();
   L=l;START.next=null;NODES=[START];MAIN=[START];
   Object.assign(S,{n:START,train:null,sel:null,bad:null,hint:0,busy:false});
   document.body.classList.remove("train");
