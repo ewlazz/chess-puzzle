@@ -1318,13 +1318,30 @@ const READ='<i class="rchk" role="img" aria-label="배움"></i>';
 const lessonCard=(c,done)=>`<a class="lcard${done[c.id]?" read":""}" href="learn.html?c=${c.id}">${lessonPic(c.pic)}<b>${esc(c.ko)}</b>${done[c.id]?READ:""}</a>`;
 /* 새 레슨으로 바뀐 예전 개념의 주소 */
 const MOVED={dist:"opp-2",zug:"zugzwang",behind:"behind-1",cutoff:"cutoff-1",umbrella:"rook-many-2",rvp:"rook-pawn-1",act:"key",diag:"opp-2",rookp:"key-2",reti:"square",stale:"stalemate"};
-const QC=new URL(location.href).searchParams.get("c"),CID=MOVED[QC]||QC,C=COURSES.find(c=>c.id===CID);
+const QC=new URL(location.href).searchParams.get("c"),CID=MOVED[QC]||QC;
+/* 복습 문제의 이름. 자리나 답이 바뀐 문제는 이름이 달라져서 복습에서 빠진다 */
+const quizId=(c,q)=>[c.id,q.fen||q.fens?.[0],q.line?q.line.join(" "):q.goal+(q.side||"")].join("|");
+/* 오늘 복습할 레슨 문제. 없어진 문제는 지운다 */
+function reviewQuizzes(){
+  return REVIEW.due().filter(x=>x.c).flatMap(x=>{
+    const c=COURSES.find(c=>c.id===x.c),q=c?.qz.find(q=>q.goal&&quizId(c,q)===x.id);
+    if(!q){REVIEW.drop(x.id);return []}
+    /* 답이 드러나는 화살표와 설명은 뺀다. 문제 문장이 없는 쪽만 설명을 남긴다 */
+    return [{...q,ar:null,sq:null,...(q.q&&{text:null,tip:null}),rid:x.id,of:c}];
+  });
+}
+const reviewing=CID==="review";
+const C=reviewing?(qz=>qz.length?{id:"review",ko:"복습",qz}:null)(reviewQuizzes().slice(0,20)):COURSES.find(c=>c.id===CID);
 if(!C){
   document.body.classList.add("m-list");
   const progress=lp();
   const openingCard=o=>`<a class="lcard" href="book.html?b=${o.id}">${lessonPic(o.pic)}<b>${esc(o.ko)}</b></a>`;
   const grid=cards=>`<div class="course-grid">${cards.join("")}</div>`;
-  $("#courseList").innerHTML=`<nav class="course-jump" aria-label="레슨 묶음">${HOME.map(([t,list,sides],i)=>`<a href="#g${i+1}">${t}<small>${sides?OPENING_LIST.length:list.length}</small></a>`).join("")}</nav>`
+  const last=REVIEW.last(),quizzes=reviewQuizzes().length,books=REVIEW.due().filter(x=>x.b);
+  const now=(last.href?`<a class="btn main" href="${esc(last.href)}">이어서 하기<small>${esc(last.t)}</small></a>`:"")
+    +(quizzes?`<a class="btn" href="learn.html?c=review">복습<small>${quizzes}문제</small></a>`:"")
+    +books.slice(0,3).map(x=>`<a class="btn" href="book.html?b=${esc(x.b)}#${esc(x.l)}">복습<small>${esc(x.t)}</small></a>`).join("");
+  $("#courseList").innerHTML=(now?`<div class="course-now">${now}</div>`:"")+`<nav class="course-jump" aria-label="레슨 묶음">${HOME.map(([t,list,sides],i)=>`<a href="#g${i+1}">${t}<small>${sides?OPENING_LIST.length:list.length}</small></a>`).join("")}</nav>`
     +HOME.map(([t,list,sides],i)=>`<h2 id="g${i+1}">${t}</h2>`+(sides?sides.map(g=>`<h3>${g.t}</h3>`+grid(g.list.map(openingCard))).join(""):grid(list.map(c=>lessonCard(c,progress))))).join("");
   return;
 }
@@ -1336,7 +1353,7 @@ if(home){const back=$(".etop .lnk");back.href="book.html?b="+home.id;back.textCo
 const queenCourse=C===QUEEN_MATE;
 const bookSolved=new Set();
 /* 마지막 장이 매번 새 배치인 레슨 */
-const playCourse=!C.qz.at(-1).fen;
+const playCourse=!reviewing&&!C.qz.at(-1).fen;
 const F="abcdefgh",fi=s=>F.indexOf(s[0]),TB="https://tablebase.lichess.ovh/standard?fen=";
 const bEl=$("#lb8"),mk=$("#lmarks");
 let soundOn=true;try{soundOn=localStorage.getItem("hansu-sound")!=="off"}catch(e){}
@@ -1354,6 +1371,10 @@ async function tb(fen){const k=tbKey(fen);if(tbc.has(k))return tbc.get(k);
     if(!r||!r.ok)throw new Error("tb");const j=await r.json();tbc.set(k,j);return j}
   throw new Error("tb")}
 const goodOf=j=>j.moves.filter(m=>j.category==="win"?m.category==="loss":j.category==="draw"?m.category==="draw"||m.category==="loss":true);
+
+/* 틀리거나 답을 본 문제는 복습에 넣는다. 퀸 메이트는 배치가 매번 달라서 뺀다 */
+const rid=()=>C.qz[S.qi].rid||quizId(C,C.qz[S.qi]);
+const missed=()=>{if(!queenCourse)REVIEW.miss(rid(),{c:(C.qz[S.qi].of||C).id})};
 
 const S={qi:0,g:null,orient:"w",sel:null,last:null,ar:[],hl:[],busy:false,done:false,me:"w",lp:0,pm:null,bad:null,turn:0,timer:0};
 const marks=new Map(),circles=new Map();
@@ -1554,7 +1575,7 @@ function resetBoard(){
 function later(fn,delay){clearTimeout(S.timer);S.timer=setTimeout(fn,delay)}
 function restore(m,previous,text,hint,sound=true){
   S.busy="wrong";S.pm=null;S.bad=m.to;
-  if(sound)play("incorrect");
+  if(sound){play("incorrect");missed()}
   msg(esc(text),"bad");render();
   later(()=>{
     S.g.undo();S.last=previous;S.bad=null;S.busy=false;
@@ -1598,6 +1619,7 @@ function bookPage(qi,again){
   resetBoard();counting=false;S.qi=qi;
   const q=C.qz[qi];
   document.body.classList.remove("book-end");
+  if(!reviewing){REVIEW.setPage(C.id,qi);REVIEW.setLast("learn.html?c="+C.id,`${C.ko} ${qi+1} / ${C.qz.length}`)}
   bookFen=again||q.fen||q.fens?.[Math.floor(Math.random()*q.fens.length)];
   if(!bookFen&&!queen.table){loadRealGame(qi);return}
   bookFen=bookFen||randomQueenFen();
@@ -1647,11 +1669,15 @@ function bookNext(){
 }
 /* 마지막 장이 끝나면 보드에 물결이 한 번 지나간다 */
 function bookEnd(){
-  const P=lp();P[C.id]=1;lsave(P);
+  if(!reviewing){
+    const P=lp(),all=Object.values(REVIEW.all()),q=C.qz.filter(q=>q.goal).at(-1);
+    P[C.id]=1;lsave(P);REVIEW.setPage(C.id,0);
+    if(q&&!queenCourse&&!all.some(x=>x.c===C.id))REVIEW.learned(quizId(C,q),{c:C.id});
+  }
   counting=false;
   $("#lNext").textContent=playCourse?"새 배치 →":"다시 보기";$("#lNext").disabled=false;$("#lPrev").disabled=false;
   if(playCourse)$("#lPrev").textContent="다시 보기";
-  endScreen("개념을 모두 알아봤어요.");
+  endScreen(reviewing?"복습을 모두 마쳤어요.":"개념을 모두 알아봤어요.");
 }
 /* 마지막 화면: 보드 물결, 한 줄, 추천 레슨 6개 */
 function endScreen(text){
@@ -1662,8 +1688,9 @@ function endScreen(text){
   $("#lStep").hidden=$("#courseProgress").hidden=$("#lQ").hidden=true;
   $("#lText").hidden=false;$("#lText").textContent=text;
   /* 다음 순서부터, 아직 안 배운 레슨을 먼저 추천한다 */
-  const at=COURSES.indexOf(C),rest=COURSES.slice(at+1).concat(COURSES.slice(0,at));
+  const at=COURSES.indexOf(C),rest=COURSES.slice(at+1).concat(COURSES.slice(0,Math.max(at,0)));
   const picks=rest.filter(c=>!P[c.id]).concat(rest.filter(c=>P[c.id])).slice(0,6);
+  if(!reviewing)REVIEW.setLast("learn.html?c="+picks[0].id,picks[0].ko);
   msg(`<div class="lpick">${picks.map(c=>lessonCard(c,P)).join("")}</div><div class="eacts"><a class="btn" href="learn.html">모두 보기</a></div>`);
 }
 /* 지금까지 둔 수를 책의 수순처럼 적는다 */
@@ -1674,8 +1701,8 @@ function bookMoves(result=""){
   return `<b class="bmoves">${esc(out.join(" ")+(result?"  "+result:""))}</b>`;
 }
 function bookDone(result){
-  S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);
-  const {after,tag}=C.qz[S.qi];
+  S.done=true;S.busy=false;S.pm=null;bookSolved.add(S.qi);REVIEW.hit(rid());
+  const {after,tag=C.qz[S.qi].of?.ko}=C.qz[S.qi];
   msg(bookMoves(result)+(tag?`<span class="btag">${esc(tag)}</span>`:"")+(after?`<p class="bafter">${esc(after)}</p>`:""),"good");$("#lNext").disabled=false;render();
   bookCount(after?5:2);
 }
@@ -1722,7 +1749,7 @@ function judgeBook(m,previous){
   }
   if(g.in_stalemate()){
     /* 실수로 비긴 자리는 보드에 그대로 두고 보여 준다 */
-    S.done=true;play("incorrect");
+    S.done=true;play("incorrect");missed();
     msg(`${bookMoves("½–½")}<div class="eacts"><button id="bookRetry">다시 두기</button></div>`,"bad");render();
     $("#bookRetry").onclick=()=>bookPage(S.qi,bookFen);
     return;
@@ -1733,7 +1760,7 @@ function judgeBook(m,previous){
 }
 /* 틀린 후보 수: 상대가 되받는 수를 보드에서 보여 주고 멈춘다 */
 function refute(line){
-  let i=0;
+  let i=0;missed();
   S.busy="pre";msg(bookMoves());render();
   const step=()=>{
     const m=S.g.move(line[i++]),end=i===line.length;
@@ -1915,11 +1942,15 @@ $("#bookHint").onclick=async()=>{
     if(fen!==S.g.fen()||!live())return;
   }
   hint.level=hint.fen===fen?Math.min(hint.level+1,2):1;hint.fen=fen;
+  if(hint.level===2)missed();
   render();
 };
 addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea"))return;
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();if(e.key==="ArrowRight"&&bookEnded())return;if(e.key==="ArrowRight"&&counting)bookHold();$(e.key==="ArrowRight"?"#lNext":"#lPrev").click();return}
   if(e.key==="Escape"&&S.pm){S.pm=S.sel=null;render()}});
 $("#lH1").textContent=C.ko;document.title=C.ko+" - 한 수";
-bookPage(0);
+/* 보던 쪽부터 연다. 그 앞의 문제는 푼 것으로 본다 */
+const at=reviewing?0:Math.min(REVIEW.page(C.id),C.qz.length-1);
+for(let i=0;i<at;i++)bookSolved.add(i);
+bookPage(at);
 })();

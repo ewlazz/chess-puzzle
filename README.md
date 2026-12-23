@@ -6,7 +6,7 @@
 
 - **첫 화면** (`index.html`): 체스닷컴 닉네임을 넣으면 약점 리포트로
 - **퍼즐** (`puzzle.html`, `?theme=endgame#theme`)
-  - 기본 12개, 오늘의 퍼즐, 추천(퍼즐 레이팅), 테마 28종, 러시(3분·5분·생존), 내 실수
+  - 기본 12개(`#p1`~`#p12`), 오늘의 퍼즐, 추천(퍼즐 레이팅), 테마 28종, 러시(3분·5분·생존), 내 실수
   - 추천·테마·러시·오늘은 리체스 공개 퍼즐 API 사용
 - **전적** (`stats.html?user=닉네임`)
   - 체스닷컴 프로필·레이팅, 기간(3개월·1년·전체)
@@ -41,6 +41,7 @@
 | `js/board-marks.js` | 보드 화살표, 스테일메이트 표시, 레슨 그림. 한 장씩 넘기는 레슨의 내용은 `js/eg-learn.js`의 `STALEMATE`, `EN_PASSANT`, `CASTLING`, `PROMOTION`, `FORK`, `PIN`, `SKEWER`, `DISCOVERED`, `DISCOVERED_CHECK`, `DOUBLE_CHECK`, `WINDMILL`, `DEFENDER`, `DEFLECTION`, `ATTRACTION`, `OVERLOAD`, `INTERFERENCE`, `CLEARANCE`, `XRAY`, `ZWISCHENZUG`, `TRAPPING`, `BACK_RANK`, `SMOTHERED`, `ANASTASIA`, `ARABIAN`, `BODEN`, `DAMIANO`, `GREEK_GIFT`, `ZUGZWANG`, `UNDERPROMOTION`, `PERPETUAL`, `QUEEN_MATE`, `TWO_ROOKS`, `ROOK_MATE`, `TWO_BISHOPS`, `OPERA`, `LEGAL`, `EPAULETTE`, `HOOK`, `GRECO`, `PILLSBURY`, `DOVETAIL`, `SWALLOWTAIL`, `MATE_SAFETY`, `LUFT`, `SCHOLAR`, `FORTRESS`, `SQUARE`, `OPPOSITION`, `OPPOSITION_2`, `KEY_SQUARES`, `KEY_SQUARES_2`, `BREAKTHROUGH`, `BREAKTHROUGH_2`, `TRIANGULATION`, `SHOULDER`, `OUTSIDE_PASSER`, `PROTECTED_PASSER`, `SPARE_TEMPO`, `PAWN_QUIZ`, `LUCENA`, `LUCENA_2`, `LUCENA_3`, `LUCENA_4`, `ROOK_CORNER`, `PHILIDOR`, `PHILIDOR_2`, `PHILIDOR_3`, `LONGSIDE`, `CHECKS_BEHIND`, `FRONTAL`, `VANCURA`. 룩 엔드게임 심화 레슨은 `js/rook-lessons.js` |
 | `js/other-endgames.js` | 다른 엔드게임 레슨(퀸 대 폰, 색이 다른 비숍, 맨 끝 줄 폰과 비숍, 좋은 비숍과 나쁜 비숍, 나이트 엔드게임, 비숍 대 나이트, 룩 대 비숍, 룩 대 나이트, 퀸 엔드게임, 퀸 대 룩, 룩과 비숍 대 룩)과 비숍과 나이트로 메이트(`BISHOP_KNIGHT_MATES`)의 내용 |
 | `book.html`, `js/book.js` | 오프닝 페이지. 목차, 보드, 해설, 핵심 수 두기 |
+| `js/review.js` | 레슨 복습(틀린 문제 다시 내기)과 이어서 하기 |
 | `js/opening-index.js` | 학습 홈의 오프닝 목록. 오프닝마다 계획, 함정, 심화 레슨을 잇는다 |
 | `js/opening-books.js`, `js/najdorf-book.js`, `js/giuoco-book.js` | 오프닝별 레슨과 나이도프, 지우코 피아노 심화 레슨의 내용 |
 | `js/strategy.js` | 전략 레슨(약점, 기물 활동성, 교환 판단, 통과폰, 열린 줄, 예방 수와 굳히기)의 내용. 형식은 `js/eg-learn.js`의 책 레슨과 같고, 학습 홈 칸도 여기서 정한다 |
@@ -53,7 +54,7 @@
 | `js/famous-games.js` | 명국 따라 두기 레슨(모피, 안데르센, 라부르도네, 루빈스타인, 카파블랑카, 님조비치, 피셔의 여덟 판)의 내용 |
 | `js/mixed-lessons.js` | 종합 문제 레슨의 내용 |
 | `js/openings.js`, `data/openings.json` | 오프닝 이름·정석 판별 |
-| `js/theme.js`, `manifest.json`, `sw.js` | 보드 색, 홈 화면 앱 |
+| `js/theme.js`, `manifest.json`, `sw.js` | 보드 색, 계정, 기록 내보내기·불러오기, 홈 화면 앱 |
 | `css/site.css`, `pieces.css` | 공통 스타일, 기물 그림 |
 | `engine/` | Stockfish 19 lite (단일 스레드) |
 

@@ -117,6 +117,13 @@ function trainMoves(){
   const from=L.train.from;
   $("#kDone").innerHTML=MAIN.slice(from+1,S.train.at+1).map((n,i)=>`<span class="${L.train.keys.includes(from+1+i)?"key":""}">${esc(label(n,!i))}</span>`).join(" ");
 }
+const hrefOf=l=>`book.html?b=${BID}#${l.id}`,rid=()=>`${BID}/${L.id}`;
+const missed=()=>{S.train.missed=true;REVIEW.miss(rid(),{b:BID,l:L.id,t:`${B.ko}: ${L.t}`})};
+const nextOf=()=>LESSONS[LESSONS.indexOf(L)+1];
+const nextLink=()=>{const n=nextOf();if(n)return `<a href="#${n.id}">다음: ${esc(n.t)}</a>`;
+  /* 마지막 레슨이면 심화 레슨이나 학습 홈으로 */
+  const deep=HERE?.deep.find(id=>BOOKS[id]);
+  return deep?`<a href="book.html?b=${deep}">심화 레슨: ${esc(BOOKS[deep].ko)}</a>`:'<a href="learn.html">학습 홈</a>'};
 function startTrain(){
   clearTimeout(S.timer);
   S.train={at:L.train.from,over:false};S.n=MAIN[L.train.from];S.sel=S.bad=null;S.hint=0;S.busy=true;
@@ -136,8 +143,10 @@ function step(){
   const KEYS=L.train.keys,left=KEYS.filter(k=>k>S.train.at);
   if(!left.length){
     S.train.over=true;S.busy=false;finish();contents();
-    const next=LESSONS[LESSONS.indexOf(L)+1];
-    say(`<b>핵심 수를 모두 뒀다.</b><div class="kacts"><button data-a="again">다시 두기</button>${next?`<a href="#${next.id}">다음: ${esc(next.t)}</a>`:""}</div>`,"good");
+    const next=nextOf();
+    if(next)REVIEW.setLast(hrefOf(next),`${B.ko}: ${next.t}`);
+    if(!S.train.missed){if(REVIEW.all()[rid()])REVIEW.hit(rid());else REVIEW.learned(rid(),{b:BID,l:L.id,t:`${B.ko}: ${L.t}`})}
+    say(`<b>핵심 수를 모두 뒀다.</b><div class="kacts"><button data-a="again">다시 두기</button>${nextLink()}</div>`,"good");
     render();return;
   }
   if(left[0]===S.train.at+1){S.busy=false;say(`<b>${B.side==="w"?"백":"흑"} 차례</b> ${KEYS.length-left.length+1} / ${KEYS.length}`);render();return}
@@ -150,7 +159,7 @@ function attempt(from,to,slide){
   const m=legal.find(x=>x.san===want.m.san)||legal.find(x=>!x.promotion||x.promotion==="q");
   if(m.san===want.m.san){S.busy=true;forward(slide);later(step,700);return}
   if(L.train.alt?.[S.train.at+1]?.includes(m.san)){say(`<b>${esc(m.san)}도 좋은 수다.</b> 이 레슨에서 둔 수를 찾아 보세요.`);render();return}
-  S.bad=to;S.busy=true;play("incorrect");say("<b>다른 수를 찾아 보세요.</b>","bad");render();
+  missed();S.bad=to;S.busy=true;play("incorrect");say("<b>다른 수를 찾아 보세요.</b>","bad");render();
   later(()=>{S.bad=null;S.busy=false;render()},400);
 }
 
@@ -187,7 +196,7 @@ $("#kNext").onclick=()=>go(S.n.next);
 $("#kLast").onclick=()=>go(lastOf(S.n));
 $("#kTrain").onclick=startTrain;
 $("#kStop").onclick=stopTrain;
-$("#kHint").onclick=()=>{if(live()){S.hint++;render()}};
+$("#kHint").onclick=()=>{if(live()){S.hint++;if(S.hint===2)missed();render()}};
 $("#kMsg").onclick=e=>{if(e.target.closest("[data-a=again]"))startTrain()};
 $("#kText").addEventListener("click",e=>{const b=e.target.closest(".kmv");if(b)go(NODES[b.dataset.n])});
 addEventListener("keydown",e=>{
@@ -215,13 +224,18 @@ function openLesson(l){
     b.onclick=()=>{t.hidden=!t.hidden;b.setAttribute("aria-expanded",String(!t.hidden));if(!t.hidden)t.scrollIntoView({block:"nearest"})};
   }
   $("#kTrain").hidden=!L.train;
-  if(!L.train)finish();
+  REVIEW.setLast(hrefOf(L),`${B.ko}: ${L.t}`);
+  if(!L.train){
+    finish();
+    $("#kText").insertAdjacentHTML("beforeend",`<div class="kacts">${nextLink()}</div>`);
+  }
   if(!wide.matches)$("#kSide").open=false;
   contents();render();
 }
-const byHash=()=>LESSONS.find(l=>l.id===location.hash.slice(1))||LESSONS[0];
+/* 주소에 레슨이 없으면 아직 안 끝낸 첫 레슨을 연다 */
+const byHash=()=>LESSONS.find(l=>l.id===location.hash.slice(1))||LESSONS.find(l=>!learned(l))||LESSONS[0];
 document.addEventListener("click",e=>{
-  const a=e.target.closest('#kToc a[href^="#"],.kacts a');if(!a)return;
+  const a=e.target.closest('#kToc a[href^="#"],.kacts a[href^="#"]');if(!a)return;
   e.preventDefault();
   const l=LESSONS.find(x=>"#"+x.id===a.getAttribute("href"));
   history.pushState(null,"","#"+l.id);openLesson(l);scrollTo({top:0});
@@ -232,5 +246,5 @@ $("#kBack").href=PARENT?"book.html?b="+PARENT.id:"learn.html";
 $("#kBack").textContent="← "+(PARENT?PARENT.ko:"학습 홈");
 const wide=matchMedia("(min-width:1101px)"),fold=()=>{$("#kSide").open=wide.matches};
 wide.addEventListener("change",fold);fold();
-openLesson(byHash());
+L=byHash();history.replaceState(null,"","#"+L.id);openLesson(L);
 })();
