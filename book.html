@@ -15,14 +15,16 @@ header .nav,footer .wrap{max-width:1500px}
 .kb{background:var(--band);padding-top:22px}
 .kmain{width:100%;max-width:min(720px,calc(100vh - 190px));justify-self:center;min-width:0}
 /* 목차 */
-#kSide summary{list-style:none;font-size:20px;font-weight:800;line-height:1.3;margin-bottom:14px}
+#kSide summary{list-style:none}
+#kSide>summary{font-size:20px;font-weight:800;line-height:1.3;margin-bottom:14px}
 #kSide summary::-webkit-details-marker{display:none}
 #kToc,#kToc ol{list-style:none;margin:0;padding:0}
-#kToc>li{padding:10px 0;border-top:1px solid #C4C9DC}
+#kToc>li{border-top:1px solid #C4C9DC}
 #kToc b{display:flex;gap:8px;font-size:15px;line-height:1.4;word-break:keep-all}
 #kToc b i{font:700 14px/1.5 "Inter","Pretendard",sans-serif;color:#505A82;min-width:12px}
-#kToc .soon b{color:#505A82;font-weight:500}
-#kToc ol{margin-top:6px}
+#kToc summary{cursor:pointer;padding:10px 4px;border-radius:3px}
+#kToc summary:hover{background:#D5D9E8}
+#kToc ol{padding-bottom:10px}
 #kToc a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:6px 8px 6px 20px;border-radius:3px;color:#242942;font-size:15px;line-height:1.35;text-decoration:none;word-break:keep-all}
 #kToc a:hover{background:#D5D9E8}
 #kToc a[aria-current]{background:#242942;color:#EFF0F6;font-weight:700}
@@ -61,9 +63,9 @@ header .nav,footer .wrap{max-width:1500px}
 @media(max-width:1100px){
   .kwrap{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr)}
   #kSide{grid-column:1/-1}
-  #kSide summary{cursor:pointer;margin:0;padding:10px 14px;border:1px solid #C4C9DC;border-radius:3px;font-size:16px}
-  #kSide summary::after{content:"목차";float:right;color:#505A82;font-weight:600}
-  #kSide[open] summary{margin-bottom:10px}
+  #kSide>summary{cursor:pointer;margin:0;padding:10px 14px;border:1px solid #C4C9DC;border-radius:3px;font-size:16px}
+  #kSide>summary::after{content:"목차";float:right;color:#505A82;font-weight:600}
+  #kSide[open]>summary{margin-bottom:10px}
 }
 @media(max-width:760px){
   /* 휴대폰: 판은 위에 붙어 있고 글만 넘어간다 */
@@ -118,7 +120,7 @@ header .nav,footer .wrap{max-width:1500px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script src="js/common.js?v=52"></script>
 <script src="js/board-marks.js?v=1"></script>
-<script src="js/najdorf-book.js?v=2"></script>
-<script src="js/book.js?v=1"></script>
+<script src="js/najdorf-book.js?v=3"></script>
+<script src="js/book.js?v=2"></script>
 </body>
 </html>

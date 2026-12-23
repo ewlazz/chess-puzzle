@@ -2,7 +2,7 @@
 /* 책: 왼쪽 목차, 가운데 판, 오른쪽 기보와 해설. 내용은 window.BOOKS (js/najdorf-book.js) */
 (()=>{
 const Q=new URL(location.href).searchParams,BID=BOOKS[Q.get("b")]?Q.get("b"):"najdorf",B=BOOKS[BID];
-const LESSONS=B.chapters.flatMap(c=>c.list||[]);
+const LESSONS=B.chapters.flatMap(c=>c.list);
 let L=LESSONS[0];
 const KEY="hansu-book";
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return {}}};
@@ -180,7 +180,7 @@ addEventListener("keydown",e=>{
 /* 목차 */
 function contents(){
   const d=done();
-  $("#kToc").innerHTML=B.chapters.map((c,i)=>`<li class="${c.list?"":"soon"}"><b><i>${i+1}</i>${esc(c.t)}</b>${c.list?`<ol>${c.list.map(l=>`<li><a href="#${l.id}"${l===L?' aria-current="page"':""}><span>${esc(l.t)}</span>${d[l.id]?'<i class="ok" role="img" aria-label="끝냄"></i>':""}</a></li>`).join("")}</ol>`:""}</li>`).join("");
+  $("#kToc").innerHTML=B.chapters.map((c,i)=>`<li><details${c.list.includes(L)?" open":""}><summary><b><i>${i+1}</i>${esc(c.t)}</b></summary><ol>${c.list.map(l=>`<li><a href="#${l.id}"${l===L?' aria-current="page"':""}><span>${esc(l.t)}</span>${d[l.id]?'<i class="ok" role="img" aria-label="끝냄"></i>':""}</a></li>`).join("")}</ol></details></li>`).join("");
 }
 /* 레슨은 주소의 # 뒤 이름으로 연다 (book.html?b=najdorf#why-a6) */
 function openLesson(l){
