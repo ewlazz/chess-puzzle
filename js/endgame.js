@@ -191,13 +191,17 @@ async function newGame(){CL.on=false;$("#eReady").hidden=true;const x=LS,tok=++T
   else try{fen=await makePos(x,tok)}catch(e){if(tok===TOK){msg('테이블베이스에 연결하지 못했어요. <button class="lnk" id="eRetry">다시</button>',"bad");$("#eRetry").onclick=newGame}return}
   if(tok!==TOK)return;if(!fen){msg('알맞은 자리를 못 찾았어요. <button class="lnk" id="eRetry">다시</button>',"bad");$("#eRetry").onclick=newGame;return}
   start=fen;g=new Chess(fen);if(TL){phase="ready";CL.left=TL*1000;render();$("#eReady").hidden=false;msg(`${TL}초 안에 메이트하세요. 시작을 누르면 시계가 가요.`);return}phase="play";msg("백 차례예요.");render()}
+/* 폰을 뺀 기물 차이(백 기준) */
+const lead=c=>{const v={q:9,r:5,b:3,n:3};let d=0;for(const row of c.board())for(const p of row)if(p&&v[p.type])d+=p.color==="w"?v[p.type]:-v[p.type];return d};
+/* 평가만 높다고 끝내지 않는다. 시작보다 룩 하나 이상 더 앞서고, 상대가 바로 되잡지 못할 때 이긴 것으로 본다 */
+function won(best){const c=new Chess(g.fen());if(best&&best!=="(none)")c.move({from:best.slice(0,2),to:best.slice(2,4),promotion:best[4]||"q"});return lead(c)>=Math.max(0,lead(new Chess(start)))+5}
 async function after(m){/* 내 수 뒤 판정 */
   myMoves++;sel=null;hint=null;const x=LS;
   if(x.eng){if(g.in_checkmate()){finish(true);return}
     if(g.in_draw()){if(x.goal==="hold")finish(true);else slip("무승부가 됐어요.");return}
     phase="busy";render();const tok=TOK;let r;try{r=await E.go(g.fen(),"movetime 900")}catch(e){phase="play";msg("엔진을 못 불러왔어요.","bad");return}
     if(tok!==TOK||!g)return;const ev=r.ev,b=EV;
-    if(ev>=5){EV=ev;finish(true);return}
+    if(ev>=5&&won(r.best)){EV=ev;finish(true);return}
     if(x.goal==="win"&&ev<b-1.2&&ev<1){slip(`이 수로 유리함을 많이 잃었어요. 평가 ${fmtEv(b)} → ${fmtEv(ev)}`);return}
     if(x.goal==="hold"&&ev<=-2&&ev<b-1){slip(`이 수로 지는 쪽으로 기울었어요. 평가 ${fmtEv(b)} → ${fmtEv(ev)}`);return}
     if(x.goal==="hold"&&myMoves>=x.hold){EV=ev;finish(true);return}
@@ -230,7 +234,7 @@ function finish(ok){pq=[];phase="done";CL.on=false;
     msg(`메이트! ${(v/1000).toFixed(1)}초 남김${nb?" · 최고 기록":` · 최고 ${(P[k].best/1000).toFixed(1)}초`}<div class="eacts" style="margin-top:10px"><button class="pri" id="eNext">다음 (Enter)</button><a class="lnk" href="endgame.html">목록</a></div>`,"good");$("#eNext").onclick=newGame;return}
   const s=Math.max(1,3-usedHelp),P=prog(),x=LS;if(x.id!=="custom"){if(!P[x.id]||P[x.id].s<s)P[x.id]={s,t:Date.now()};else P[x.id].t=Date.now();saveProg(P)}
   render();
-  msg(`${x.goal==="mate"?"메이트!":x.goal==="promote"?"승진! 이겼어요.":x.eng?(g.in_checkmate()||EV>=5?`이겼어요! 평가 ${fmtEv(EV)}`:g.in_draw()?"무승부로 지켜 냈어요.":`${x.hold}수 버텼어요. 평가 ${fmtEv(EV)}`):"지켜 냈어요. 무승부예요."} <span class="estars">${stars(s)}</span><div class="eacts" style="margin-top:10px"><button class="pri" id="eNext">${x.fixed?"처음부터":"다른 자리"}</button><a class="lnk" href="endgame.html">목록</a></div>`,"good");
+  msg(`${x.goal==="mate"?"메이트!":x.goal==="promote"?"승진! 이겼어요.":x.eng?(g.in_checkmate()||(EV>=5&&x.goal==="win")||won()?`이겼어요! 평가 ${fmtEv(EV)}`:g.in_draw()?"무승부로 지켜 냈어요.":`${x.hold}수 버텼어요. 평가 ${fmtEv(EV)}`):"지켜 냈어요. 무승부예요."} <span class="estars">${stars(s)}</span><div class="eacts" style="margin-top:10px"><button class="pri" id="eNext">${x.fixed?"처음부터":"다른 자리"}</button><a class="lnk" href="endgame.html">목록</a></div>`,"good");
   $("#eNext").onclick=newGame}
 function undo(){if(!hist.length||phase==="busy")return;pq=[];const h=hist.pop();if(evh.length)EV=evh.pop();g=new Chess(h);lastM=null;sel=null;hint=null;myMoves=Math.max(0,myMoves-1);usedHelp++;phase="play";msg("다시 둬 보세요.");render()}
 async function giveHint(){if(!myTurn())return;
