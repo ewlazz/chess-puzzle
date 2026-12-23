@@ -2,6 +2,23 @@
    내 수가 이기던 자리를 비기게(또는 비기던 자리를 지게) 만들면 바로 알려 주고 무르기를 권함. 별: 힌트·무르기 없이 3개, 쓰면 줄어듦 */
 {
 const F="abcdefgh",TB="https://tablebase.lichess.ovh/standard?fen=";
+/* 루세나: 다리를 놓는 자리와, 폰 옆 줄을 막아야 이기는 자리. 필리도어: 룩이 3단에 가거나 킹이 폰 앞에 서야 비기는 자리.
+   테이블베이스로 미리 골랐다. 룩을 그냥 잡거나 폰을 바로 승진시키는 자리는 없다 */
+const LUCENA_POOL=[
+  "5K2/3k1P2/8/8/8/8/4R3/6r1","4K3/2k1P3/8/8/8/8/3R4/5r2","5K2/5P1k/8/8/4r3/8/6R1/8","8/5K2/3k1P2/8/4R3/6r1/8/8",
+  "8/4K3/4P1k1/8/8/5R2/3r4/8","8/6K1/4k1P1/8/5R2/8/7r/8","8/5k2/r7/3P4/3K4/8/8/6R1","3k1r2/8/8/1P6/1K6/8/8/1R6",
+  "8/8/4k3/2P5/2K5/8/r7/6R1","5k2/8/6r1/3P4/3K4/8/7R/8","8/3k4/6r1/KP6/8/8/1R6/8","4k3/8/8/2P5/2K5/8/1R6/6r1",
+  "8/3k4/4r3/1P6/1K6/8/6R1/8","8/4k3/6r1/2P5/2K5/8/8/7R","8/5k2/8/2KP4/8/8/3R4/7r","8/8/5k2/3P4/3K4/8/6R1/r7",
+  "8/4k3/4r3/1KP5/8/8/2R5/8","8/8/r4k2/2KP4/8/8/8/2R5","5k2/8/8/2KP4/8/8/r7/3R4","8/8/3k4/1P6/1K6/8/3r4/5R2",
+  "8/5k2/3K4/3P4/8/8/7R/3r4","4k3/8/6r1/1KP5/8/8/2R5/8","3k4/8/7r/KP6/8/8/1R6/8","6r1/8/3k4/KP6/8/8/8/R7"
+ ];
+const PHILIDOR_POOL=[
+  "8/8/8/8/2pk3r/8/R7/3K4","5r2/8/8/8/1kp5/8/8/3KR3","8/8/8/8/2pk4/8/4KR2/r7","8/8/8/8/3pk2r/8/1R6/5K2",
+  "8/8/8/8/r1pk4/8/7R/4K3","8/8/8/kp6/8/8/1R1K4/7r","8/8/8/7r/3pk3/8/1R3K2/8","8/8/8/8/r1kp4/8/5K1R/8",
+  "8/8/8/1pk5/8/8/1R1K4/6r1","8/8/8/8/r1kp4/8/6R1/5K2","8/8/8/8/1pk5/8/3KR3/r7","8/8/8/2pk2r1/8/8/2R1K3/8",
+  "8/8/r7/8/1kp5/5R2/4K3/8","8/8/8/2k2r2/2p5/2R5/8/4K3","8/8/6r1/8/kp6/3R4/8/3K4","r7/8/8/8/2kp4/7R/5K2/8",
+  "8/7r/8/kp6/8/3R4/8/3K4","8/5r2/8/8/kp6/6R1/3K4/8","8/8/8/1r6/1kp5/4R3/8/4K3","8/4r3/8/1k6/1p6/1R6/8/3K4"
+ ];
 const L=[
  {id:"kq",grp:"mate",ko:"퀸 메이트",goal:"mate",w:"KQ",b:"K",minDtm:12,tl:15,sample:"8/8/8/4k3/8/8/8/3QK3 w - - 0 1"},
  {id:"kr",grp:"mate",ko:"룩 메이트",goal:"mate",w:"KR",b:"K",minDtm:22,tl:30,sample:"8/8/8/4k3/8/8/8/R3K3 w - - 0 1"},
@@ -13,12 +30,12 @@ const L=[
  {id:"kpkd",grp:"pawn",ko:"킹+폰 막기",goal:"draw",w:"K",b:"KP",want:"draw",needLose:1,maxGood:2,hold:12,sample:"8/8/8/4k3/4p3/8/8/4K3 w - - 0 1"},
  {id:"square",grp:"pawn",ko:"스퀘어 규칙",goal:"draw",w:"K",b:"KP",want:"draw",needLose:1,maxGood:3,hold:8,square:1,sample:"7k/8/8/p7/8/8/8/5K2 w - - 0 1"},
  {id:"kppkp",grp:"pawn",ko:"폰 두 개 vs 하나",goal:"promote",w:"KPP",b:"KP",want:"win",maxGood:2,sample:"8/8/4k3/p7/8/1P6/P3K3/8 w - - 0 1"},
- {id:"lucena",grp:"rook",ko:"루세나",goal:"promote",tpl:"lucena",want:"win",maxGood:5,sample:"8/4k3/8/6P1/6K1/8/7r/5R2 w - - 0 1"},
+ {id:"lucena",grp:"rook",ko:"루세나",goal:"promote",want:"win",pool:LUCENA_POOL,sample:"8/4k3/8/6P1/6K1/8/7r/5R2 w - - 0 1"},
  {id:"pup",grp:"real",ko:"폰 엔드게임 · 폰 하나 유리",goal:"win",eng:"pawn",up:1,sample:"8/5pk1/6p1/7p/P6P/6P1/5PK1/8 w - - 0 1"},
  {id:"peq",grp:"real",ko:"폰 엔드게임 · 폰 같음",goal:"hold",eng:"pawn",up:0,hold:30,sample:"8/pp3pk1/6p1/8/8/6P1/PP3PK1/8 w - - 0 1"},
  {id:"rup",grp:"real",ko:"룩 엔드게임 · 폰 하나 유리",goal:"win",eng:"rook",up:1,sample:"6k1/5pp1/7p/8/8/6P1/r4PPP/3R2K1 w - - 0 1"},
  {id:"req",grp:"real",ko:"룩 엔드게임 · 폰 같음",goal:"hold",eng:"rook",up:0,hold:30,sample:"3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1"},
- {id:"philidor",grp:"rook",ko:"필리도어",goal:"draw",tpl:"philidor",want:"draw",needLose:1,maxGood:3,hold:20,sample:"8/8/7r/3kp3/8/8/R7/4K3 w - - 0 1"}
+ {id:"philidor",grp:"rook",ko:"필리도어",goal:"draw",want:"draw",needLose:1,maxGood:3,hold:20,pool:PHILIDOR_POOL,sample:"8/8/7r/3kp3/8/8/R7/4K3 w - - 0 1"}
 ];
 const TLS=[15,30,60];
 const GRP=[["mate","기본 메이트"],["pawn","폰 엔드게임"],["rook","룩 엔드게임"],["real","폰 많은 실전 엔드게임"]];
@@ -59,14 +76,8 @@ function fenOf(P){const B=[...Array(8)].map(()=>Array(8).fill(""));for(const [s,
 function legal(fen){try{const g=new Chess(fen);if(!g.validate_fen(fen).valid||g.in_check()||g.game_over())return false;const b=new Chess(fen.replace(" w "," b "));return !b.in_check()}catch(e){return false}}
 function randPos(x){
   if(x.pool){const P={},rows=x.pool[rnd(x.pool.length)].split("/"),mir=Math.random()<.5;rows.forEach((r,i)=>{let f=0;for(const c of r){if(/\d/.test(c))f+=+c;else{P[sq(mir?7-f:f,7-i)]=c;f++}}});return P}
-  /* 루세나: 폰이 4~6단, 내 킹은 폰 앞쪽, 룩이 상대 킹을 한 줄 밖으로 막고 있는 단계부터 */
-  if(x.tpl==="lucena"){const pf=1+rnd(6),s=pf<=3?1:-1,pr=3+rnd(3),P={},put=(f,r,c)=>{if(f<0||f>7||r<0||r>7)return;const k=sq(f,r);if(!P[k])P[k]=c};
-    put(pf,pr,"P");put(pf+rnd(3)-1,Math.min(7,pr+1+rnd(2)),"K");put(pf+s,rnd(4),"R");put(pf+s*(2+rnd(2)),Math.min(7,pr+rnd(4)),"k");put(pf-s*(1+rnd(3)),rnd(8),"r");return Object.keys(P).length===5?P:null}
-  /* 필리도어: 상대 폰이 아직 4~5단, 내 킹은 폰 앞, 룩 자리는 아직 안 잡힌 단계부터 */
-  if(x.tpl==="philidor"){const pf=1+rnd(6),pr=3+rnd(2),P={},put=(f,r,c)=>{if(f<0||f>7||r<0||r>7)return;const k=sq(f,r);if(!P[k])P[k]=c};
-    put(pf,pr,"p");put(pf+rnd(3)-1,pr+rnd(2),"k");put(pf+rnd(3)-1,rnd(2),"K");put(rnd(8),rnd(6),"R");put(rnd(8),2+rnd(6),"r");return Object.keys(P).length===5?P:null}
   const P={},used=new Set(),put=(c,r)=>{let s,t=0;do{s=sq(rnd(8),r!=null?r:rnd(8));t++}while(used.has(s)&&t<50);used.add(s);P[s]=c;return s};
-  const pr=(c)=>c==="P"?1+rnd(5):c==="p"?(x.square?3+rnd(2):2+rnd(5)):null;
+  const pr=(c)=>c==="P"?1+rnd(x.id==="kppkp"?3:5):c==="p"?(x.square?3+rnd(2):2+rnd(5)):null;
   for(const c of x.w)put(c,c==="P"?pr("P"):null);for(const c of x.b)put(c.toLowerCase(),c==="P"?pr("p"):null);
   if(x.w==="KBB"){const bs=Object.keys(P).filter(s=>P[s]==="B");if(bs.length===2&&(fi(bs[0])+ri(bs[0]))%2===(fi(bs[1])+ri(bs[1]))%2)return null}
   const at=c=>Object.keys(P).find(s=>P[s]===c);
@@ -77,6 +88,8 @@ function randPos(x){
 const kAdj=P=>{const K=Object.keys(P).find(s=>P[s]==="K"),k=Object.keys(P).find(s=>P[s]==="k");return K&&k&&dist(K,k)<2};
 function fits(x,j){if(!j||!j.moves)return false;const win=j.moves.filter(m=>m.category==="loss").length,lose=j.moves.filter(m=>m.category==="win").length;
   if(x.goal==="mate")return j.category==="win"&&(j.dtm==null||Math.abs(j.dtm)>=x.minDtm);
+  /* 잡기만 하면 되는 자리는 배울 게 없다 */
+  if(j.moves.some(m=>m.san.includes("x")&&(x.want==="win"?m.category==="loss":m.category!=="win")))return false;
   const gd=x.want==="win"?win:j.moves.length-lose;if(x.maxGood&&gd>x.maxGood)return false;
   if(x.want==="win"){if(j.category!=="win")return false;if(x.needAlt&&win===j.moves.length)return false;if(x.exactWin&&win!==1)return false;if(x.maxWin&&win>x.maxWin)return false;return true}
   if(x.want==="draw")return j.category==="draw"&&(!x.needLose||lose>0);return false}
@@ -147,6 +160,8 @@ function randReal(x){const P={},used=new Set(),put=(s,c)=>{if(used.has(s))return
   let K,k,t=0;do{K=sq(rnd(8),rnd(3));k=sq(rnd(8),5+rnd(3));t++}while((used.has(K)||used.has(k)||dist(K,k)<2)&&t<40);if(!put(K,"K")||!put(k,"k"))return null;
   if(x.eng==="rook"){let a,b,u=0;do{a=sq(rnd(8),rnd(2));b=sq(rnd(8),6+rnd(2));u++}while((used.has(a)||used.has(b))&&u<40);if(!put(a,"R")||!put(b,"r"))return null}
   return P}
+/* 어느 쪽 룩이든 바로 잡힐 수 있는 자리 */
+const rookHangs=fen=>[" w "," b "].some(t=>new Chess(fen.replace(" w ",t)).moves({verbose:true}).some(m=>m.captured==="r"));
 const fmtEv=v=>Math.abs(v)>=50?(v>0?"메이트":"메이트 당함"):(v>0?"+":"")+v.toFixed(1);
 /* 쉬운 자리는 버림: 엔진 후보 4개 중 좋은 수가 1~2개뿐인 자리만 씀(이기는 쪽은 앞서되 너무 크게 앞서지 않게).
    끝까지 못 찾으면 그중 제일 까다로웠던 자리 */
@@ -158,7 +173,7 @@ async function engPos(x,tok){let fb=null,fbS=99;const t0=performance.now();
     const a=await E.multi(fen,11,4);if(tok!==TOK)return null;if(a.length<4)continue;const best=a[0].ev;
     const ok2=x.up?(x.eng==="pawn"?best>=1&&best<=4.5:best>=.6&&best<=2.5):Math.abs(best)<=.5;if(!ok2)continue;
     const keep=a.filter(m=>m.ev>=best-(x.up?.8:.7)).length;
-    const b0=new Chess(fen).move({from:a[0].mv.slice(0,2),to:a[0].mv.slice(2,4),promotion:"q"});if(b0&&b0.captured)continue;/* 잡기만 하면 되는 자리는 뻔함 */
+    if(a.slice(0,keep).some(m=>P[m.mv.slice(2,4)])||rookHangs(fen))continue;/* 잡거나 피하기만 하면 되는 자리는 뻔함 */
     if(keep<fbS){fbS=keep;fb={fen,ev:best}}
     if(keep<=2){EV=best;return fen}}
   if(fb){EV=fb.ev;return fb.fen}return null}

@@ -116,7 +116,7 @@ const BEST={
     {fen:"3r1rk1/p1p2pp1/2p4p/8/3P3P/P2QBq2/1P3P1b/R4KR1 w - - 2 18",goal:"line",line:["Rxg7+","Kh8","Qh7#"],end:"1–0",q:"이기는 수를 두세요."},
     {fen:"3r1rk1/p1p2pR1/2p4p/8/3P3P/P2QBq2/1P3P1b/R4K2 b - - 0 18",pre:"Kxg7",goal:"line",line:["Bxh6+","Kxh6","Qxf3"],end:"+−",text:["룩을 잡으면 메이트가 없다."],q:"이기는 수를 두세요."},
     {fen:"5rk1/R2R1p2/2P2bp1/7r/1P1p4/P2B2P1/5PPp/7K b - - 2 30",goal:"line",line:["Re8","Be4","Rxe4"],hit:[["e8","e1"]],end:"−+",text:["e줄이 열려 있고, 백 킹은 구석에 갇혀 있다."],q:"이기는 수를 두세요."},
-    {fen:"4r1k1/R2R1p2/2P2bp1/7r/1P1p4/P2B2P1/5PPp/7K w - - 3 31",pre:"Ra8",goal:"line",line:["Rxa8"],end:"−+",text:["Re1+로 시작하는 메이트를 막으려고 룩을 줬다. 이게 제일 잘 버티는 수다."],q:"이기는 수를 두세요."}
+    {fen:"5rk1/R2R1p2/2P2bp1/7r/1P1p4/P2B2P1/5PPp/7K b - - 2 30",pre:"Re8",goal:"line",line:["Ra8|Re7"],end:"",text:["Be4는 메이트를 못 막았다. 이번에는 백이다."],q:"제일 잘 버티는 수를 두세요.",after:"룩을 하나 주면 Re1+를 막는다. 지는 자리지만 메이트는 피한다."}
   ]
 };
 const FREE={
