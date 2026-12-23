@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오프닝 변화 - 한 수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pieces.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.twrap{max-width:1560px;margin:0 auto;display:grid;grid-template-columns:clamp(320px,29vw,430px) minmax(0,1fr);gap:clamp(20px,2.4vw,38px);align-items:start;color:#242942}
+header .nav,footer .wrap{max-width:1560px}
+.tb{background:var(--band);padding-top:22px}
+.thead{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.thead h1{font-size:clamp(26px,3vw,36px)!important;margin:0}
+.thead .lnk{font-size:15px}
+/* 큰 판 */
+.tmain{position:sticky;top:calc(var(--hh,57px) + 14px);min-width:0}
+.tnow{display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;gap:6px;align-items:start;margin-top:10px}
+.tnow button{min-height:46px;border-radius:3px;border:1px solid #C4C9DC;background:transparent;color:#242942;font-weight:700;font-size:18px}
+.tnow button:hover:enabled{background:#D5D9E8}.tnow button:disabled{opacity:.4}
+#tLine{margin:0;font:600 15.5px/1.65 "Inter","Pretendard",sans-serif;color:#505A82}
+#tLine b{color:#5C54D6}
+/* 나무: 넓은 화면은 갈림길마다 한 칸씩 오른쪽으로 간다. 자리는 js/tree.js가 잡는다 */
+.tbox{position:relative;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:14px;scrollbar-width:thin}
+#tree{position:relative}
+#tree ul{list-style:none;margin:0;padding:0}
+#tree ul.col{position:absolute;width:272px;display:grid;gap:10px}
+#tLinks{position:absolute;left:0;top:0;pointer-events:none;fill:none;stroke:#C4C9DC;stroke-width:2}
+#tLinks .on{stroke:#5C54D6;stroke-width:3}
+.tc{border:1px solid #C4C9DC;border-radius:4px;background:#fff}
+.tc>button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;width:100%;padding:8px;border:0;border-radius:4px;background:none;color:#242942;text-align:left;font:inherit;cursor:pointer}
+.tc:hover{border-color:#5C54D6}
+.tc.on{border-color:#5C54D6;box-shadow:inset 0 0 0 1px #5C54D6}
+.tc.pick{background:#E6E5F8}
+.tc .ab8{border-radius:2px;align-self:start;touch-action:auto}
+.tt{display:block;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.tt b{display:block;font:800 15.5px/1.35 "Inter","Pretendard",sans-serif}
+.tt strong{display:block;font-size:14.5px;line-height:1.35;color:#5C54D6}
+.tt span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:#505A82}
+.tt em{display:inline-flex;align-items:center;gap:8px;margin-top:3px;font-style:normal;font-size:13px;font-weight:700}
+.ok{flex:none;width:6px;height:11px;margin-top:-3px;border:solid #5C54D6;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.tls{display:grid;gap:6px;padding:0 8px 8px}
+.tls a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:6px 12px;border-radius:3px;background:#242942;color:#EFF0F6;font-size:14.5px;font-weight:700;line-height:1.35;text-decoration:none;word-break:keep-all}
+.tls a:hover{background:#5C54D6}.tls .ok{border-color:currentColor}
+@media(max-width:860px){
+  /* 휴대폰: 판은 위에 붙어 있고 가지는 아래로 펼쳐진다 */
+  header{position:static}
+  .tb{padding-top:12px;overflow-x:clip}
+  .twrap{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tmain{top:0;z-index:8;justify-self:center;width:100%;padding:6px 0 8px;background:var(--band)}
+  .tmain::before{content:"";position:absolute;inset:0 -50vw;background:var(--band);border-bottom:1px solid #C4C9DC;z-index:-1}
+  .tmain .aboard{width:min(100%,36vh);margin:0 auto}
+  .tnow{margin-top:6px}.tnow button{min-height:44px}
+  #tLine{font-size:14px;line-height:1.5}
+  .tbox{overflow:visible}
+  #tree ul.col{position:static;width:auto;gap:8px}
+  #tree ul.col ul.col{margin:8px 0 6px 5px;padding-left:11px;border-left:3px solid #5C54D6}
+  #tLinks{display:none}
+}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#EFF0F6">
+<link rel="apple-touch-icon" href="icons/app/apple-180.png">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/paper.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">한 수</a>
+    <nav aria-label="메뉴"><a href="puzzle.html">퍼즐</a><a href="stats.html">전적</a><a href="analysis.html">분석</a><a href="opening.html">오프닝</a><a href="endgame.html">엔드게임</a><a href="learn.html" aria-current="page">개념</a><a href="play.html">대국</a></nav>
+  </div>
+</header>
+<main>
+<section class="band tb">
+  <div class="twrap">
+    <div class="thead"><a class="lnk" href="learn.html">← 학습 홈</a><h1 id="tTitle"></h1><a class="lnk" id="tBook">레슨 목록</a></div>
+    <div class="tmain">
+      <div class="aboard"><div class="ab8" id="tb8" aria-label="고른 변화의 보드"></div><svg class="amarks" id="tmarks" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
+      <div class="tnow"><p id="tLine" aria-live="polite"></p><button id="tPrev" aria-label="이전 수">‹</button><button id="tNext" aria-label="다음 수">›</button></div>
+    </div>
+    <div class="tbox" id="tBox"><div id="tree"></div></div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p><b>한 수</b></p>
+    <p>기물 cburnett (CC BY-SA 3.0)</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="js/common.js?v=52"></script>
+<script src="js/board-marks.js?v=2"></script>
+<script src="js/opening-index.js?v=6"></script>
+<script src="js/opening-books.js?v=2"></script>
+<script src="js/najdorf-book.js?v=4"></script>
+<script src="js/giuoco-book.js?v=2"></script>
+<script src="js/grunfeld-book.js?v=1"></script>
+<script src="js/opening-trees.js?v=1"></script>
+<script src="js/tree.js?v=1"></script>
+</body>
+</html>

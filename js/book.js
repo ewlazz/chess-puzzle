@@ -250,8 +250,10 @@ document.addEventListener("click",e=>{
 });
 addEventListener("popstate",()=>openLesson(byHash()));
 $("#kBook").textContent=B.ko;
-$("#kBack").href=PARENT?"book.html?b="+PARENT.id:"learn.html";
-$("#kBack").textContent="← "+(PARENT?PARENT.ko:"학습 홈");
+/* 변화 나무가 있는 오프닝은 나무로 돌아간다 */
+const TREE=[HERE,PARENT].find(o=>o?.tree);
+$("#kBack").href=TREE?"tree.html?b="+TREE.id:PARENT?"book.html?b="+PARENT.id:"learn.html";
+$("#kBack").textContent="← "+(TREE?TREE.ko+" 변화":PARENT?PARENT.ko:"학습 홈");
 const wide=matchMedia("(min-width:1101px)"),fold=()=>{$("#kSide").open=wide.matches};
 wide.addEventListener("change",fold);fold();
 L=byHash();history.replaceState(null,"","#"+L.id);openLesson(L);
