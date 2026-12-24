@@ -1,7 +1,7 @@
 "use strict";
-/* 한 포지션의 엔진 평가, 수 통계, 대표 게임. 오프닝 페이지와 같은 표를 변화 나무에 붙인다.
-   engine, stats: 그릴 자리, onLine(sans): 수를 눌렀을 때, onArrows(list): 많이 둔 수 화살표가 바뀔 때, beforeLogin(): 리체스로 가기 직전 */
-window.positionPanel=({engine:engEl,stats:statEl,onLine,onArrows,beforeLogin})=>{
+/* 한 포지션의 엔진 평가, 수 통계, 고수 경기(js/master-games.js). 오프닝 페이지와 같은 표를 변화 나무에 붙인다.
+   engine, stats: 그릴 자리, onLine(sans): 수를 눌렀을 때, onGame(game): 경기를 골랐을 때, power: 엔진을 켜고 끄는 단추, onArrows(list): 많이 둔 수 화살표가 바뀔 때, beforeLogin(): 리체스로 가기 직전 */
+window.positionPanel=({engine:engEl,stats:statEl,onLine,onGame,power,onArrows,beforeLogin})=>{
   let fen=null,timer=0,tab="ex",src="m",speed="blitz,rapid";
   try{src=localStorage.getItem("hansu-src")||src;speed=localStorage.getItem("hansu-speed")||speed}catch(e){}
   const keep=()=>{try{localStorage.setItem("hansu-src",src);localStorage.setItem("hansu-speed",speed)}catch(e){}};
@@ -45,10 +45,14 @@ window.positionPanel=({engine:engEl,stats:statEl,onLine,onArrows,beforeLogin})=>
     const b=e.target.closest("[data-pv]"),x=b&&E.fen===fen&&E.lines[b.dataset.pv];
     if(x)onLine(x.san.slice(0,Number(b.dataset.k)+1));
   };
+  const sw=engineSwitch(power,()=>{engEl.hidden=!sw.on;if(!fen)return;if(sw.on)waiting();E.stop();runEngine()});
+  engEl.hidden=!sw.on;
+  const waiting=()=>{engEl.innerHTML='<p class="cnt">엔진 계산 중</p>'};
   function runEngine(){
+    if(!sw.on)return;
     const g=new Chess(fen),f=fen;
     if(g.game_over()){engEl.innerHTML=`<div class="oeh"><b>${g.in_checkmate()?"체크메이트":"무승부"}</b></div>`;return}
-    E.init().then(()=>{if(f===fen)E.go(f)}).catch(()=>{engEl.innerHTML='<p class="cnt">엔진을 불러오지 못했다.</p>'});
+    E.init().then(()=>{if(f===fen&&sw.on)E.go(f)}).catch(()=>{engEl.innerHTML='<p class="cnt">엔진을 불러오지 못했다.</p>'});
   }
 
   /* 수 통계: 마스터 게임은 누구나, 레이팅 구간은 리체스 로그인이 있어야 본다 */
@@ -57,14 +61,14 @@ window.positionPanel=({engine:engEl,stats:statEl,onLine,onArrows,beforeLogin})=>
   async function load(f,from){
     const key=[from,from==="m"?"":speed,f].join("|");if(cache.has(key))return cache.get(key);
     if(from!=="m"&&!LI.tok)throw new Error("login");
-    const q=encodeURIComponent(f),r=from==="m"?await fetch(`https://explorer.lichess.ovh/masters?fen=${q}&moves=12&topGames=10`)
+    const q=encodeURIComponent(f),r=from==="m"?await fetch(`https://explorer.lichess.ovh/masters?fen=${q}&moves=12&topGames=0`)
       :await fetch(`https://explorer.lichess.ovh/lichess?variant=standard&speeds=${speed}&ratings=${from}&moves=12&topGames=0&recentGames=0&fen=${q}`,{headers:{Authorization:"Bearer "+LI.tok}});
     if(r.status===401&&from!=="m"){LI.logout();throw new Error("login")}
     if(!r.ok)throw new Error(r.status);
     const x=await r.json();cache.set(key,x);return x;
   }
   const chip=(k,v,on,t)=>`<button class="chip" data-${k}="${v}" aria-pressed="${on}">${t}</button>`;
-  const head=()=>`<div class="otabs" role="tablist"><button class="tab" role="tab" data-t="ex" aria-selected="${tab==="ex"}">수 통계</button><button class="tab" role="tab" data-t="games" aria-selected="${tab==="games"}">대표 게임</button></div>`
+  const head=()=>`<div class="otabs" role="tablist"><button class="tab" role="tab" data-t="ex" aria-selected="${tab==="ex"}">수 통계</button><button class="tab" role="tab" data-t="games" aria-selected="${tab==="games"}">GM 경기</button></div>`
     +(tab==="games"?"":`<div class="chips">${RATE.map(k=>chip("src",k,k===src,k==="m"?"마스터":k==="2500"?"2500+":k)).join("")}</div>${src==="m"?"":`<div class="chips">${SPD.map(([k,t])=>chip("spd",k,k===speed,t)).join("")}</div>`}`);
   const put=h=>{statEl.innerHTML=head()+h},note=t=>put(`<p class="cnt">${t}</p>`);
   const bar=x=>`<div class="wdb">${[["w",x.white],["d",x.draws],["l",x.black]].map(([c,n])=>{const p=n/sum(x)*100;return `<i class="${c}" style="width:${p}%">${p>12?Math.round(p)+"%":""}</i>`}).join("")}</div>`;
@@ -76,17 +80,23 @@ window.positionPanel=({engine:engEl,stats:statEl,onLine,onArrows,beforeLogin})=>
       return `<tr data-san="${esc(m.san)}"><td class="sn"><button>${esc(m.san)}</button>${n>=(src==="m"?20:100)&&won>=.6?BEE(`${side==="w"?"백":"흑"} 승률 ${Math.round(won*100)}%`):""}${book?'<span class="bkt">정석</span>':""}</td><td>${n.toLocaleString()} <span class="cnt">${Math.round(n/all*100)}%</span></td><td>${bar(m)}</td><td>${m.averageRating||""}</td><td class="nm">${esc(Openings.ko(name)||name)}</td></tr>`;
     }).join("")}</tbody></table></div>`;
   }
-  const gameList=G=>`<div class="scroll tg2">${G.map(g=>`<a href="https://lichess.org/${esc(g.id)}" target="_blank" rel="noopener"><span>${esc(g.white.name)} <span class="cnt">${g.white.rating}</span> vs ${esc(g.black.name)} <span class="cnt">${g.black.rating}</span></span><em>${g.winner==="white"?"1-0":g.winner==="black"?"0-1":"½-½"} · ${g.year}</em></a>`).join("")}</div>`;
-  let asked=0;
+  /* 경기를 보는 동안에는 자리가 바뀌어도 그 경기를 고른 목록을 둔다 */
+  let asked=0,shown=null,shownFen="",watching=null;
+  const games=()=>{const top=statEl.querySelector(".gml")?.scrollTop||0;put(masterGames.html(shown,watching));statEl.querySelector(".gml").scrollTop=top};
+  function drawGames(id){
+    const f=fen;
+    if(watching){if(!statEl.querySelector(".gml"))games();return}
+    masterGames.load(f,r=>{if(tab!=="games"||r!==shown&&(id!==asked||watching))return;shown=r;shownFen=f;games()});
+  }
   async function drawStats(){
-    const id=++asked,f=fen,games=tab==="games";
+    const id=++asked,f=fen,from=src;
     onArrows([]);
+    if(tab==="games"){drawGames(id);return}
     const wait=setTimeout(()=>{if(id===asked)note("불러오는 중")},150);
-    let x,err;try{await Openings.load();x=await load(f,games?"m":src)}catch(e){err=e.message}
+    let x,err;try{await Openings.load();x=await load(f,from)}catch(e){err=e.message}
     clearTimeout(wait);if(id!==asked)return;
     if(err==="login")put(`<div><button class="libtn" data-login>${window.LIIC||""}리체스 연결</button></div>`);
     else if(err)note(err==="429"?"요청이 많아 지금은 통계를 볼 수 없다.":"수 통계를 불러오지 못했다.");
-    else if(games)x.topGames?.length?put(gameList(x.topGames)):note("이 포지션의 대표 게임이 없다.");
     else if(!x.moves?.length)note("이 포지션이 나온 게임이 없다.");
     else{
       put(table(x));
@@ -95,6 +105,7 @@ window.positionPanel=({engine:engEl,stats:statEl,onLine,onArrows,beforeLogin})=>
   }
   statEl.onclick=e=>{
     const b=e.target.closest("button"),d=b?.dataset||{},row=e.target.closest("[data-san]");
+    if(d.game){onGame(masterGames.play(masterGames.find(d.game),shownFen));return}
     if(row){onLine([row.dataset.san]);return}
     if("login" in d){beforeLogin();LI.login();return}
     if(d.t)tab=d.t;else if(d.src)src=d.src;else if(d.spd)speed=d.spd;else return;
@@ -106,8 +117,14 @@ window.positionPanel=({engine:engEl,stats:statEl,onLine,onArrows,beforeLogin})=>
     set(f){
       if(f===fen)return;
       fen=f;asked++;E.lines=[];E.stop();onArrows([]);
-      engEl.innerHTML='<p class="cnt">엔진 계산 중</p>';
+      waiting();
       clearTimeout(timer);timer=setTimeout(()=>{runEngine();drawStats()},200);
+    },
+    /* 보고 있는 경기. 없으면 null */
+    watch(id){
+      watching=id;
+      if(tab!=="games"||!fen)return;
+      if(id)games();else drawStats();
     },
     off(){fen=null;asked++;clearTimeout(timer);E.stop();onArrows([])}
   };

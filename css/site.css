@@ -456,3 +456,8 @@ details.rsec[open]>summary .rh::before{content:"−"}
 .cap em{font-style:normal;font-family:"Inter","Pretendard",sans-serif;font-size:13px;font-weight:700;color:#505A82}
 .who .cap{margin-left:10px}
 .cbar{display:flex;align-items:center;min-height:30px;padding:4px 2px}
+/* 고수 경기 목록 (오프닝, 변화 나무) */
+.gmg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;padding:8px 6px;border:0;border-bottom:1px dashed #C4C9DC;background:none;color:#242942;font:inherit;font-size:14px;line-height:1.45;text-align:left;cursor:pointer}
+.gmg:hover{background:#D5D9E8}.gmg[aria-current]{background:#D5D9E8;box-shadow:inset 3px 0 #5C54D6}
+.gmg b{font-weight:700}.gmg i{font-style:normal;font-weight:500;color:#505A82}
+.gmg em{font-style:normal;font-weight:700;white-space:nowrap}.gmg small{grid-column:1/3;color:#505A82;font-size:13px}
