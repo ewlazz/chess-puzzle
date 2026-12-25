@@ -171,28 +171,28 @@ $("#nR").oninput=e=>{put(key(),{r:e.target.value.trim()?e.target.value:""});move
 $("#nSum").oninput=e=>{N.sum=e.target.value;save()};
 $("#nWipe").onclick=()=>{draw.clear();put(key(),{d:null});board();moves()};
 
-/* 수순. 코멘트와 변화는 그 수 바로 아래에 */
+/* 코멘트나 그림이 있는 수에 붙는 표시. 글은 그 수로 가면 코멘트 칸에 나온다 */
+const mark=k=>N.c[k]?'<svg class="nmk" viewBox="0 0 16 16" role="img" aria-label="코멘트 있음"><path d="M2 2h12v9H8l-3.5 3.5V11H2z"/></svg>':"";
+/* 수순. 변화는 그 줄 아래에 */
 function moves(){
-  const here=key();let h="",row=null;
-  const text=k=>{const c=at(k);return c.t||c.r?`<button type="button" class="ntext" data-k="${esc(k)}">${esc(c.t||"")}${c.r?`<i>${esc(c.r)}</i>`:""}</button>`:""};
+  const here=key();let h="",wait="",row=null;
   const vars=i=>N.v.map((v,vi)=>{
     if(v.at!==i)return "";
     const g=new Chess(G.fens[i]);
     return `<div class="nvar">${v.m.map((s,j)=>{
-      const p=g.fen().split(" "),k=keyOf(i,v.m.slice(0,j+1)),c=at(k);g.move(s);
+      const p=g.fen().split(" "),k=keyOf(i,v.m.slice(0,j+1));g.move(s);
       const no=p[1]==="w"?`<em>${p[5]}.</em> `:j?"":`<em>${p[5]}...</em> `;
-      return `${no}<button type="button" class="vm${k===here?" on":""}${N.c[k]?" has":""}" data-v="${vi}" data-j="${j+1}">${esc(s)}</button>${c.t||c.r?` <q>${esc([c.t,c.r].filter(Boolean).join(" / "))}</q>`:""}`;
+      return `${no}<button type="button" class="vm${k===here?" on":""}" data-v="${vi}" data-j="${j+1}">${esc(s)}${mark(k)}</button>`;
     }).join(" ")}<button type="button" class="vx" data-x="${vi}">지우기</button></div>`;
   }).join("");
-  const gap='<span class="gap">…</span>',close=()=>{if(row){h+=`<div class="mrow"><span>${row.n}</span>${row.a}${row.b||"<span></span>"}</div>`;row=null}};
-  h+=text("0");
+  const gap='<span class="gap">…</span>',close=()=>{if(row){h+=`<div class="mrow"><span>${row.n}</span>${row.a}${row.b||"<span></span>"}</div>`;row=null}h+=wait;wait=""};
+  if(N.c[0])h+=`<div class="mrow"><span></span><button type="button" class="mv${here==="0"?" on":""}" data-k="0">시작${mark("0")}</button><span></span></div>`;
   G.moves.forEach((m,i)=>{
     const k=String(i+1),w=turn(i)==="w",cl=N.eng&&N.e?.cls[i];
-    const cell=`<button type="button" class="mv${k===here?" on":""}${N.c[k]?" has":""}" data-k="${k}">${cl&&!["best","excellent","good","book","forced"].includes(cl)?clIco(cl,"mi"):""}${esc(m.san)}</button>`;
+    const cell=`<button type="button" class="mv${k===here?" on":""}" data-k="${k}">${cl&&!["best","excellent","good","book","forced"].includes(cl)?clIco(cl,"mi"):""}${esc(m.san)}${mark(k)}</button>`;
     if(w)row={n:G.fens[i].split(" ")[5],a:cell};
     else{row=row||{n:G.fens[i].split(" ")[5],a:gap};row.b=cell}
-    const more=text(k)+vars(i);
-    if(more){if(w)row.b=gap;close();h+=more}else if(!w)close();
+    wait+=vars(i);if(!w)close();
   });
   close();h+=vars(G.moves.length);
   const el=$("#nMoves"),top=el.scrollTop;el.innerHTML=h;el.scrollTop=top;

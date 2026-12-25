@@ -51,13 +51,10 @@ textarea:focus,.ninp:focus{border-color:#5C54D6;outline:none!important}
 .nmiss span{margin-right:4px}
 .nmoves{max-height:380px;overflow:auto;border:1px solid #C4C9DC;border-radius:4px;font-size:15px;position:relative}
 .nmoves .mv{font-size:15px}
-.nmoves .mv.has:not(.on){font-weight:800;color:#5C54D6}
+.nmk{flex:none;width:13px;height:13px;fill:#5C54D6}.on>.nmk{fill:#EFF0F6}
 .nmoves .gap{padding:6px 8px;color:#6A80B4}
-.ntext{display:block;width:100%;border:0;border-bottom:1px solid #D5D9E8;background:#fff;color:#242942;font:inherit;line-height:1.6;text-align:left;padding:8px 12px 8px 48px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
-.ntext i{display:block;font-style:normal;color:#5C54D6}
 .nvar{padding:6px 10px 6px 48px;border-bottom:1px solid #D5D9E8;font-size:14px;line-height:1.9;overflow-wrap:anywhere}
-.nvar em{font-style:normal;color:#505A82}.nvar q{quotes:none;color:#242942}
-.nvar .vm.has:not(.on){font-weight:800;color:#5C54D6}
+.nvar em{font-style:normal;color:#505A82}.nvar .nmk{margin-left:4px;vertical-align:-2px}
 .nsum label{display:block;font-weight:700;margin-bottom:6px}
 [hidden]{display:none!important}
 @media(max-width:960px){.nhome{grid-template-columns:minmax(0,1fr)}.npage{grid-template-columns:minmax(0,600px);justify-content:center}}
@@ -135,6 +132,6 @@ textarea:focus,.ninp:focus{border-color:#5C54D6;outline:none!important}
 <script src="js/openings.js"></script>
 <script src="js/analysis.js?v=2"></script>
 <script src="js/board-marks.js?v=3"></script>
-<script src="js/note.js?v=1"></script>
+<script src="js/note.js?v=2"></script>
 </body>
 </html>
