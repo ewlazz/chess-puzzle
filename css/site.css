@@ -53,7 +53,7 @@ header{background:var(--band);color:#242942;position:sticky;top:0;z-index:20;bor
 .filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
 /* games */
 .glist{display:grid;gap:6px}
-.gr{display:grid;grid-template-columns:44px 92px minmax(0,1.4fr) 92px minmax(0,1.3fr) 86px 74px 64px;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px}
+.gr{display:grid;grid-template-columns:44px 92px minmax(0,1.4fr) 92px minmax(0,1.3fr) 86px 74px 112px;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px}
 .gr:hover{border-color:var(--muted)}
 .res{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;font-weight:700;color:#fff}
 .res.win{background:var(--win)}.res.loss{background:var(--loss)}.res.draw{background:var(--draw)}.res.abort{background:var(--muted)}
@@ -67,10 +67,11 @@ header{background:var(--band);color:#242942;position:sticky;top:0;z-index:20;bor
 .acc{font-variant-numeric:tabular-nums;white-space:nowrap}.acc em{font-style:normal;color:var(--muted)}
 .dt{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ab{min-height:36px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;font-size:13px}
+.gact{display:flex;gap:6px}.gact .ab{flex:1 0 auto}
 .ab:hover{background:var(--acc);border-color:var(--acc);color:var(--accink)}
 .more{display:block;margin:14px auto 0;min-height:44px;padding:0 24px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
 .empty{color:var(--muted);padding:24px 0}
-@media(max-width:900px){.gr{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"r p a" "r m m"}.gr .res{grid-area:r}.gr .pl{grid-area:p}.gr .ab{grid-area:a;padding:0 12px}.gr .mline{grid-area:m;display:flex;flex-wrap:wrap;gap:2px 12px}.gr>.tcx,.gr>.how,.gr>.op,.gr>.acc,.gr>.dt{display:none}}
+@media(max-width:900px){.gr{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"r p a" "r m m"}.gr .res{grid-area:r}.gr .pl{grid-area:p}.gr .gact{grid-area:a}.gr .ab{padding:0 12px}.gr .mline{grid-area:m;display:flex;flex-wrap:wrap;gap:2px 12px}.gr>.tcx,.gr>.how,.gr>.op,.gr>.acc,.gr>.dt{display:none}}
 @media(min-width:901px){.gr .mline{display:none}}
 .mline span{color:var(--muted);font-size:13px;white-space:nowrap}
 /* stats */

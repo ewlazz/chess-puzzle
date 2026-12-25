@@ -15,6 +15,11 @@
 - **분석** (`analysis.html`)
   - PGN·FEN·리체스 링크 붙여넣기, 보드 에디터(`?fen=`)
   - 엔진 라인 3개, 변화수 두기, 수 분류·정확도, 오프닝 이름, 실수 퍼즐로 저장
+- **복기 노트** (`note.html?id=...`)
+  - 최근 경기, 전적의 복기 단추, PGN·리체스 링크로 시작
+  - 수마다 코멘트, 화살표·칸 표시, 직접 둬 본 변화를 저장. 배운 점 한 줄은 노트 목록에 나온다
+  - 엔진은 꺼진 채로 시작하고, 켜면 수마다 평가와 최선 수, 코멘트를 달지 않은 내 실수가 나온다
+  - 이 브라우저에 저장되고 기록 내보내기에 같이 들어간다
 - **오프닝** (`opening.html?line=e4,c5`)
   - 한국어 이름(시실리안 디펜스: 나이도르프 바리에이션 등), 한국어·영어·ECO·수순(e4 c5)으로 검색, 갈래별 목록
   - 저장: 수순을 백/흑 레퍼토리로 저장, 메모, PGN 복사, 저장한 수순만 연습
@@ -37,6 +42,8 @@
 | `js/openings-tab.js`, `js/batch-tab.js`, `js/compare.js` | 전적의 오프닝·정확도·비교 탭 |
 | `analysis.html`, `js/editor.js` | 붙여넣기·에디터 |
 | `js/analysis.js` | 분석 화면 (전적·분석·대국에서 공용) |
+| `js/games.js` | 체스닷컴·리체스 게임과 PGN을 같은 모양으로 바꾸기 (전적, 분석, 복기 노트) |
+| `note.html`, `js/note.js` | 복기 노트 |
 | `play.html`, `js/play.js` | 엔진 대국 |
 | `opening.html`, `js/opening.js` | 오프닝 페이지 |
 | `js/board-marks.js` | 보드 화살표, 우클릭 표시, 스테일메이트 표시, 레슨 그림. 한 장씩 넘기는 레슨의 내용은 `js/eg-learn.js`의 `STALEMATE`, `EN_PASSANT`, `CASTLING`, `PROMOTION`, `FORK`, `PIN`, `SKEWER`, `DISCOVERED`, `DISCOVERED_CHECK`, `DOUBLE_CHECK`, `WINDMILL`, `DEFENDER`, `DEFLECTION`, `ATTRACTION`, `OVERLOAD`, `INTERFERENCE`, `CLEARANCE`, `XRAY`, `ZWISCHENZUG`, `TRAPPING`, `BACK_RANK`, `SMOTHERED`, `ANASTASIA`, `ARABIAN`, `BODEN`, `DAMIANO`, `GREEK_GIFT`, `ZUGZWANG`, `UNDERPROMOTION`, `PERPETUAL`, `QUEEN_MATE`, `TWO_ROOKS`, `ROOK_MATE`, `TWO_BISHOPS`, `OPERA`, `LEGAL`, `EPAULETTE`, `HOOK`, `GRECO`, `PILLSBURY`, `DOVETAIL`, `SWALLOWTAIL`, `MATE_SAFETY`, `LUFT`, `SCHOLAR`, `FORTRESS`, `SQUARE`, `OPPOSITION`, `OPPOSITION_2`, `KEY_SQUARES`, `KEY_SQUARES_2`, `BREAKTHROUGH`, `BREAKTHROUGH_2`, `TRIANGULATION`, `SHOULDER`, `OUTSIDE_PASSER`, `PROTECTED_PASSER`, `SPARE_TEMPO`, `PAWN_QUIZ`, `LUCENA`, `LUCENA_2`, `LUCENA_3`, `LUCENA_4`, `ROOK_CORNER`, `PHILIDOR`, `PHILIDOR_2`, `PHILIDOR_3`, `LONGSIDE`, `CHECKS_BEHIND`, `FRONTAL`, `VANCURA`. 룩 엔드게임 심화 레슨은 `js/rook-lessons.js` |

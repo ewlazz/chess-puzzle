@@ -1,13 +1,12 @@
 /* 분석 페이지: PGN·FEN·리체스 링크 붙여넣기, 보드 에디터 */
 {
 const F="abcdefgh",START="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+const {stripVar,gameFromPgn,lichessLink,fromLichess}=window.GAMES;
 const msg=t=>{$("#msg").textContent=t||""};
 /* 탭 */
 function tab(t){document.querySelectorAll(".top .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));$("#tPaste").hidden=t!=="paste";$("#tEdit").hidden=t!=="edit";if(t==="edit")render()}
 document.querySelectorAll(".top .tab").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 /* 붙여넣기 */
-const stripVar=s=>{while(/\([^()]*\)/.test(s))s=s.replace(/\([^()]*\)/g," ");return s};
-function headers(pgn){const h={};for(const m of pgn.matchAll(/\[(\w+)\s+"([^"]*)"\]/g))h[m[1]]=m[2];return h}
 const isFen=t=>/^([pnbrqkPNBRQK1-8]+\/){7}[pnbrqkPNBRQK1-8]+(\s+[wb](\s+(-|[KQkq]+)(\s+(-|[a-h][36])(\s+\d+\s+\d+)?)?)?)?$/.test(t.trim());
 function fullFen(t){const p=t.trim().split(/\s+/);return [p[0],p[1]||"w",p[2]||"-",p[3]||"-",p[4]||"0",p[5]||"1"].join(" ")}
 function fenProblem(f){
@@ -20,28 +19,13 @@ function fenProblem(f){
   if(o.in_check())return "차례가 아닌 쪽 킹이 체크 상태예요.";
   return "";
 }
-function gameFromPgn(pgn,url,linkText,me){
-  const h=headers(pgn),body=stripVar(pgn.replace(/^\[[^\]]*\]\s*$/gm,""));
-  const t=new Chess();if(h.FEN&&!t.load(h.FEN))return null;
-  const toks=body.replace(/\{[^}]*\}/g," ").replace(/;[^\n]*/g," ").replace(/\$\d+/g," ").replace(/\d+\.(\.\.)?/g," ").replace(/1-0|0-1|1\/2-1\/2|\*/g," ").trim().split(/\s+/).filter(Boolean);
-  let n=0;for(const x of toks){if(!t.move(x,{sloppy:true}))break;n++}
-  if(!n&&!h.FEN)return null;
-  me=me||"w";
-  const W={name:h.White&&h.White!=="?"?h.White:"백",rating:h.WhiteElo&&h.WhiteElo!=="?"?h.WhiteElo:""},B={name:h.Black&&h.Black!=="?"?h.Black:"흑",rating:h.BlackElo&&h.BlackElo!=="?"?h.BlackElo:""};
-  const r=h.Result,wr=r==="1-0"?"win":r==="0-1"?"loss":r==="1/2-1/2"?"draw":"";
-  const res=me==="w"?wr:wr==="win"?"loss":wr==="loss"?"win":wr;
-  return {id:"paste",url:url||"",linkText,pgn,tc:h.TimeControl||"",rules:"chess",me,res,how:"",my:me==="w"?W:B,op:me==="w"?B:W,acc:null,setup:h.FEN||"",
-    title:`${W.name} vs ${B.name}${r&&r!=="*"?" · "+r:""}`};
-}
 function gameFromFen(f){const me=f.split(" ")[1];return {id:"fen",url:"",pgn:"",tc:"",rules:"chess",me,res:"",how:"",my:{name:me==="w"?"백":"흑",rating:""},op:{name:me==="w"?"흑":"백",rating:""},acc:null,setup:f,title:"포지션 분석"}}
 $("#go").onclick=async()=>{
   const t=$("#pgn").value.trim();if(!t){msg("붙여 넣은 게 없어요.");return}
   msg("");
-  const li=/lichess\.org\/(?:embed\/(?:game\/)?)?([A-Za-z0-9]{8})(?:[A-Za-z0-9]{4})?(\/black)?/.exec(t);
-  if(li&&t.length<120){
+  if(lichessLink(t)){
     msg("불러오는 중…");
-    try{const r=await fetch(`https://lichess.org/game/export/${li[1]}?clocks=true&evals=false`,{headers:{Accept:"application/x-chess-pgn"}});if(!r.ok)throw 0;
-      const g=gameFromPgn(await r.text(),"https://lichess.org/"+li[1],"리체스에서 보기",li[2]?"b":"w");if(!g)throw 0;msg("");window.openAnalysis(g)}
+    try{const g=await fromLichess(t);msg("");window.openAnalysis(g)}
     catch(e){msg("리체스 게임을 불러오지 못했어요.")}
     return;
   }
