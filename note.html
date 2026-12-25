@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>복기 노트 - 한 수</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pieces.css">
+<link rel="stylesheet" href="css/site.css?v=3">
+<style>
+.nb{background:var(--band);color:#242942;padding-top:24px}
+.nb h2{font-size:22px!important;margin:0 0 12px}
+.lnk{border:0;background:none;padding:6px 0;font:inherit;font-size:14px;color:#505A82;text-decoration:underline;cursor:pointer}
+.nerr{color:#242942;font-weight:700;margin:0 0 12px}.nerr:empty{display:none}
+textarea,.ninp{width:100%;border:1px solid #C4C9DC;border-radius:3px;background:#fff;color:#242942;font:inherit;padding:10px 12px}
+textarea:focus,.ninp:focus{border-color:#5C54D6;outline:none!important}
+/* 첫 화면 */
+.nhome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px 48px;margin-top:24px;align-items:start}
+.nr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #D5D9E8}
+.nr b,.nr small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr small{color:#505A82;font-size:13px}
+.nr .ab{padding:0 14px}
+.nq{margin-top:22px}.nq summary{cursor:pointer;font-weight:700;min-height:32px}
+.nq form{display:grid;gap:10px;margin-top:10px}.nq textarea{min-height:120px;font-size:14px}
+.nrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nrow .chip{min-height:42px}
+.nc{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid #C4C9DC;color:#242942;text-decoration:none}
+.nc:hover b{color:#5C54D6}
+.nc b{font-size:17px}.nc small{color:#505A82;font-size:13px}
+.nc p{grid-column:2/4;margin:2px 0 0;overflow-wrap:anywhere}
+/* 노트 */
+.ntop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:4px 0 14px}
+.ntop h1{font-size:clamp(22px,2.4vw,30px)!important;margin:0}
+.ntop span{color:#505A82;font-size:14px}.ntop .r{margin-left:auto;display:flex;gap:16px}
+.npage{--b:min(600px,calc(100vh - 330px));display:grid;grid-template-columns:max(380px,var(--b)) minmax(0,1fr);gap:20px 30px;align-items:start}
+.npage .ctl{grid-template-columns:repeat(6,minmax(0,1fr))}.npage .ctl button{font-size:15px;padding:0 2px}
+.npage .ctl [aria-pressed=true]{background:#242942!important;color:#EFF0F6!important;border-color:#242942!important}
+.nside{display:grid;gap:16px}
+.nh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:32px;margin-bottom:6px}
+.nh b{font:800 20px/1.3 "Inter","Pretendard",sans-serif}
+.nh span{color:#505A82;font-size:14px}.nh .dot{margin:0 4px 0 0}
+.nh .lnk{margin-left:auto}
+#nT,#nR{display:block;min-height:84px;resize:vertical;line-height:1.6}
+.nafter{margin-top:10px}.nafter label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.nbest{margin:0 0 10px;font-size:15px}
+.nbest button,.nmiss button{border:1px solid #C4C9DC;border-radius:3px;background:none;color:#242942;font:700 14px/1 "Inter","Pretendard",sans-serif;min-height:32px;padding:0 10px;cursor:pointer}
+.nbest button:hover,.nmiss button:hover{border-color:#242942}
+.nmiss{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px;border-top:1px solid #C4C9DC;font-size:14px}
+.nmiss span{margin-right:4px}
+.nmoves{max-height:380px;overflow:auto;border:1px solid #C4C9DC;border-radius:4px;font-size:15px;position:relative}
+.nmoves .mv{font-size:15px}
+.nmoves .mv.has:not(.on){font-weight:800;color:#5C54D6}
+.nmoves .gap{padding:6px 8px;color:#6A80B4}
+.ntext{display:block;width:100%;border:0;border-bottom:1px solid #D5D9E8;background:#fff;color:#242942;font:inherit;line-height:1.6;text-align:left;padding:8px 12px 8px 48px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
+.ntext i{display:block;font-style:normal;color:#5C54D6}
+.nvar{padding:6px 10px 6px 48px;border-bottom:1px solid #D5D9E8;font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+.nvar em{font-style:normal;color:#505A82}.nvar q{quotes:none;color:#242942}
+.nvar .vm.has:not(.on){font-weight:800;color:#5C54D6}
+.nsum label{display:block;font-weight:700;margin-bottom:6px}
+[hidden]{display:none!important}
+@media(max-width:960px){.nhome{grid-template-columns:minmax(0,1fr)}.npage{grid-template-columns:minmax(0,600px);justify-content:center}}
+@media(max-width:600px){header{position:static}.nb{padding-top:14px}.npage .ctl button{font-size:14px}.ntop .r{margin-left:0}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#EFF0F6">
+<link rel="apple-touch-icon" href="icons/app/apple-180.png">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/paper.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">한 수</a>
+    <nav aria-label="메뉴"><a href="puzzle.html">퍼즐</a><a href="stats.html">전적</a><a href="analysis.html">분석</a><a href="note.html" aria-current="page">복기</a><a href="opening.html">오프닝</a><a href="endgame.html">엔드게임</a><a href="learn.html">개념</a><a href="play.html">대국</a></nav>
+  </div>
+</header>
+<main>
+<section class="band nb">
+  <div class="wrap">
+    <p class="nerr" id="nErr" role="alert"></p>
+    <div id="home" hidden>
+      <h1>복기 노트</h1>
+      <div class="nhome">
+        <div>
+          <h2>최근 경기</h2>
+          <div id="recentG"></div>
+          <details class="nq"><summary>PGN으로 시작하기</summary>
+            <form id="pgnF"><textarea id="pgnT" spellcheck="false" placeholder="PGN 또는 리체스 게임 링크" aria-label="PGN 또는 리체스 게임 링크"></textarea>
+              <div class="nrow"><button type="button" class="chip" data-me="w" aria-pressed="true">내가 백</button><button type="button" class="chip" data-me="b" aria-pressed="false">내가 흑</button><button class="bgo">시작</button></div></form>
+          </details>
+        </div>
+        <div>
+          <h2>노트</h2>
+          <div id="notes"></div>
+          <button type="button" class="lnk" id="bk">백업 파일로 내보내기</button>
+        </div>
+      </div>
+    </div>
+    <div id="page" hidden>
+      <a class="lnk" href="note.html">← 복기 노트</a>
+      <div class="ntop"><h1 id="nTitle"></h1><span id="nInfo"></span><div class="r"><a class="lnk" id="nLink" target="_blank" rel="noopener"></a><button type="button" class="lnk" id="nDel">노트 지우기</button></div></div>
+      <div class="npage">
+        <div>
+          <div class="who" id="nwT"></div>
+          <div class="aboard"><div class="ab8" id="nb8" aria-label="복기 보드"></div><svg class="amarks" id="nmarks" viewBox="0 0 8 8" aria-hidden="true"></svg><div class="apromo" id="npromo"><div></div></div></div>
+          <div class="who" id="nwB"></div>
+          <div class="ctl" id="nCtl"><button data-go="first">처음</button><button data-go="prev">이전</button><button data-go="next">다음</button><button data-go="last">끝</button><button data-go="flip">뒤집기</button><button data-go="pen" aria-pressed="false">화살표</button></div>
+        </div>
+        <div class="nside">
+          <div>
+            <div class="nh"><b id="nMove"></b><span id="nTime"></span><button type="button" class="lnk" id="nWipe">그림 지우기</button></div>
+            <textarea id="nT" aria-label="코멘트"></textarea>
+            <div class="nafter" id="nAfter"><p class="nbest" id="nBest"></p><label for="nR">엔진을 보고 나서</label><textarea id="nR"></textarea></div>
+          </div>
+          <div class="lines"><div class="lh"><button type="button" class="engt" id="nEng" aria-pressed="false">엔진</button><span id="nDep"></span></div><div id="nLines"></div><div class="nmiss" id="nMiss"></div></div>
+          <div class="nmoves" id="nMoves"></div>
+          <div class="nsum"><label for="nSum">배운 점 한 줄</label><input class="ninp" id="nSum" autocomplete="off"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p><b>한 수</b></p>
+    <p>데이터 Chess.com 공개 API · 엔진 Stockfish (GPLv3) · 기물 cburnett (CC BY-SA 3.0)</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/games.js?v=1"></script>
+<script src="js/openings.js"></script>
+<script src="js/analysis.js?v=2"></script>
+<script src="js/board-marks.js?v=3"></script>
+<script src="js/note.js?v=1"></script>
+</body>
+</html>

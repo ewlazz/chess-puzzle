@@ -3,21 +3,8 @@ var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var S={site:(new URL(location.href).searchParams.get("site")==="li"?"li":"cc"),user:null,profile:null,stats:null,games:[],tc:"all",res:"all",col:"all",tab:(new URL(location.href).searchParams.get("tab")||"report"),shown:50,per:3,arch:null,cache:{},gid:null,scr:new URL(location.href).searchParams.get("tab")==="report"};
 {
-const API="https://api.chess.com/pub/";
+const {API,get,norm,normLi}=window.GAMES;
 const TC={bullet:"불릿",blitz:"블리츠",rapid:"래피드",daily:"데일리"};
-const DRAW=new Set(["agreed","repetition","stalemate","insufficient","50move","timevsinsufficient"]);
-const HOW={checkmated:"메이트",timeout:"시간",resigned:"기권",abandoned:"탈주",agreed:"합의",repetition:"반복",stalemate:"스테일메이트",insufficient:"기물 부족","50move":"50수",timevsinsufficient:"시간·기물 부족",kingofthehill:"킹 오브 더 힐",threecheck:"3체크",bughousepartnerlose:"파트너 패배"};
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function get(url){
-  for(let t=0;t<4;t++){
-    let r;try{r=await fetch(url)}catch(e){await sleep(800);continue}
-    if(r.status===429){await sleep(1500);continue}
-    if(r.status===404||r.status===410){const e=new Error("notfound");e.code=404;throw e}
-    if(!r.ok){await sleep(800);continue}
-    return r.json();
-  }
-  throw new Error("network");
-}
 const msg=t=>{$("#msg").textContent=t||""};
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
@@ -26,38 +13,6 @@ function tcLabel(tc){
   if(!tc)return "";if(tc.includes("/")){const s=+tc.split("/")[1];return s>=86400?Math.round(s/86400)+"일":Math.round(s/3600)+"시간"}
   const [b,i]=tc.split("+").map(Number);const base=b>=60?(b%60?(b/60).toFixed(1):b/60):b+"초";
   return i?`${base}+${i}`:(b>=60?base+"분":base);
-}
-function opening(g){
-  const u=g.eco||(/\[ECOUrl "([^"]+)"/.exec(g.pgn||"")||[])[1];if(!u)return {name:"",fam:""};
-  let s=decodeURIComponent(u.split("/openings/")[1]||"").split("...")[0].replace(/-\d+\..*$/,"").replace(/-/g," ").trim();
-  const w=s.split(" "),stop=["Defense","Opening","Game","Gambit","Attack","System","Countergambit","Variation"];
-  let k=w.findIndex(x=>stop.includes(x));const fam=k>=0?w.slice(0,k+1).join(" "):s;
-  return {name:s,fam};
-}
-function norm(g,user){
-  const me=g.white.username.toLowerCase()===user?"w":"b",my=me==="w"?g.white:g.black,op=me==="w"?g.black:g.white;
-  const abort=/abort/.test(my.result+op.result);/* 중단: 레이팅 반영 없이 끝난 판 */
-  const res=abort?"abort":my.result==="win"?"win":DRAW.has(my.result)?"draw":"loss";
-  const how=abort?"중단":HOW[res==="win"?op.result:my.result]||(res==="win"?op.result:my.result);
-  const o=opening(g);
-  const sd=/\[UTCDate "(\d+)\.(\d+)\.(\d+)"\]/.exec(g.pgn||""),stt=/\[UTCTime "(\d+):(\d+):(\d+)"\]/.exec(g.pgn||"");
-  const start=sd&&stt?Date.UTC(+sd[1],+sd[2]-1,+sd[3],+stt[1],+stt[2],+stt[3])/1000:null;
-  return {start,id:g.uuid,url:g.url,pgn:g.pgn,eco:g.eco,term:abort?"aborted":res==="win"?op.result:my.result,tc:g.time_control,tclass:g.time_class,rated:g.rated,rules:g.rules,end:g.end_time,me,res,how,
-    my:{name:my.username,rating:my.rating},op:{name:op.username,rating:op.rating},
-    open:o.name,fam:o.fam,acc:g.accuracies?{me:g.accuracies[me==="w"?"white":"black"],op:g.accuracies[me==="w"?"black":"white"]}:null,setup:g.initial_setup};
-}
-/* 리체스: 공개 API (프로필, 게임 NDJSON) */
-const LIS={bullet:"bullet",blitz:"blitz",rapid:"rapid",classical:"rapid",correspondence:"daily",ultraBullet:"bullet"};
-const LHOW={mate:"메이트",resign:"기권",outoftime:"시간",timeout:"탈주",stalemate:"스테일메이트",draw:"합의",cheat:"부정",variantEnd:"규칙"};
-function normLi(g,user){
-  const W=g.players.white,B=g.players.black,wn=(W.user&&W.user.name||"").toLowerCase(),me=wn===user?"w":"b",my=me==="w"?W:B,op=me==="w"?B:W;
-  const abort=g.status==="aborted"||g.status==="noStart";
-  const res=abort?"abort":!g.winner?"draw":(g.winner==="white")===(me==="w")?"win":"loss";
-  const on=g.opening&&g.opening.name||"",fam=on.split(":")[0].trim();
-  const cl=g.clock?`${g.clock.initial}+${g.clock.increment}`:g.daysPerTurn?`1/${g.daysPerTurn*86400}`:"";
-  return {start:Math.round(g.createdAt/1000),id:"li-"+g.id,url:"https://lichess.org/"+g.id+(me==="b"?"/black":""),linkText:"리체스에서 보기",pgn:g.pgn,eco:"",term:g.status,tc:cl,tclass:LIS[g.speed]||g.speed,rated:g.rated,rules:g.variant==="standard"?"chess":g.variant,end:Math.round((g.lastMoveAt||g.createdAt)/1000),me,res,
-    how:abort?"중단":LHOW[g.status]||g.status,my:{name:(my.user&&my.user.name)||"익명",rating:my.rating||""},op:{name:(op.user&&op.user.name)||(op.aiLevel?"Stockfish "+op.aiLevel:"익명"),rating:op.rating||""},
-    open:on,fam,acc:my.analysis&&op.analysis&&my.analysis.accuracy!=null?{me:my.analysis.accuracy,op:op.analysis.accuracy}:null};
 }
 async function liGames(user,since,t){
   const u=`https://lichess.org/api/games/user/${encodeURIComponent(user)}?pgnInJson=true&clocks=true&opening=true&accuracy=true&perfType=ultraBullet,bullet,blitz,rapid,classical,correspondence${since?"&since="+since:"&max=3000"}`;
@@ -207,9 +162,9 @@ function renderGames(){
       <span class="how">${esc(g.how)}</span><span class="op" title="${esc(g.open)}">${esc(g.open)||"–"}</span>
       <span class="acc">${acc}</span><span class="dt">${pad(d.getMonth()+1)}.${pad(d.getDate())}</span>
       <div class="mline"><span>${tcIcon(g.tclass)}${TC[g.tclass]||g.tclass} ${tcLabel(g.tc)}</span><span>${esc(g.how)}</span>${g.acc&&g.acc.me!=null?`<span>정확도 ${g.acc.me.toFixed(1)}</span>`:""}<span>${pad(d.getMonth()+1)}.${pad(d.getDate())}</span>${g.open?`<span>${esc(g.open)}</span>`:""}</div>
-      <button class="ab" data-i="${i}">분석</button></div>`}).join("")||'<p class="empty">게임이 없어요.</p>';
+      <div class="gact"><button class="ab" data-i="${i}">분석</button>${g.rules&&g.rules!=="chess"?"":`<button class="ab" data-n="${i}">복기</button>`}</div></div>`}).join("")||'<p class="empty">게임이 없어요.</p>';
   $("#more").hidden=l.length<=S.shown;
-  $("#glist").onclick=e=>{const b=e.target.closest(".ab");if(b)window.openAnalysis(l[+b.dataset.i])};
+  $("#glist").onclick=e=>{const b=e.target.closest(".ab");if(!b)return;if(b.dataset.n)window.openNote(l[+b.dataset.n]);else window.openAnalysis(l[+b.dataset.i])};
 }
 $("#more").onclick=()=>{S.shown+=50;renderGames()};
 /* 통계 */

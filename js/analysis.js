@@ -1,6 +1,6 @@
 /* 한 판 분석: 수순 재생, 엔진 라인, 변화수 두기, 수 분류·정확도 */
 {
-if(!document.getElementById("ana"))document.body.insertAdjacentHTML("beforeend",'<div class="ana" id="ana" role="dialog" aria-label="게임 분석"> <div class="ahead"><b id="aTitle"></b><a id="aLink" href="#" target="_blank" rel="noopener">체스닷컴에서 보기</a><button class="x" id="aClose" aria-label="닫기">닫기</button></div> <div class="alay"> <div> <div class="who" id="wTop"></div> <div class="bwrap2"> <div class="evb" id="evb"><i id="evbW"></i><span id="evbT"></span></div> <div class="aboard"><div class="ab8" id="ab8" role="grid" aria-label="분석 보드"></div><svg class="amarks" id="amarks" viewBox="0 0 8 8" aria-hidden="true"></svg><div class="apromo" id="apromo"><div id="apromoRow"></div></div></div> </div> <div class="who" id="wBot"></div> <div class="ctl"><button id="cFirst" aria-label="처음">처음</button><button id="cPrev" aria-label="이전">이전</button><button id="cNext" aria-label="다음">다음</button><button id="cLast" aria-label="마지막">끝</button><button id="cFlip" aria-label="보드 뒤집기">뒤집기</button></div> <div class="gfig" id="gfig"><svg id="gsvg"></svg></div> </div> <div class="side"> <div><div class="prog"><i id="prog"></i></div><p class="ast" id="ast"></p></div> <div class="acc2" id="acc2"></div> <div class="lines"><div class="lh"><button class="engt" id="engT" aria-pressed="true">엔진</button><span id="ldep"></span></div><div id="lbody"></div></div> <div class="cur" id="cur"></div> <div class="mlist" id="mlist"></div> <table class="cls" id="cls"></table> </div> </div> </div>');
+if(!document.getElementById("ana"))document.body.insertAdjacentHTML("beforeend",'<div class="ana" id="ana" role="dialog" aria-label="게임 분석"> <div class="ahead"><b id="aTitle"></b><a id="aLink" href="#" target="_blank" rel="noopener">체스닷컴에서 보기</a><button class="x" id="aNote">복기 노트</button><button class="x" id="aClose" aria-label="닫기">닫기</button></div> <div class="alay"> <div> <div class="who" id="wTop"></div> <div class="bwrap2"> <div class="evb" id="evb"><i id="evbW"></i><span id="evbT"></span></div> <div class="aboard"><div class="ab8" id="ab8" role="grid" aria-label="분석 보드"></div><svg class="amarks" id="amarks" viewBox="0 0 8 8" aria-hidden="true"></svg><div class="apromo" id="apromo"><div id="apromoRow"></div></div></div> </div> <div class="who" id="wBot"></div> <div class="ctl"><button id="cFirst" aria-label="처음">처음</button><button id="cPrev" aria-label="이전">이전</button><button id="cNext" aria-label="다음">다음</button><button id="cLast" aria-label="마지막">끝</button><button id="cFlip" aria-label="보드 뒤집기">뒤집기</button></div> <div class="gfig" id="gfig"><svg id="gsvg"></svg></div> </div> <div class="side"> <div><div class="prog"><i id="prog"></i></div><p class="ast" id="ast"></p></div> <div class="acc2" id="acc2"></div> <div class="lines"><div class="lh"><button class="engt" id="engT" aria-pressed="true">엔진</button><span id="ldep"></span></div><div id="lbody"></div></div> <div class="cur" id="cur"></div> <div class="mlist" id="mlist"></div> <table class="cls" id="cls"></table> </div> </div> </div>');
 const F="abcdefgh",ENG="engine/stockfish-19-lite-single.js";
 const CL={
   brilliant:{l:"탁월",i:"brilliant",c:"#1bada6"},great:{l:"유일",i:"great",x:"svg",c:"#749BBF"},
@@ -412,6 +412,10 @@ window.batchAnalyse=async function(game,cmd,onStep,alive){
   X.puzzles=mistakePuzzles(X);X.winPct=winPct;
   return X;
 };
+/* 복기 노트로: 경기를 넘기고 note.html을 연다 */
+window.openNote=function(game){try{sessionStorage.setItem("hansu-note-new",JSON.stringify(game))}catch(e){}location.href="note.html?new=1"};
+/* 복기 노트가 같은 엔진과 표시를 쓴다 */
+window.ANA={engine:n=>new Eng(n),parse,whiteCp,evalText,CL,clIco,uciObj};
 window.openAnalysis=function(game,ply){
   run++;Main.stop();
   if(game.rules&&game.rules!=="chess"){const m=document.getElementById("msg");if(m)m.textContent="일반 체스만 분석할 수 있어요.";return}
@@ -420,7 +424,7 @@ window.openAnalysis=function(game,ply){
   V=null;N={v:false,i:ply!=null?Math.min(ply,p.fens.length-1):p.fens.length-1};sel=null;marks.clear();circ.clear();L.fen=null;
   const RL={win:"승",loss:"패",draw:"무",abort:"중단"};
   $("#aTitle").textContent=game.title||`${game.my.name} vs ${game.op.name} · ${RL[game.res]} · ${game.how}`;
-  $("#aLink").hidden=!game.url;if(game.url)$("#aLink").href=game.url;$("#aLink").textContent=game.linkText||"체스닷컴에서 보기";$("#prog").style.width="0";$("#ast").textContent="";
+  $("#aLink").hidden=!game.url;if(game.url)$("#aLink").href=game.url;$("#aLink").textContent=game.linkText||"체스닷컴에서 보기";$("#aNote").hidden=!p.moves.length;$("#prog").style.width="0";$("#ast").textContent="";
   $("#engT").setAttribute("aria-pressed",engOn);
   $("#ana").classList.add("on");document.body.style.overflow="hidden";
   if(!["paste","fen","play"].includes(game.id)){try{const u=new URL(location.href);u.searchParams.set("game",game.id);history.replaceState(null,"",u)}catch(e){}}
@@ -428,7 +432,7 @@ window.openAnalysis=function(game,ply){
 };
 function close(){run++;Main.stop();if(Live.ready)Live.stop();clearTimeout(liveT);A=null;V=null;$("#ana").classList.remove("on");$("#apromo").classList.remove("on");document.body.style.overflow="";
   try{const u=new URL(location.href);u.searchParams.delete("game");history.replaceState(null,"",u)}catch(e){}}
-$("#aClose").onclick=close;
+$("#aClose").onclick=close;$("#aNote").onclick=()=>A&&openNote(A.game);
 const step=d=>{if(!A)return;nav(N.v,N.i+d)};
 $("#cFirst").onclick=()=>A&&nav(false,0);$("#cPrev").onclick=()=>step(-1);$("#cNext").onclick=()=>step(1);
 $("#cLast").onclick=()=>{if(!A)return;N.v?nav(true,V.moves.length):nav(false,A.fens.length-1)};

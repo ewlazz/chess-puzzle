@@ -55,9 +55,9 @@ window.staleMarks=(g,xy)=>{
     +pins.map(p=>arrow(name(p.f,p.r),name(king.f,king.r),"#242942",{op:.5})).join("")
     +far.map(a=>arrow(name(a.p.f,a.p.r),a.s,"#5C54D6",{gap:.2})).join("");
 };
-/* 오른쪽 버튼 화살표·칸 표시. 엔드게임과 오프닝 책 보드가 쓴다.
-   sqAt: 화면 좌표 → 칸 이름, xy: 칸 이름 → 가운데 좌표, render: 보드 다시 그리기 */
-window.userMarks=({board,sqAt,xy,render})=>{
+/* 오른쪽 버튼 화살표·칸 표시. 엔드게임, 오프닝 책, 복기 노트 보드가 쓴다.
+   sqAt: 화면 좌표 → 칸 이름, xy: 칸 이름 → 가운데 좌표, render: 보드 다시 그리기, pen: true면 왼쪽 버튼과 손가락으로도 그린다 */
+window.userMarks=({board,sqAt,xy,render,pen=()=>false})=>{
   const COLS={n:["#5C54D6","#6A80B4"],s:["#505A82","#505A82"],c:["#242942","#5C54D6"],a:["#6A80B4","#6A80B4"]};
   const arrows=new Map(),squares=new Map();let from=null,cols,pid;
   const toggle=(map,key,color)=>{if(map.get(key)===color)map.delete(key);else map.set(key,color)};
@@ -74,13 +74,19 @@ window.userMarks=({board,sqAt,xy,render})=>{
     /* 표시를 그리기 시작하는 누름이면 true. 맥에서는 Ctrl+클릭도 오른쪽 버튼이다 */
     down(e){
       const mac=e.button===0&&e.ctrlKey&&/Mac/i.test(navigator.platform),s=sqAt(e.clientX,e.clientY);
-      if(!s||e.button!==2&&!mac)return false;
+      if(!s||e.button!==2&&!mac&&!pen())return false;
       e.preventDefault();try{board.setPointerCapture(e.pointerId)}catch(_){}
       from=s;pid=e.pointerId;cols=COLS[e.shiftKey?"s":!mac&&(e.ctrlKey||e.metaKey)?"c":e.altKey?"a":"n"];
       return true;
     },
     /* 지운 것이 있으면 true */
     clear(){const had=arrows.size+squares.size>0;arrows.clear();squares.clear();return had},
+    /* 저장했다가 다시 그릴 때: {a:[["e2e4",색]],s:[["e4",색]]}, 없으면 null */
+    get:()=>arrows.size+squares.size?{a:[...arrows],s:[...squares]}:null,
+    set(d){
+      const put=(map,list,key)=>{map.clear();(list||[]).forEach(([k,c])=>{if(key.test(k)&&/^#[0-9a-f]{6}$/i.test(c))map.set(k,c)})};
+      put(arrows,d?.a,/^([a-h][1-8]){2}$/);put(squares,d?.s,/^[a-h][1-8]$/);
+    },
     square:s=>squares.has(s)?`<span class="mk" style="background:${squares.get(s)}"></span>`:"",
     svg:()=>Array.from(arrows,([k,color])=>boardArrow(xy(k.slice(0,2)),xy(k.slice(2)),color)).join("")
   };
