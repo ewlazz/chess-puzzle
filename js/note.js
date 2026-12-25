@@ -2,7 +2,8 @@
 /* 복기 노트: 내 경기를 넘기며 수마다 코멘트, 화살표, 변화를 남기고 나중에 엔진과 비교한다.
    노트 하나가 localStorage의 hansu-note-<id> 하나다. hansu-로 시작하므로 기록 내보내기에 같이 들어간다.
    {id, made, upd, game, eng: 엔진을 켰는지, sum: 배운 점,
-    c: {자리: {t: 코멘트, r: 엔진을 본 뒤의 코멘트, d: 화살표와 칸 표시}},
+    c: {자리: {t: 코멘트, r: 엔진을 본 뒤의 코멘트, d: 화살표와 칸 표시, p: 1이면 글에 판을 넣는다}},
+    g: [[a, b]…]  a번째 수부터 b번째 수까지의 GIF,
     v: [{at, m: [san…]}]  at번째 수까지 둔 자리에서 갈라진 변화,
     e: {ev, best, cls}  엔진 분석 결과}
    자리 이름은 본 수순이면 "12"(12번째 수를 둔 뒤), 변화면 "12:Nf3_d5" */
@@ -164,6 +165,7 @@ function panel(){
     if(m)h+=` · 최선 <button type="button" data-best="${b}">${esc(m.san)}</button>`;
   }
   $("#nBest").innerHTML=h;$("#nBest").hidden=!h;
+  $("#nPic").textContent=c.p?"글에서 판 빼기":"글에 판 넣기";
 }
 $("#nBest").onclick=e=>{const b=e.target.closest("[data-best]");if(b){P={at:P.at-1,line:null,i:0};enter(uciObj(b.dataset.best),true)}};
 $("#nT").oninput=e=>{put(key(),{t:e.target.value.trim()?e.target.value:""});moves();missed()};
@@ -172,7 +174,8 @@ $("#nSum").oninput=e=>{N.sum=e.target.value;save()};
 $("#nWipe").onclick=()=>{draw.clear();put(key(),{d:null});board();moves()};
 
 /* 코멘트나 그림이 있는 수에 붙는 표시. 글은 그 수로 가면 코멘트 칸에 나온다 */
-const mark=k=>N.c[k]?'<svg class="nmk" viewBox="0 0 16 16" role="img" aria-label="코멘트 있음"><path d="M2 2h12v9H8l-3.5 3.5V11H2z"/></svg>':"";
+const mark=k=>at(k).t||at(k).r||at(k).d?'<svg class="nmk" viewBox="0 0 16 16" role="img" aria-label="코멘트 있음"><path d="M2 2h12v9H8l-3.5 3.5V11H2z"/></svg>':"";
+$("#nPic").onclick=()=>{put(key(),{p:at(key()).p?0:1});panel()};
 /* 수순. 변화는 그 줄 아래에 */
 function moves(){
   const here=key();let h="",wait="",row=null;
@@ -257,7 +260,7 @@ $("#nCtl").onclick=e=>{
 addEventListener("keydown",e=>{
   if(!N||e.ctrlKey||e.metaKey||e.altKey||drag)return;
   if(e.target.closest?.("input,select,textarea")){if(e.key==="Escape")e.target.blur();return}
-  if($("#ana").classList.contains("on"))return;
+  if($("#ana").classList.contains("on")||reading)return;
   if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}else if(e.key==="ArrowRight"){step(1);e.preventDefault()}
 });
 const drop=()=>{floatEl?.remove();floatEl=null;document.body.classList.remove("grabbing")};
@@ -363,6 +366,108 @@ function compare(){$("#nEng").setAttribute("aria-pressed",String(!!N.eng));board
   moves();missed();look()}
 $("#nEng").onclick=()=>{N.eng=!N.eng;save();compare();if(N.eng)scan()};
 
+/* ── 그림과 GIF ── 글에는 고른 것만 나온다 */
+const moveName=i=>i?numOf(G.fens[i-1],G.moves[i-1].san):"시작";
+function frame(k){
+  const [i,sans]=k.split(":"),d=at(k).d;
+  if(!sans)return {fen:G.fens[i],mv:G.moves[i-1],d,cap:moveName(Number(i))};
+  const g=new Chess(G.fens[i]);let mv,prev;
+  for(const x of sans.split("_")){prev=g.fen();mv=g.move(x)}
+  return {fen:g.fen(),mv,d,cap:numOf(prev,mv.san)};
+}
+/* 만든 그림은 판 모양이 같으면 다시 만들지 않는다 */
+const made=new Map();
+function image(kind,frames){
+  const id=kind+orient+document.documentElement.style.cssText+JSON.stringify(frames);
+  if(!made.has(id))made.set(id,boardImage[kind](kind==="gif"?frames:frames[0],orient).then(b=>URL.createObjectURL(b)));
+  return made.get(id);
+}
+const range=([a,b])=>`${moveName(a)} ~ ${moveName(b)}`;
+const gifFrames=([a,b])=>Array.from({length:b-a+2},(_,j)=>frame(String(a-1+j)));
+/* 그림 자리를 먼저 놓고 다 만들어지면 채운다 */
+function figure(kind,frames,name,tools){
+  const el=document.createElement("figure");el.className="nfig";
+  el.innerHTML=`<div class="nimg">만드는 중</div><figcaption><b>${kind==="gif"?esc(name):""}</b><a class="lnk" hidden>저장</a>${tools}</figcaption>`;
+  image(kind,frames).then(url=>{
+    const im=new Image();im.src=url;im.alt=name;im.width=560;im.height=604;el.firstChild.replaceWith(im);
+    const a=el.querySelector("a");a.href=url;a.download=`${N.game.op.name} ${name}.${kind}`.replace(/[\\/:*?"<>|]/g,"");a.hidden=false;
+  }).catch(()=>{el.firstChild.textContent="그림을 만들지 못했다."});
+  return el;
+}
+const gifFig=x=>figure("gif",gifFrames(x),range(x),`<button type="button" class="lnk" data-ungif="${x.join("-")}">지우기</button>`);
+function ungif(e){
+  const id=e.target.closest("[data-ungif]")?.dataset.ungif;if(!id)return false;
+  N.g=N.g.filter(x=>x.join("-")!==id);save();return true;
+}
+let shown="";
+function gifs(){
+  $("#nGifs").innerHTML=N.g.map(x=>`<button type="button" class="chip" data-gif="${x.join("-")}" aria-pressed="${x.join("-")===shown}">${esc(range(x))}</button>`).join("");
+  const x=N.g.find(x=>x.join("-")===shown);$("#nGifV").replaceChildren(...(x?[gifFig(x)]:[]));
+}
+$("#nGif").ontoggle=()=>{
+  if(!$("#nGif").open)return;
+  const opts=G.moves.map((_,i)=>`<option value="${i+1}">${esc(moveName(i+1))}</option>`).join(""),from=Math.min(Math.max(P.at,1),G.moves.length);
+  $("#gA").innerHTML=$("#gB").innerHTML=opts;$("#gA").value=from;$("#gB").value=Math.min(from+5,G.moves.length);
+};
+$("#gGo").onclick=()=>{
+  const x=[Number($("#gA").value),Number($("#gB").value)].sort((a,b)=>a-b);shown=x.join("-");
+  if(!N.g.some(y=>y.join("-")===shown)){N.g.push(x);N.g.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);save()}
+  gifs();
+};
+$("#nGifs").onclick=e=>{const b=e.target.closest("[data-gif]");if(b){shown=shown===b.dataset.gif?"":b.dataset.gif;gifs()}};
+$("#nGifV").onclick=e=>{if(ungif(e))gifs()};
+
+/* ── 글로 읽기 ── 수순은 이어서 쓰고, 코멘트와 고른 그림이 있는 수에서 문단을 나눈다 */
+let reading=false;
+function read(){
+  const el=$("#nRead"),out=[];let run=[];
+  const add=(tag,cls,html)=>{const x=document.createElement(tag);x.className=cls;x.innerHTML=html;out.push(x)};
+  const close=()=>{if(run.length){add("p","rmv",run.join(" "));run=[]}};
+  /* 한 자리: 수, 그림, 글 */
+  const spot=(k,name,sub)=>{
+    const c=at(k);close();
+    add("h3",sub?"sub":"",`<button type="button" data-k="${esc(k)}">${esc(name)}</button>${c.p?"":`<button type="button" class="lnk" data-pic="${esc(k)}">판 넣기</button>`}`);
+    if(c.p)out.push(figure("png",[frame(k)],name,`<button type="button" class="lnk" data-pic="${esc(k)}">빼기</button>`));
+    if(c.t)add("p",sub?"rt sub":"rt",esc(c.t));
+    if(c.r)add("p",sub?"rt ra sub":"rt ra",`<small>엔진을 보고 나서</small>${esc(c.r)}`);
+  };
+  const has=k=>at(k).t||at(k).r||at(k).p;
+  if(has("0"))spot("0","시작");
+  G.moves.forEach((m,i)=>{
+    const G2=N.g.filter(x=>x[0]===i+1);if(G2.length){close();G2.forEach(x=>out.push(gifFig(x)))}
+    const k=String(i+1);
+    if(has(k))spot(k,moveName(i+1));
+    else run.push(esc(turn(i)==="w"||!run.length?moveName(i+1):m.san));
+    const seen=new Set();
+    N.v.filter(v=>v.at===i).forEach(v=>v.m.forEach((_,j)=>{
+      const vk=keyOf(i,v.m.slice(0,j+1));if(!has(vk)||seen.has(vk))return;
+      seen.add(vk);
+      const g=new Chess(G.fens[i]);spot(vk,v.m.slice(0,j+1).map((s,n)=>{const f=g.fen();g.move(s);return n&&f.split(" ")[1]==="b"?s:numOf(f,s)}).join(" "),true);
+    }));
+  });
+  close();
+  if(N.sum)add("p","rsum",`<small>배운 점</small>${esc(N.sum)}`);
+  el.replaceChildren(...out);
+}
+$("#nRead").onclick=e=>{
+  const pic=e.target.closest("[data-pic]")?.dataset.pic,k=e.target.closest("[data-k]")?.dataset.k;
+  if(pic!==undefined){put(pic,{p:at(pic).p?0:1});read();return}
+  if(k!==undefined){
+    const [i,sans]=k.split(":"),m=sans?sans.split("_"):null;view(false);
+    /* 변화는 끝까지 넘길 수 있게 그 수가 든 줄로 */
+    const v=m&&N.v.find(v=>v.at===Number(i)&&m.every((s,j)=>v.m[j]===s));
+    go({at:Number(i),line:v?v.m:null,i:v?m.length:0});scrollTo({top:0});return;
+  }
+  if(ungif(e))read();
+};
+function view(on){
+  reading=on;
+  $("#nWrite").hidden=on;$("#nRead").hidden=!on;
+  document.querySelectorAll("#nTabs button").forEach(b=>b.setAttribute("aria-selected",String((b.dataset.v==="read")===on)));
+  if(on){if(Live.ready)Live.stop();clearTimeout(liveT);L={fen:null,lines:[]};read()}else{panel();gifs();look()}
+}
+$("#nTabs").onclick=e=>{const b=e.target.closest("button");if(b)view(b.dataset.v==="read")};
+
 /* 지우기는 한 번 더 눌러야 한다 */
 $("#nDel").onclick=e=>{
   const b=e.target;
@@ -370,7 +475,7 @@ $("#nDel").onclick=e=>{
   clearTimeout(saveT);saveT=0;localStorage.removeItem(KEY+N.id);N=null;location.href="note.html";
 };
 function open(n){
-  N=n;G=parse(N.game);saved=!!readNote(N.id);orient=N.game.me==="b"?"b":"w";
+  N=n;N.g=N.g||[];G=parse(N.game);saved=!!readNote(N.id);orient=N.game.me==="b"?"b":"w";
   const g=N.game;
   $("#page").hidden=false;$("#nDel").hidden=!saved;
   document.title=`${g.op.name} 복기 - 한 수`;
@@ -378,12 +483,12 @@ function open(n){
   $("#nInfo").textContent=[RL[g.res],g.how,g.end&&day(g.end*1000)].filter(Boolean).join(" · ");
   $("#nLink").hidden=!/^https:\/\//.test(g.url||"");if(!$("#nLink").hidden){$("#nLink").href=g.url;$("#nLink").textContent=g.linkText||"체스닷컴에서 보기"}
   $("#nSum").value=N.sum||"";
-  go({at:0,line:null,i:0});compare();if(N.eng)scan();
+  go({at:0,line:null,i:0});compare();gifs();if(N.eng)scan();
 }
 function fresh(game){
   const id=noteId(game),old=readNote(id);if(old){history.replaceState(null,"","note.html?id="+encodeURIComponent(id));return old}
   const g={};["id","url","linkText","pgn","eco","tc","tclass","rules","end","me","res","how","my","op","setup"].forEach(k=>{if(game[k]!=null&&game[k]!=="")g[k]=game[k]});
-  return {id,made:Date.now(),upd:Date.now(),game:g,eng:false,sum:"",c:{},v:[]};
+  return {id,made:Date.now(),upd:Date.now(),game:g,eng:false,sum:"",c:{},v:[],g:[]};
 }
 const q=new URL(location.href).searchParams;
 let n=null;
