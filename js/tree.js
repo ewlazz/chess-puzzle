@@ -60,7 +60,7 @@ function squares({fen,m},big){
   }).join("");
 }
 /* line: 판에 놓인 수순. 고른 가지의 수순이지만 판에서 직접 두면 달라진다. at: 그중 지금 보는 자리 */
-const bEl=$("#tb8"),S={cur:null,line:[],at:0,timer:0,sel:null,arrows:[]};let drag=null,floatEl=null;
+const bEl=$("#tb8"),S={cur:null,game:null,line:[],at:0,timer:0,sel:null,arrows:[]};let drag=null,floatEl=null;
 const xy=s=>{const f=F.indexOf(s[0]),r=Number(s[1]);return SIDE==="w"?[f+.5,8.5-r]:[7.5-f,r-.5]};
 const sqAt=(x,y)=>{const b=bEl.getBoundingClientRect(),c=Math.floor((x-b.left)/b.width*8),r=Math.floor((y-b.top)/b.height*8);return c<0||c>7||r<0||r>7?null:order[r*8+c]};
 const draw=userMarks({board:bEl,sqAt,xy,render:()=>board()});
@@ -69,12 +69,14 @@ function board(slide,back){
   marks();
   if(slide)slideMove(bEl,slide,back);
   document.querySelectorAll("#tLine button").forEach(b=>b.classList.toggle("on",Number(b.dataset.at)===S.at));
+  /* 긴 기보에서는 지금 수가 보이게 */
+  const on=$("#tLine .on"),box=$("#tLine");if(on&&S.game)box.scrollTop=on.offsetTop-box.offsetTop-box.clientHeight/2+on.clientHeight/2;
   /* 판이 고른 자리를 벗어나 있으면 가지로 가는 선을 흐리게 */
   $("#tLinks").classList.toggle("off",S.line[S.at].fen!==S.cur.line.at(-1).fen);
 }
 /* 많이 둔 수 셋은 화살표로, 첫째가 진하다. 직접 그린 화살표는 그 위에 */
 function marks(){$("#tmarks").innerHTML=S.arrows.map((m,i)=>boardArrow(xy(m.from),xy(m.to),"#5C54D6",{op:i?.4:.85})).reverse().join("")+draw.svg()}
-const moves=()=>{$("#tLine").innerHTML=S.line.slice(1).map((x,i)=>`<button data-at="${i+1}">${esc((i%2?"":`${i/2+1}.`)+x.m.san)}</button>`).join(" ")};
+const moves=()=>{$("#tLine").innerHTML=S.line.slice(1).map((x,i)=>`<button data-at="${i+1}">${esc((i%2?"":`${i/2+1}.`)+x.m.san)}</button>`).join(" ");if(S.game)$("#tNav [data-go=back]").hidden=S.line===S.game.line};
 function show(at){
   const d=at-S.at,m=S.line[d>0?at:S.at].m;
   S.at=at;S.sel=null;draw.clear();
@@ -94,9 +96,35 @@ const halt=()=>{clearTimeout(S.timer);S.timer=0};
 const wide=matchMedia("(min-width:701px)"),side=matchMedia("(min-width:1241px)"),now=$(".tnow");
 let open=false;try{open=localStorage.getItem("hansu-tree-info")==="1"}catch(e){}
 const panel=positionPanel({engine:$("#tEng"),stats:$("#tStat"),
+  power:$("#tPower"),onGame:watch,
   onLine:sans=>{halt();sans.forEach((san,i)=>enter(san,true,i<sans.length-1))},
   onArrows:a=>{S.arrows=a;if(S.cur)marks()},
   beforeLogin:()=>{try{sessionStorage.setItem(AT+"-back","1")}catch(e){}}});
+/* 고수 경기: 지금 자리부터 끝까지 넘겨 본다. 다른 수를 둬도 원래 기보로 돌아올 수 있다 */
+function watch(g){
+  halt();S.game=g;S.line=g.line;S.at=g.at;S.sel=null;S.arrows=[];draw.clear();
+  heading();board();panel.watch(g.id);look();
+  scrollTo({top:0});
+}
+function unwatch(){
+  halt();S.game=null;S.line=S.cur.line;S.at=S.line.length-1;S.sel=null;S.arrows=[];draw.clear();
+  heading();board();panel.watch(null);look();place();
+}
+function heading(){
+  const n=S.cur,g=S.game;
+  now.classList.toggle("game",!!g);$(".twrap").classList.toggle("watching",!!g);
+  $("#tTitle").textContent=g?[g.white,g.black].map(x=>x.split(",")[0]).join(" 대 "):n.ko||n.d.ko||label(n);
+  $("#tEvent").textContent=g?`${g.event} · ${g.res}`:"";
+  $("#tMore").innerHTML=g?"":more(n.lessons);
+  moves();
+}
+$("#tNav").onclick=e=>{
+  const k=e.target.closest("button")?.dataset.go;if(!k)return;
+  if(k==="close"){unwatch();return}
+  if(k==="back"){const g=S.game;let i=0;while(S.line[i+1]&&i<S.at&&S.line[i+1].fen===g.line[i+1]?.fen)i++;halt();S.line=g.line;S.at=i;S.sel=null;draw.clear();moves();board();look();return}
+  const at={first:0,prev:S.at-1,next:S.at+1,last:S.line.length-1}[k];
+  if(S.line[at]&&at!==S.at){halt();show(at)}
+};
 const look=()=>{if(wide.matches||open)panel.set(S.line[S.at].fen);else panel.off()};
 function fold(){now.classList.toggle("open",open);$("#tInfo").setAttribute("aria-expanded",String(open));look()}
 $("#tInfo").onclick=()=>{open=!open;try{localStorage.setItem("hansu-tree-info",open?"1":"0")}catch(e){}fold()};
@@ -110,6 +138,7 @@ function enter(mv,slide,quiet){
   S.at++;S.sel=null;draw.clear();S.arrows=[];moves();board(slide&&m);
   if(quiet)return;
   play(snd(m));
+  if(S.game){look();return}
   const n=S.cur.kids.find(k=>spot(k)===spot({line:[S.line[S.at]]}))||NODES.find(sameLine);
   if(n&&n!==S.cur)location.hash=n.key;else look();
 }
@@ -164,7 +193,7 @@ const more=L=>!L.length?"":L.length===1?`<a class="tdet" href="${L[0].href}">자
 /* 한 줄에 놓을 판의 수와 크기를 정하고 위 판에서 선을 긋는다 */
 function place(){
   const N=S.cur.kids.length,svg=$("#tLinks");
-  svg.style.display=N?"":"none";if(!N)return;
+  svg.style.display=N?"":"none";if(!N||S.game)return;
   const W=box.clientWidth,phone=W<660,gap=phone?12:24,fit=phone?2:W<960?3:4,per=N>fit?N<7?Math.min(3,fit):fit:Math.max(N,phone?2:1);
   const w=Math.min(300,(W-gap*(per-1))/per),x0=(W-(w*per+gap*(per-1)))/2,H=svg.clientHeight,up=bEl.getBoundingClientRect(),under=side.matches;
   /* 판 밑에 통계가 오는 폭에서는 선이 표를 지나지 않게 표 아래 가운데서 시작한다 */
@@ -177,11 +206,10 @@ function pick(n,first){
   halt();drag=null;drop();
   /* 두 가지가 갈라진 자리까지 되돌린 뒤 거기서부터 둔다 */
   let same=0;if(old)while(same+1<old.length&&same+1<n.line.length&&old[same+1].fen===n.line[same+1].fen)same++;
+  if(S.game){S.game=null;panel.watch(null)}
   S.cur=n;S.line=n.line;S.sel=null;S.arrows=[];draw.clear();
   $("#tPath").innerHTML=n.path.map(p=>`<a href="${href(p)}"${p===n?' aria-current="page"':""}>${esc(p===ROOT?p.d.ko:label(p))}</a>`).join("");
-  $("#tTitle").textContent=n.ko||n.d.ko||label(n);
-  moves();
-  $("#tMore").innerHTML=more(n.lessons);
+  heading();
   now.classList.toggle("leaf",!n.kids.length);
   box.innerHTML=n.kids.map(card).join("");
   try{sessionStorage.setItem(AT,n.key)}catch(e){}
@@ -193,6 +221,7 @@ function pick(n,first){
 $("#tLine").onclick=e=>{const b=e.target.closest("button");if(b){halt();show(Number(b.dataset.at))}};
 $("#tMore").onclick=e=>{const b=e.target.closest("button");if(b){const l=$("#tList");l.hidden=!l.hidden;b.setAttribute("aria-expanded",String(!l.hidden));place()}};
 const byHash=()=>NODES.find(n=>n.key===decodeURIComponent(location.hash.slice(1)))||ROOT;
+$("#tPath").addEventListener("click",e=>{if(S.game&&e.target.closest("[aria-current]")){e.preventDefault();unwatch()}});
 addEventListener("hashchange",()=>{const n=byHash();if(n!==S.cur)pick(n)});
 const sizes=new ResizeObserver(place);sizes.observe(box);sizes.observe(now);
 

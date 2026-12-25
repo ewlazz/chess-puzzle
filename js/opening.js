@@ -101,7 +101,7 @@ async function fetchX(fen,drillUse){
   const S0=drillUse&&!LI.tok?"m":SRC;
   const key=S0+"|"+SPEED+"|"+fen;if(cache.has(key))return cache.get(key);
   let r;
-  if(S0==="m")r=await fetch(`https://explorer.lichess.ovh/masters?fen=${encodeURIComponent(fen)}&moves=12&topGames=10`);
+  if(S0==="m")r=await fetch(`https://explorer.lichess.ovh/masters?fen=${encodeURIComponent(fen)}&moves=12&topGames=0`);
   else{if(!LI.tok){const e=new Error("login");e.code="login";throw e}
     r=await fetch(`https://explorer.lichess.ovh/lichess?variant=standard&speeds=${SPEED}&ratings=${S0}&moves=12&topGames=0&recentGames=0&fen=${encodeURIComponent(fen)}`,{headers:{Authorization:"Bearer "+LI.tok}});
     if(r.status===401){LI.logout();const e=new Error("login");e.code="login";throw e}}
@@ -141,14 +141,25 @@ $("#tEx").addEventListener("click",e=>{const b=e.target.closest("[data-src],[dat
   if(b.id==="liGo"){LI.login();return}if(b.id==="liOut"){LI.logout();SRC="m";try{localStorage.setItem("hansu-src","m")}catch(_){}explore();return}
   if(b.dataset.src){SRC=b.dataset.src}else SPEED=b.dataset.spd;try{localStorage.setItem("hansu-src",SRC);localStorage.setItem("hansu-speed",SPEED)}catch(_){}explore()},true);
 $("#tEx").onclick=e=>{const r=e.target.closest("[data-san]");if(!r)return;const g=game();const m=g.move(r.dataset.san);if(!m)return;play(snd(m,g));animNext={m};pushMove(m.san);refresh()};
-/* 대표 게임 */
-async function games(){
-  const el=$("#tGames"),fen=fenAt();el.innerHTML='<p class="cnt">불러오는 중…</p>';
-  let x;try{x=await fetchX(fen)}catch(e){el.innerHTML='<p class="cnt">불러오지 못했어요.</p>';return}
-  if(fen!==fenAt())return;
-  const G=x.topGames||[];
-  el.innerHTML=G.length?`<div class="tg2">${G.map(g=>`<a href="https://lichess.org/${esc(g.id)}" target="_blank" rel="noopener"><span>${esc(g.white.name)} <span class="cnt">${g.white.rating}</span> vs ${esc(g.black.name)} <span class="cnt">${g.black.rating}</span></span><em>${g.winner==="white"?"1-0":g.winner==="black"?"0-1":"½-½"} · ${g.year}</em></a>`).join("")}</div><p class="cnt" style="margin-top:8px">누르면 리체스에서 열려요.</p>`:'<p class="cnt">이 포지션의 대표 게임이 없어요.</p>';
+/* 고수 경기: 고르면 지금 자리부터 넘겨 본다. 보는 동안에는 목록을 그대로 두고, 닫으면 보던 수순으로 돌아온다 */
+const GV={game:null,back:null,res:null,fen:""};
+function gvClose(){const k=GV.back;GV.game=GV.back=null;gvAt(k.line,k.idx)}
+function games(){
+  const el=$("#tGames"),fen=fenAt();
+  const draw=()=>{const g=GV.game,top=el.querySelector(".gml")?.scrollTop||0;
+    el.innerHTML=(g?`<div class="gmn"><b>${[g.white,g.black].map(x=>esc(x.split(",")[0])).join(" 대 ")}</b><span>${line.join(" ")===g.key?"":'<button class="chip" data-gv="line">기보로</button>'}<button class="chip" data-gv="close">경기 닫기</button></span></div>`:"")+masterGames.html(GV.res,g?.id);
+    el.querySelector(".gml").scrollTop=top};
+  if(GV.game){draw();return}
+  masterGames.load(fen,r=>{if(tab!=="games"||r!==GV.res&&(GV.game||fen!==fenAt()))return;GV.res=r;GV.fen=fen;draw()});
 }
+function gvAt(moves,at){line=moves;idx=at;sel=null;marks.clear();circ.clear();refresh()}
+$("#tGames").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;const {game:id,gv}=b.dataset;
+  if(id){const g=masterGames.play(masterGames.find(id),GV.fen),moves=g.line.slice(1).map(x=>x.m.san);
+    GV.back=GV.back||{line:line.slice(),idx};GV.game={...g,key:moves.join(" ")};gvAt(moves,g.at)}
+  else if(gv==="line"){const M=GV.game.key.split(" ");let i=0;while(i<idx&&line[i]===M[i])i++;gvAt(M,i)}
+  else if(gv==="close")gvClose()
+};
 /* 목록 */
 let famSel=null;
 function list(){
@@ -451,10 +462,12 @@ function show(l){
   }
 }
 $("#oEng").onclick=e=>{const b=e.target.closest("[data-pv]");if(!b)return;const x=E.lines[+b.dataset.pv];if(!x)return;setLine(line.slice(0,idx).concat(x.san.slice(0,+b.dataset.k+1)))};
-let eT=0;function engine(){clearTimeout(eT);const fen=fenAt(),g=new Chess(fen);
+let eT=0;const POWER=engineSwitch($("#oPower"),()=>engine());
+function engine(){clearTimeout(eT);const fen=fenAt(),g=new Chess(fen);
+  $("#oEng").hidden=!POWER.on;if(!POWER.on){if(E.searching){E.pending++;E.w.postMessage("stop");E.searching=false}return}
   if((DR&&DR.on)||(QZ&&QZ.on)){$("#oEng").innerHTML='<p class="cnt">연습 중 엔진 꺼짐</p>';if(E.searching){E.pending++;E.w.postMessage("stop");E.searching=false}return}
   if(g.game_over()){$("#oEng").textContent=g.in_checkmate()?"체크메이트":"무승부";return}
-  $("#oEng").innerHTML='<p class="cnt">엔진 계산 중…</p>';eT=setTimeout(()=>E.init().then(()=>{if(fenAt()===fen)E.go(fen)}).catch(()=>{$("#oEng").textContent=""}),150)}
+  $("#oEng").innerHTML='<p class="cnt">엔진 계산 중…</p>';eT=setTimeout(()=>E.init().then(()=>{if(fenAt()===fen&&POWER.on)E.go(fen)}).catch(()=>{$("#oEng").textContent=""}),150)}
 /* 연습: 받은 수순(prefix)이 있으면 그 순서대로, 끝나면 마스터 게임에서 많이 둔 수로 이어감 */
 function drill(){
   showOpeningVideos();
@@ -559,10 +572,10 @@ $("#tDrill").addEventListener("click",e=>{if(!QZ)return;const id=e.target.id;
   else if(id==="qzAgain"){QZ.i=0;QZ.hits=0;QZ.miss=0;QZ.done=false;qzLoad()}
   else if(id==="qzStop"){QZ.on=false;marks.clear();drill();refresh()}});
 /* 탭 */
-function showTab(t){tab=t;document.querySelectorAll(".otabs .tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));
+function showTab(t){if(t==="drill")GV.game=GV.back=null;tab=t;document.body.classList.toggle("drilling",t==="drill");document.querySelectorAll(".otabs .tab").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));
   $("#tEx").hidden=tab!=="ex";$("#tGames").hidden=tab!=="games";$("#tList").hidden=tab!=="list";$("#tDrill").hidden=tab!=="drill";$("#tSaved").hidden=tab!=="saved";$("#tStudy").hidden=tab!=="study";
   if(tab==="games")games();if(tab==="list")list();if(tab==="drill")(QZ&&QZ.on?qzDraw():drill());if(tab==="saved")saved();if(tab==="study")study()}
-document.querySelectorAll(".otabs .tab").forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+document.querySelectorAll(".otabs .tab").forEach(b=>b.onclick=()=>{if(b.dataset.t==="study"&&GV.game)gvClose();showTab(b.dataset.t)});
 /* 보드 조작 */
 function userMove(from,to,pr){
   const fenBefore=fenAt(),g=game(),m=g.move({from,to,promotion:pr||"q"});sel=null;if(!m){render();return}

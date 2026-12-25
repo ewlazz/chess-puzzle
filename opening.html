@@ -51,10 +51,6 @@
 .wdb{display:flex;height:16px;border-radius:4px;overflow:hidden;min-width:110px;font-size:10px;font-weight:700;line-height:16px}
 .wdb i{display:block;font-style:normal;text-align:center;overflow:hidden}
 .wdb .w{background:#EFF0F6;color:#242942;box-shadow:inset 0 0 0 1px #C4C9DC}.wdb .d{background:#C4C9DC;color:#242942}.wdb .l{background:#242942;color:#EFF0F6}
-.tg2{font-size:14px}
-.tg2 a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);text-decoration:none}
-.tg2 a:hover{color:var(--acc)}
-.tg2 em{font-style:normal;color:var(--muted);white-space:nowrap}
 .fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .fam button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;font-weight:500}
 .fam button:hover{border-color:var(--acc)}
@@ -96,7 +92,7 @@
 .lnk{border:0;background:none;padding:0;font:inherit;color:#505A82;text-decoration:underline;cursor:pointer}
 .gwrap{max-width:1240px;margin:0 auto}.ghead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ghead h1{margin:0}.ghead .chip{min-height:38px;display:inline-flex;align-items:center;text-decoration:none}
 #gal .stf{margin:18px 0 16px}#gal .scards{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.m-gal #boardSec{display:none}.m-study .osearch,.m-study #oName,.m-study .otabs,.m-tree .osearch,.m-tree #oName,.m-tree .otabs{display:none}
+.m-gal #boardSec{display:none}.m-study .osearch,.m-study #oName,.m-tree .osearch,.m-tree #oName{display:none}
 .gsec{font-size:18px;margin:22px 0 10px}.tcrumb{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:8px;font-size:14px}.tcrumb span{color:#C4C9DC}.tcrumb .lnk{font-size:14px;color:#242942;text-decoration:none;font-weight:600;border:0;background:none;padding:0;min-height:0}.tcrumb .lnk:hover{color:#5C54D6}
 .trh{display:grid;gap:2px;margin:0 0 10px}.trh b{font-size:18px}.trh small{color:#505A82;font-size:13px}.trq{margin:4px 0}.tsh{font-family:"Inter","Pretendard",sans-serif;font-size:18px!important;color:#242942!important}
 .stgo{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;border:1px solid #5C54D6;border-radius:4px;padding:10px 12px;margin:0 0 12px;text-decoration:none;color:#242942}.stgo .bee{grid-row:1/3;width:24px;height:24px}.stgo span{grid-column:2;font-size:13px;color:#505A82}.stgo:hover{background:#D5D9E8}
@@ -158,6 +154,12 @@
 .myl.st em{color:#5C54D6}.myl.wk em{color:#EFF0F6;background:#242942;padding:1px 8px;border-radius:2px}
 .gcard .gmy{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.gcard .gmy .gme{margin:0}
 #gal .gsec .cnt{font-size:13px;font-weight:400;margin-left:8px}
+.pow{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700}
+/* 변화 나무와 공부 자료에서는 변화와 GM 경기만 오간다 */
+body:not(.m-study,.m-tree) .otabs [data-t=study],:is(.m-study,.m-tree) .otabs .tab:not([data-t=study],[data-t=games]),:is(.m-study,.m-tree).drilling .otabs{display:none}
+.oline{max-height:150px;overflow-y:auto}
+.gml{max-height:520px;overflow-y:auto}.gml h3{margin:12px 0 2px;font-size:15px!important}.gml h3:first-child{margin-top:0}
+.gmn{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:17px}.gmn span{display:flex;gap:6px}
 </style>
 <link rel="stylesheet" href="css/paper.css">
 </head>
@@ -190,8 +192,8 @@
         <h2 id="oVideosTitle">관련 강의 영상</h2>
         <ul id="oVideoList"></ul>
       </section>
-      <div class="oeng" id="oEng"></div>
-      <div class="otabs" role="tablist"><button class="tab" data-t="ex" aria-selected="true">수 통계</button><button class="tab" data-t="games" aria-selected="false">대표 게임</button><button class="tab" data-t="drill" aria-selected="false">연습</button><button class="tab" data-t="saved" aria-selected="false">저장</button></div>
+      <div><div class="pow"><span id="powL">엔진 평가</span><button class="engt" id="oPower" aria-labelledby="powL oPower"></button></div><div class="oeng" id="oEng"></div></div>
+      <div class="otabs" role="tablist"><button class="tab" data-t="study" aria-selected="false">변화</button><button class="tab" data-t="ex" aria-selected="true">수 통계</button><button class="tab" data-t="games" aria-selected="false">GM 경기</button><button class="tab" data-t="drill" aria-selected="false">연습</button><button class="tab" data-t="saved" aria-selected="false">저장</button></div>
       <div id="tEx"></div>
       <div id="tGames" hidden></div>
       <div id="tList" hidden></div>
@@ -214,6 +216,7 @@
 <script src="js/openings.js"></script>
 <script src="js/study-data.js?v=77"></script>
 <script src="js/opening-videos.js?v=55"></script>
-<script src="js/opening.js?v=55"></script>
+<script src="js/master-games.js?v=1"></script>
+<script src="js/opening.js?v=56"></script>
 </body>
 </html>
